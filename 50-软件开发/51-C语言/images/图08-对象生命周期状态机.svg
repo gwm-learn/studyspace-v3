@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="620" viewBox="0 0 1220 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 08 · 对象生命周期：未分配、有效、已释放</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">动态对象的生命周期由 malloc/free 决定；指针本身不会随 free 自动失效。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">红色虚线是未定义行为：再次 free、解引用已释放指针、free 非堆地址。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">有效状态</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已释放/危险</text>
+<line x1="265.6" y1="142" x2="295.6" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="303.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">分配/迁移</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 三个状态与合法迁移</text>
+<rect x="90" y="240" width="160" height="44" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="170" y="265.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">未分配</text>
+<rect x="430" y="240" width="200" height="44" fill="#f2fcf5" rx="6" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="530" y="265.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">已分配（有效）</text>
+<rect x="850" y="240" width="200" height="44" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="950" y="265.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">已释放（指针悬垂）</text>
+<line x1="250" y1="262" x2="430" y2="262" stroke="#4f46e5" stroke-width="2"/>
+<polygon points="430,262 421,257.5 421,266.5" fill="#4f46e5"/>
+<text x="340" y="255" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">malloc / calloc</text>
+<line x1="630" y1="262" x2="850" y2="262" stroke="#dc2626" stroke-width="2"/>
+<polygon points="850,262 841,257.5 841,266.5" fill="#dc2626"/>
+<text x="740" y="255" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">free</text>
+<line x1="590" y1="240" x2="590" y2="180" stroke="#4f46e5" stroke-width="1.8"/>
+<line x1="590" y1="180" x2="480" y2="180" stroke="#4f46e5" stroke-width="1.8"/>
+<line x1="480" y1="180" x2="480" y2="240" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="480,240 484.5,231 475.5,231" fill="#4f46e5"/>
+<text x="535" y="170" font-size="9.4" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">realloc（地址可能变）</text>
+<line x1="1000" y1="284" x2="1000" y2="352" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+<line x1="1000" y1="352" x2="900" y2="352" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+<line x1="900" y1="352" x2="900" y2="284" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+<polygon points="900,284 895.5,293 904.5,293" fill="#dc2626"/>
+<text x="950" y="372" font-size="9.4" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">再次 free / 解引用 = UB</text>
+<text x="90" y="320" font-size="9.6" fill="#64748b" xml:space="preserve">分配前：没有对象，不能读写。</text>
+<text x="430" y="320" font-size="9.6" fill="#64748b" xml:space="preserve">有效：可以读写；realloc 成功后要用返回值更新指针。</text>
+<text x="850" y="320" font-size="9.6" fill="#64748b" xml:space="preserve">已释放：块可能被复用，旧指针不再有效。</text>
+<rect x="80" y="404" width="1060" height="128" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="96" y="434" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界：三个最常见的生命周期错误</text>
+<text x="96" y="458" font-size="10.2" fill="#334155" xml:space="preserve">① free(p) 后继续解引用：p 是悬垂指针，内容可能已经被下一次 malloc 复用。</text>
+<text x="96" y="476" font-size="10.2" fill="#334155" xml:space="preserve">② free(p) 两次：double free，堆元数据被破坏；第一次 free 后就不该再碰 p。</text>
+<text x="96" y="494" font-size="10.2" fill="#334155" xml:space="preserve">③ free 非堆地址：栈变量、全局变量、偏移过的指针都不能 free，属于 UB。</text>
+<text x="96" y="512" font-size="10.2" fill="#334155" xml:space="preserve">④ free(p); p = NULL; 只是习惯，不是语言要求；它能减少误用，但不能修复悬垂别名。</text>
+<text x="36" y="566" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">realloc 失败返回 NULL，原块仍然有效；不要直接覆盖原指针。</text>
+</svg>

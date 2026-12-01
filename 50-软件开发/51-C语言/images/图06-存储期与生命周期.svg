@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="760" viewBox="0 0 1220 760" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="760" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 06 · 存储期：对象活多久</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">横轴是时间，色条的长度就是对象保持有效的时间。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">四种存储期不是互斥的“类型”，而是四个不同的时间锚点。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">静态存储期</text>
+<line x1="153" y1="142" x2="183" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="191" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">线程存储期</text>
+<line x1="270" y1="142" x2="300" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="308" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">自动存储期</text>
+<line x1="387" y1="142" x2="417" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="425" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">动态存储期</text>
+<line x1="504" y1="142" x2="534" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="542" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">失效/风险</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 把 static、线程、局部、malloc 放到同一条时间轴上</text>
+<line x1="180" y1="250" x2="1140" y2="250" stroke="#cbd5e1" stroke-width="1.6"/>
+<polygon points="1140,250 1131,245.5 1131,254.5" fill="#cbd5e1"/>
+<line x1="200" y1="250" x2="200" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="200" y="206" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">进程启动</text>
+<line x1="360" y1="250" x2="360" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="360" y="222" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">线程创建</text>
+<line x1="520" y1="250" x2="520" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="520" y="206" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">函数调用</text>
+<line x1="640" y1="250" x2="640" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="640" y="222" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">malloc</text>
+<line x1="820" y1="250" x2="820" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="820" y="206" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">free</text>
+<line x1="900" y1="250" x2="900" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="900" y="222" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">函数返回</text>
+<line x1="1040" y1="250" x2="1040" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1040" y="206" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">线程退出</text>
+<line x1="1140" y1="250" x2="1140" y2="522" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1140" y="222" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">进程退出</text>
+<rect x="200" y="280" width="940" height="34" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.3"/>
+<text x="212" y="301" font-size="9.8" fill="#0f172a" xml:space="preserve" font-weight="700">static int g;（进程退出才失效）</text>
+<rect x="360" y="348" width="680" height="34" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.3"/>
+<text x="372" y="369" font-size="9.8" fill="#0f172a" xml:space="preserve" font-weight="700">_Thread_local int t;（线程退出失效）</text>
+<rect x="520" y="416" width="380" height="34" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.3"/>
+<text x="532" y="437" font-size="9.8" fill="#0f172a" xml:space="preserve" font-weight="700">int x;（每次函数调用重新创建）</text>
+<rect x="640" y="484" width="180" height="34" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="652" y="505" font-size="9.8" fill="#0f172a" xml:space="preserve" font-weight="700">p = malloc(...) → free(p)</text>
+<rect x="820" y="484" width="320" height="34" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="820" y="484" width="320" height="34" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4" rx="8"/>
+<text x="832" y="506" font-size="9.4" fill="#dc2626" xml:space="preserve" font-weight="700">未 free：泄漏 / 悬垂</text>
+<text x="36" y="446" font-size="9.8" fill="#64748b" xml:space="preserve">自动变量</text>
+<text x="36" y="514" font-size="9.8" fill="#64748b" xml:space="preserve">动态对象</text>
+<text x="36" y="378" font-size="9.8" fill="#64748b" xml:space="preserve">线程私有</text>
+<text x="36" y="310" font-size="9.8" fill="#64748b" xml:space="preserve">静态对象</text>
+<rect x="36" y="554" width="1140" height="128" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="584" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">读图：三个容易混的点</text>
+<text x="52" y="608" font-size="10.2" fill="#334155" xml:space="preserve">① 存储期看时间：static 到进程结束，线程对象到线程结束，自动变量到函数返回，堆对象到 free。</text>
+<text x="52" y="626" font-size="10.2" fill="#334155" xml:space="preserve">② 作用域看源码位置：函数内的 static 仍然只在块内可见，但它的寿命已经到进程结束。</text>
+<text x="52" y="644" font-size="10.2" fill="#334155" xml:space="preserve">③ 链接属性看“能否跨翻译单元解析”：它和存储期、作用域是三个独立维度，不要用 static 一个词概括。</text>
+<text x="52" y="662" font-size="10.2" fill="#334155" xml:space="preserve">④ 红色虚线不是合法状态，而是“忘记 free”后的风险延伸：块还在，但已经没人负责释放。</text>
+<text x="36" y="706" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="724" font-size="12.3" fill="#64748b" xml:space="preserve">时间轴是示意：线程、函数调用、malloc 都可能发生多次；这里只画一次嵌套关系。</text>
+</svg>

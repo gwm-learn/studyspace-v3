@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="520" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 07 · 二分查找：每次砍掉一半</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">有序数组 [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]，目标 key=23。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">灰色是已经排除的区间；橙色是本次 mid，红色是命中。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">当前区间</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">本次 mid</text>
+<line x1="252.4" y1="142" x2="282.4" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="290.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已排除</text>
+<line x1="347.4" y1="142" x2="377.4" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="385.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">命中</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 区间怎么缩：看 mid 与 key 的大小关系</text>
+<text x="36" y="219" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">lo=0 hi=9 mid=4</text>
+<rect x="186" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="202" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="202" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="222" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="238" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="238" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="258" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="274" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="274" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="294" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="310" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">12</text>
+<text x="310" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="330" y="200" width="32" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="346" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">16</text>
+<text x="346" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="366" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="382" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">23</text>
+<text x="382" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="402" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="418" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">38</text>
+<text x="418" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="438" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="454" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">56</text>
+<text x="454" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="474" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="490" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">72</text>
+<text x="490" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="510" y="200" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="526" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">91</text>
+<text x="526" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<text x="190" y="254" font-size="9.4" fill="#64748b" xml:space="preserve">a[4]=16 &lt; 23 → lo=mid+1=5</text>
+<text x="36" y="297" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">lo=5 hi=9 mid=7</text>
+<rect x="186" y="278" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="202" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="202" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="222" y="278" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="238" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="238" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="258" y="278" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="274" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="274" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="294" y="278" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="310" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">12</text>
+<text x="310" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="330" y="278" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="346" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">16</text>
+<text x="346" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="366" y="278" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="382" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">23</text>
+<text x="382" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="402" y="278" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="418" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">38</text>
+<text x="418" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="438" y="278" width="32" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="454" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">56</text>
+<text x="454" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="474" y="278" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="490" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">72</text>
+<text x="490" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="510" y="278" width="32" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="526" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">91</text>
+<text x="526" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<text x="190" y="332" font-size="9.4" fill="#64748b" xml:space="preserve">a[7]=56 &gt; 23 → hi=mid-1=6</text>
+<text x="36" y="375" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">lo=5 hi=6 mid=5</text>
+<rect x="186" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="202" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="202" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="222" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="238" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="238" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="258" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="274" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="274" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="294" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="310" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">12</text>
+<text x="310" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="330" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="346" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">16</text>
+<text x="346" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="366" y="356" width="32" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="382" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">23</text>
+<text x="382" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="402" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="418" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">38</text>
+<text x="418" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="438" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="454" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">56</text>
+<text x="454" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="474" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="490" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">72</text>
+<text x="490" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="510" y="356" width="32" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="526" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">91</text>
+<text x="526" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<text x="190" y="410" font-size="9.4" fill="#64748b" xml:space="preserve">a[5]=23 = 23 → 命中</text>
+<text x="36" y="442" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">10 个元素最多 4 次；100 万个元素最多 20 次。</text>
+<rect x="620" y="196" width="520" height="92" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="636" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">两个前提，缺一不可</text>
+<text x="636" y="250" font-size="10.2" fill="#334155" xml:space="preserve">数据必须有序：无序只能先排序或退化成顺序查找。</text>
+<text x="636" y="268" font-size="10.2" fill="#334155" xml:space="preserve">必须能随机访问：链表找 mid 要走 n/2 步，二分失去意义。</text>
+<rect x="620" y="318" width="520" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="348" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">写代码时最容易错的两处</text>
+<text x="636" y="372" font-size="10.2" fill="#334155" xml:space="preserve">循环条件 lo&lt;=hi 与区间语义要配套，否则死循环或漏元素。</text>
+<text x="636" y="390" font-size="10.2" fill="#334155" xml:space="preserve">mid 用 lo+(hi-lo)/2，避免 lo+hi 溢出。</text>
+<text x="636" y="408" font-size="10.2" fill="#334155" xml:space="preserve">找“第一个 ≥ key”时，条件改成 a[mid]&lt;key，返回 lo。</text>
+<text x="36" y="466" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="484" font-size="12.3" fill="#64748b" xml:space="preserve">示例按“找到即返回”的版本演示。</text>
+</svg>

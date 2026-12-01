@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="760" viewBox="0 0 1220 760" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="760" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 19 · 归并排序：先拆到单个数，再两两合并</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">拆分只是一路对半切；真正干活的是合并两个有序子数组。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">合并时相等元素优先取左边，所以归并排序稳定。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">拆分</text>
+<line x1="120" y1="142" x2="150" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="158" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">有序子数组</text>
+<line x1="237" y1="142" x2="267" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="275" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">右侧子数组</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 拆分：递归对半切，直到长度 1</text>
+<rect x="230" y="210" width="182" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="321" y="227.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[5,1,4,2,8,3]</text>
+<rect x="150" y="286" width="98" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="199" y="303.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[5,1,4]</text>
+<rect x="390" y="286" width="98" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="439" y="303.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[2,8,3]</text>
+<rect x="100" y="362" width="70" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="135" y="379.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[5,1]</text>
+<rect x="240" y="362" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="268" y="379.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[4]</text>
+<rect x="380" y="362" width="70" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="415" y="379.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[2,8]</text>
+<rect x="520" y="362" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="548" y="379.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[3]</text>
+<rect x="80" y="438" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="108" y="455.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[5]</text>
+<rect x="170" y="438" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="198" y="455.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[1]</text>
+<rect x="380" y="438" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="408" y="455.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[2]</text>
+<rect x="470" y="438" width="56" height="28" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="498" y="455.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">[8]</text>
+<line x1="248" y1="238" x2="170" y2="286" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="248" y1="238" x2="410" y2="286" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="170" y1="314" x2="120" y2="362" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="170" y1="314" x2="250" y2="362" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="410" y1="314" x2="400" y2="362" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="410" y1="314" x2="535" y2="362" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="120" y1="390" x2="95" y2="438" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="120" y1="390" x2="180" y2="438" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="400" y1="390" x2="395" y2="438" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="400" y1="390" x2="480" y2="438" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="640" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 合并：两个有序队列，每次取较小的队头</text>
+<text x="640" y="229" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">左</text>
+<rect x="720" y="210" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="741" y="229.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="741" y="253" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="766" y="210" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="787" y="229.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="787" y="253" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="812" y="210" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="833" y="229.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="833" y="253" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<text x="640" y="295" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">右</text>
+<rect x="720" y="276" width="42" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="741" y="295.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="741" y="319" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="766" y="276" width="42" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="787" y="295.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="787" y="319" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="812" y="276" width="42" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="833" y="295.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="833" y="319" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<text x="640" y="361" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">结果</text>
+<rect x="720" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="741" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="741" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="766" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="787" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="787" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="812" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="833" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="833" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="858" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="879" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="879" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="904" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="925" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="925" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="950" y="342" width="42" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="971" y="361.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="971" y="385" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<text x="640" y="400" font-size="9.6" fill="#64748b" xml:space="preserve">1&lt;2 取 1；2&lt;4 取 2；3&lt;4 取 3；4&lt;8 取 4……</text>
+<text x="640" y="424" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">相等时取左边 → 原顺序保留 → 稳定。</text>
+<rect x="640" y="435" width="540" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="656" y="465" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么它适合链表和外存</text>
+<text x="656" y="489" font-size="10.2" fill="#334155" xml:space="preserve">数组合并要 O(n) 缓冲；链表合并只改指针，可以做到 O(1) 额外空间。</text>
+<text x="656" y="507" font-size="10.2" fill="#334155" xml:space="preserve">外存排序把数据分块排好，再多路归并，顺序读写友好。</text>
+<text x="656" y="525" font-size="10.2" fill="#334155" xml:space="preserve">最坏也稳定在 O(n log n)，代价是额外空间。</text>
+<rect x="640" y="565" width="540" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="656" y="595" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="656" y="619" font-size="10.2" fill="#334155" xml:space="preserve">数组版本需要 O(n) 临时空间；递归深度 O(log n)。</text>
+<text x="656" y="637" font-size="10.2" fill="#334155" xml:space="preserve">小数组上常数比快排大，常和插入排序混合使用。</text>
+<text x="656" y="655" font-size="10.2" fill="#334155" xml:space="preserve">“稳定”依赖合并时相等取左边，写反就不稳定了。</text>
+<text x="36" y="706" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="724" font-size="12.3" fill="#64748b" xml:space="preserve">示例为 6 个元素；实际拆分到长度 1 或小阈值后改用插入排序。</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1200" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1164" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 27 · 单链表反转：三指针逐个改向</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">每轮四步：存 next → 改 cur-&gt;next 指向 prev → prev 前移 → cur 前移。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：绿色是已反转段的头，蓝色是当前节点，橙色是还没处理的后继。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">prev（已反转段）</text>
+<line x1="190.4" y1="142" x2="220.4" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="228.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">cur（当前节点）</text>
+<line x1="338.2" y1="142" x2="368.2" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="376.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">next（待处理）</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 初始：prev = ∅，cur 指向头节点</text>
+<rect x="150" y="206" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="205" y="235" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="330" y="206" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="385" y="235" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="510" y="206" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="565" y="235" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="690" y="206" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="745" y="235" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<line x1="260" y1="229" x2="330" y2="229" stroke="#475569" stroke-width="1.8"/>
+<polygon points="330,229 321,224.5 321,233.5" fill="#475569"/>
+<line x1="440" y1="229" x2="510" y2="229" stroke="#475569" stroke-width="1.8"/>
+<polygon points="510,229 501,224.5 501,233.5" fill="#475569"/>
+<line x1="620" y1="229" x2="690" y2="229" stroke="#475569" stroke-width="1.8"/>
+<polygon points="690,229 681,224.5 681,233.5" fill="#475569"/>
+<text x="205" y="198" font-size="10" fill="#4f46e5" xml:space="preserve" font-weight="700" text-anchor="middle">cur</text>
+<text x="36" y="290" font-size="10.2" fill="#64748b" xml:space="preserve">prev = ∅；这一轮要把 A-&gt;next 从 B 改成空。</text>
+<text x="36" y="320" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 第一轮之后：A 已反转，B 成为当前节点</text>
+<rect x="150" y="348" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="205" y="377" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="330" y="348" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="385" y="377" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="510" y="348" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="565" y="377" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="690" y="348" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="745" y="377" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<line x1="330" y1="371" x2="260" y2="371" stroke="#475569" stroke-width="1.8"/>
+<polygon points="260,371 269,375.5 269,366.5" fill="#475569"/>
+<line x1="440" y1="371" x2="510" y2="371" stroke="#475569" stroke-width="1.8"/>
+<polygon points="510,371 501,366.5 501,375.5" fill="#475569"/>
+<line x1="620" y1="371" x2="690" y2="371" stroke="#475569" stroke-width="1.8"/>
+<polygon points="690,371 681,366.5 681,375.5" fill="#475569"/>
+<line x1="150" y1="371" x2="149.9" y2="371" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="149.9,371 158.9,375.5 158.9,366.5" fill="#94a3b8"/>
+<text x="136" y="375" font-size="12" fill="#94a3b8" xml:space="preserve" font-weight="700" text-anchor="end">∅</text>
+<text x="205" y="340" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">prev</text>
+<text x="385" y="340" font-size="10" fill="#4f46e5" xml:space="preserve" font-weight="700" text-anchor="middle">cur</text>
+<text x="565" y="340" font-size="10" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">next</text>
+<text x="36" y="432" font-size="10.2" fill="#64748b" xml:space="preserve">改动只有一处：B-&gt;next 仍指向 C，下一轮才会被改。</text>
+<text x="36" y="466" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 结束：cur = ∅，返回 prev（原尾节点，新头）</text>
+<rect x="150" y="492" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="205" y="521" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="330" y="492" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="385" y="521" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="510" y="492" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="565" y="521" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="690" y="492" width="110" height="46" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="745" y="521" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<line x1="690" y1="515" x2="620" y2="515" stroke="#475569" stroke-width="1.8"/>
+<polygon points="620,515 629,519.5 629,510.5" fill="#475569"/>
+<line x1="510" y1="515" x2="440" y2="515" stroke="#475569" stroke-width="1.8"/>
+<polygon points="440,515 449,519.5 449,510.5" fill="#475569"/>
+<line x1="330" y1="515" x2="260" y2="515" stroke="#475569" stroke-width="1.8"/>
+<polygon points="260,515 269,519.5 269,510.5" fill="#475569"/>
+<line x1="150" y1="515" x2="149.9" y2="515" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="149.9,515 158.9,519.5 158.9,510.5" fill="#94a3b8"/>
+<text x="136" y="519" font-size="12" fill="#94a3b8" xml:space="preserve" font-weight="700" text-anchor="end">∅</text>
+<text x="745" y="484" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">prev</text>
+<text x="36" y="556" font-size="10.2" fill="#64748b" xml:space="preserve">返回 prev，不要返回原来的 head——它现在是尾节点。</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 01-线性表栈与队列 §3.3。</text>
+</svg>

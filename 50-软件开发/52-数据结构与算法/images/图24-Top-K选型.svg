@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="720" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 24 · Top-K 选型：不排序也能找到第 k 个</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">只要第 k 大或前 k 个，就不该付全排序的代价；先问数据形态，再选算法。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：先按四个条件分流，再看下面的代价对照和 quickselect 的收缩过程。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">静态数组</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">流式数据</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">顺便要全序</text>
+<line x1="365" y1="142" x2="395" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="403" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">值域很小</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 四个条件决定做法</text>
+<rect x="440" y="192" width="300" height="58" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="440" y="192" width="4.5" height="58" fill="#475569" rx="2"/>
+<text x="453" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">在 n 个元素里找第 k 大 / 前 k 个</text>
+<text x="453" y="228" font-size="9.6" fill="#334155" xml:space="preserve">只问名次，不要求全序</text>
+<rect x="36" y="296" width="262" height="72.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="36" y="296" width="4.5" height="72.8" fill="#4f46e5" rx="2"/>
+<text x="49" y="315" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">数据一次到齐、内存放得下</text>
+<text x="49" y="332" font-size="9.6" fill="#334155" xml:space="preserve">quickselect</text>
+<text x="49" y="347.4" font-size="9.6" fill="#334155" xml:space="preserve">平均 O(n)，原地</text>
+<line x1="500" y1="250" x2="167" y2="296" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="167,296 176.53,299.23 175.3,290.31" fill="#4f46e5"/>
+<text x="46" y="388.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 静态数组首选</text>
+<rect x="318" y="296" width="262" height="72.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="318" y="296" width="4.5" height="72.8" fill="#d97706" rx="2"/>
+<text x="331" y="315" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">数据流式到达</text>
+<text x="331" y="332" font-size="9.6" fill="#334155" xml:space="preserve">大小 k 的堆</text>
+<text x="331" y="347.4" font-size="9.6" fill="#334155" xml:space="preserve">O(n log k)，只占 O(k)</text>
+<line x1="560" y1="250" x2="449" y2="296" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="449,296 459.04,296.71 455.59,288.4" fill="#d97706"/>
+<text x="328" y="388.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 在线场景唯一可行</text>
+<rect x="600" y="296" width="262" height="72.8" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="600" y="296" width="4.5" height="72.8" fill="#0891b2" rx="2"/>
+<text x="613" y="315" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">k 接近 n，或顺便要全序</text>
+<text x="613" y="332" font-size="9.6" fill="#334155" xml:space="preserve">直接排序</text>
+<text x="613" y="347.4" font-size="9.6" fill="#334155" xml:space="preserve">O(n log n)</text>
+<line x1="620" y1="250" x2="731" y2="296" stroke="#0891b2" stroke-width="1.8"/>
+<polygon points="731,296 724.41,288.4 720.96,296.71" fill="#0891b2"/>
+<text x="610" y="388.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 别为省一点牺牲简单</text>
+<rect x="882" y="296" width="262" height="72.8" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="882" y="296" width="4.5" height="72.8" fill="#0f9d58" rx="2"/>
+<text x="895" y="315" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">关键字是小范围整数</text>
+<text x="895" y="332" font-size="9.6" fill="#334155" xml:space="preserve">计数 / 桶</text>
+<text x="895" y="347.4" font-size="9.6" fill="#334155" xml:space="preserve">O(n + 值域)</text>
+<line x1="680" y1="250" x2="1013" y2="296" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="1013,296 1004.7,290.31 1003.47,299.23" fill="#0f9d58"/>
+<text x="892" y="388.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 值域远大于 n 就换堆</text>
+<text x="36" y="434.8" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 代价对照：为什么 quickselect 是 O(n)</text>
+<rect x="36" y="448.8" width="700" height="30" fill="#f1f5f9" rx="6"/>
+<text x="44" y="468.8" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="start">做法</text>
+<text x="298.5" y="468.8" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">时间</text>
+<text x="473.5" y="468.8" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">额外空间</text>
+<text x="648.5" y="468.8" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">什么时候不成立</text>
+<rect x="36" y="478.8" width="700" height="30" fill="#ffffff"/>
+<line x1="36" y1="478.8" x2="736" y2="478.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="44" y="498.8" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">全排序取前 k</text>
+<text x="298.5" y="498.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(n log n)</text>
+<text x="473.5" y="498.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(1)~O(n)</text>
+<text x="648.5" y="498.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">只为 top-1 就浪费</text>
+<rect x="36" y="508.8" width="700" height="30" fill="#ffffff"/>
+<line x1="36" y1="508.8" x2="736" y2="508.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="44" y="528.8" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">大小 k 的堆</text>
+<text x="298.5" y="528.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(n log k)</text>
+<text x="473.5" y="528.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(k)</text>
+<text x="648.5" y="528.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">要有序结果还得再排</text>
+<rect x="36" y="538.8" width="700" height="30" fill="#ffffff"/>
+<line x1="36" y1="538.8" x2="736" y2="538.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="44" y="558.8" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">quickselect</text>
+<text x="298.5" y="558.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">平均 O(n)</text>
+<text x="473.5" y="558.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(1)</text>
+<text x="648.5" y="558.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">基准差就退化成 O(n²)</text>
+<rect x="36" y="568.8" width="700" height="30" fill="#ffffff"/>
+<line x1="36" y1="568.8" x2="736" y2="568.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="44" y="588.8" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">计数 / 桶</text>
+<text x="298.5" y="588.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(n + 值域)</text>
+<text x="473.5" y="588.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">O(值域)</text>
+<text x="648.5" y="588.8" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">值域远大于 n 会爆内存</text>
+<line x1="36" y1="598.8" x2="736" y2="598.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="790" y="434.8" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 每轮只留一半</text>
+<rect x="740" y="448.8" width="150" height="46" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="815" y="476.8" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">n</text>
+<line x1="890" y1="471.8" x2="910" y2="471.8" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="910,471.8 901,467.3 901,476.3" fill="#94a3b8"/>
+<rect x="912" y="448.8" width="86" height="46" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="955" y="476.8" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">n/2</text>
+<line x1="998" y1="471.8" x2="1018" y2="471.8" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="1018,471.8 1009,467.3 1009,476.3" fill="#94a3b8"/>
+<rect x="1020" y="448.8" width="50" height="46" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="1045" y="476.8" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">n/4</text>
+<line x1="1070" y1="471.8" x2="1090" y2="471.8" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="1090,471.8 1081,467.3 1081,476.3" fill="#94a3b8"/>
+<rect x="1092" y="448.8" width="32" height="46" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="1108" y="476.8" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">…</text>
+<text x="740" y="518.8" font-size="10.2" fill="#64748b" xml:space="preserve">分区后只递归含目标名次的一侧，期望 n + n/2 + n/4 + … &lt; 2n。</text>
+<rect x="740" y="542.8" width="354" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="756" y="572.8" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">两个坑</text>
+<text x="756" y="596.8" font-size="10.2" fill="#334155" xml:space="preserve">找最大的 k 个要用小顶堆，别用大顶堆。</text>
+<text x="756" y="614.8" font-size="10.2" fill="#334155" xml:space="preserve">quickselect 会打乱输入；要保留原序先复制。</text>
+<text x="36" y="666" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 04-查找与排序 §6.5。</text>
+<text x="36" y="684" font-size="12.3" fill="#64748b" xml:space="preserve">阈值为演示值；实际选型按数据规模、内存和是否在线决定。</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="660" viewBox="0 0 1560 660" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1560" height="660" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1524" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 01 · Go 构建与启动：单文件二进制 + 自带运行时</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">左：源码到可执行文件；右：进程启动后 runtime 接管调度、GC 和网络 I/O。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">箭头表示阶段交接，不表示数据格式转换。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">构建产物</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">运行时</text>
+<line x1="237" y1="142" x2="267" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="275" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">边界说明</text>
+<text x="36" y="185" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">从源码到进程</text>
+<rect x="36" y="205" width="230" height="96" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="205" width="4.5" height="96" fill="#475569" rx="2"/>
+<text x="49" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">源码</text>
+<text x="49" y="241" font-size="9.6" fill="#334155" xml:space="preserve">package main</text>
+<text x="49" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">*.go</text>
+<line x1="266" y1="253" x2="282" y2="253" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="282,253 273,248.5 273,257.5" fill="#94a3b8"/>
+<rect x="282" y="205" width="230" height="96" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="282" y="205" width="4.5" height="96" fill="#4f46e5" rx="2"/>
+<text x="295" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">编译</text>
+<text x="295" y="241" font-size="9.6" fill="#334155" xml:space="preserve">类型检查</text>
+<text x="295" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">生成目标文件</text>
+<line x1="512" y1="253" x2="528" y2="253" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="528,253 519,248.5 519,257.5" fill="#94a3b8"/>
+<rect x="528" y="205" width="230" height="96" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="528" y="205" width="4.5" height="96" fill="#4f46e5" rx="2"/>
+<text x="541" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">链接</text>
+<text x="541" y="241" font-size="9.6" fill="#334155" xml:space="preserve">合并包</text>
+<text x="541" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">解析符号</text>
+<line x1="758" y1="253" x2="774" y2="253" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="774,253 765,248.5 765,257.5" fill="#94a3b8"/>
+<rect x="774" y="205" width="230" height="96" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="774" y="205" width="4.5" height="96" fill="#0f9d58" rx="2"/>
+<text x="787" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">可执行文件</text>
+<text x="787" y="241" font-size="9.6" fill="#334155" xml:space="preserve">静态 ELF</text>
+<text x="787" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">含 runtime</text>
+<line x1="1004" y1="253" x2="1020" y2="253" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="1020,253 1011,248.5 1011,257.5" fill="#94a3b8"/>
+<rect x="1020" y="205" width="230" height="96" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="1020" y="205" width="4.5" height="96" fill="#0f9d58" rx="2"/>
+<text x="1033" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">runtime 启动</text>
+<text x="1033" y="241" font-size="9.6" fill="#334155" xml:space="preserve">m0 / g0</text>
+<text x="1033" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">调度器 / GC</text>
+<line x1="1250" y1="253" x2="1266" y2="253" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="1266,253 1257,248.5 1257,257.5" fill="#94a3b8"/>
+<rect x="1266" y="205" width="230" height="96" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="1266" y="205" width="4.5" height="96" fill="#0f9d58" rx="2"/>
+<text x="1279" y="224" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">main.main</text>
+<text x="1279" y="241" font-size="9.6" fill="#334155" xml:space="preserve">init 链</text>
+<text x="1279" y="256.4" font-size="9.6" fill="#334155" xml:space="preserve">业务入口</text>
+<text x="36" y="345" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">运行时组件（进程内）</text>
+<rect x="36" y="365" width="355" height="90" fill="#eef2ff" rx="9" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="46" y="387" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">Goroutine 调度器</text>
+<text x="46" y="403" font-size="9" fill="#64748b" xml:space="preserve">G / M / P、runqueue</text>
+<text x="46" y="416" font-size="9" fill="#64748b" xml:space="preserve">work stealing</text>
+<rect x="403" y="365" width="355" height="90" fill="#eef2ff" rx="9" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="413" y="387" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">垃圾回收</text>
+<text x="413" y="403" font-size="9" fill="#64748b" xml:space="preserve">三色标记</text>
+<text x="413" y="416" font-size="9" fill="#64748b" xml:space="preserve">并发清扫</text>
+<rect x="770" y="365" width="355" height="90" fill="#eef2ff" rx="9" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="780" y="387" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">netpoller</text>
+<text x="780" y="403" font-size="9" fill="#64748b" xml:space="preserve">epoll / kqueue</text>
+<text x="780" y="416" font-size="9" fill="#64748b" xml:space="preserve">网络 I/O 不占线程</text>
+<rect x="1137" y="365" width="355" height="90" fill="#ecfeff" rx="9" stroke="#0891b2" stroke-width="1.2"/>
+<text x="1147" y="387" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">panic / reflect</text>
+<text x="1147" y="403" font-size="9" fill="#64748b" xml:space="preserve">栈展开</text>
+<text x="1147" y="416" font-size="9" fill="#64748b" xml:space="preserve">运行时类型信息</text>
+<rect x="36" y="490" width="1488" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="520" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="52" y="544" font-size="10.2" fill="#334155" xml:space="preserve">静态二进制仍依赖内核 ABI、CA 证书、时区数据和 DNS 配置。</text>
+<text x="52" y="562" font-size="10.2" fill="#334155" xml:space="preserve">开 CGO 后依赖 libc 和动态链接器；交叉编译需要对应工具链。</text>
+<text x="36" y="606" font-size="12.3" fill="#64748b" xml:space="preserve">图源：50-软件开发/54-Go/00-Go语言模型与工具链.md</text>
+<text x="36" y="624" font-size="12.3" fill="#64748b" xml:space="preserve">生成：.图表模板/svg-figure-template.py</text>
+</svg>

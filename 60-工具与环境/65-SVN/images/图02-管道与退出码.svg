@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1240" height="760" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1204" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 02 · 管道里的退出码去哪了</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">svn co url dir | tee log &amp; 之后，脚本以为自己在等 svn，其实在等 tee。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">红色是“失败被吞掉”的路径，绿色是真实的退出码。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">脚本</text>
+<line x1="120" y1="142" x2="150" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="158" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">真实退出码</text>
+<line x1="237" y1="142" x2="267" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="275" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">被吞掉/误判</text>
+<line x1="360.6" y1="142" x2="390.6" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="398.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">管道与内核</text>
+<text x="40" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 一条命令，三个进程，两个退出码</text>
+<rect x="40" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#4f46e5" stroke-width="1"/>
+<text x="52" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">脚本</text>
+<rect x="340" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#475569" stroke-width="1"/>
+<text x="352" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">内核 / 管道</text>
+<rect x="640" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#4f46e5" stroke-width="1"/>
+<text x="652" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">svn 客户端</text>
+<rect x="940" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#475569" stroke-width="1"/>
+<text x="952" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">tee</text>
+<line x1="165" y1="232" x2="165" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="465" y1="232" x2="465" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="765" y1="232" x2="765" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="1065" y1="232" x2="1065" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="165" y1="260" x2="465" y2="260" stroke="#475569" stroke-width="1.8"/>
+<polygon points="465,260 456,255.5 456,264.5" fill="#475569"/>
+<text x="171" y="253" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">建管道，fork 两个子进程</text>
+<line x1="465" y1="298" x2="165" y2="298" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="165,298 174,302.5 174,293.5" fill="#dc2626"/>
+<text x="171" y="291" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">记下的 pid = tee（管道最后一段）</text>
+<line x1="765" y1="336" x2="1065" y2="336" stroke="#0891b2" stroke-width="1.8"/>
+<polygon points="1065,336 1056,331.5 1056,340.5" fill="#0891b2"/>
+<text x="771" y="329" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">stdout 经管道流向 tee</text>
+<line x1="765" y1="374" x2="465" y2="374" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="465,374 474,378.5 474,369.5" fill="#0f9d58"/>
+<text x="471" y="367" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">svn 退出码 1（网络错误）</text>
+<line x1="1065" y1="412" x2="465" y2="412" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="465,412 474,416.5 474,407.5" fill="#0f9d58"/>
+<text x="471" y="405" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">tee 退出码 0</text>
+<line x1="465" y1="450" x2="165" y2="450" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="165,450 174,454.5 174,445.5" fill="#dc2626"/>
+<text x="171" y="443" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">wait &lt;pid&gt; → 0</text>
+<line x1="165" y1="488" x2="199" y2="488" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="199" y1="488" x2="199" y2="502" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="199" y1="502" x2="171" y2="502" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="167,502 176,506.5 176,497.5" fill="#dc2626"/>
+<text x="171" y="481" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">判定“检出成功”，错误被吞</text>
+<line x1="165" y1="526" x2="1065" y2="526" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="1065,526 1056,521.5 1056,530.5" fill="#dc2626"/>
+<text x="171" y="519" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">kill &lt;pid&gt; 只杀 tee，svn 变孤儿继续跑</text>
+<rect x="40" y="578" width="560" height="92" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="56" y="608" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">修法一：不要管道</text>
+<text x="56" y="632" font-size="10.2" fill="#334155" xml:space="preserve">svn co url dir &gt; log 2&gt;&amp;1   # 退出码是 svn 的，日志照样有</text>
+<text x="56" y="650" font-size="10.2" fill="#334155" xml:space="preserve">缺点是终端上看不到实时进度，需要另开 tail -f。</text>
+<rect x="620" y="578" width="580" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="608" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">修法二：留管道但取对码</text>
+<text x="636" y="632" font-size="10.2" fill="#334155" xml:space="preserve">svn co url dir | tee log; rc=${PIPESTATUS[0]}</text>
+<text x="636" y="650" font-size="10.2" fill="#334155" xml:space="preserve">必须紧接着取：下一行命令就会把它覆盖。</text>
+<text x="636" y="668" font-size="10.2" fill="#334155" xml:space="preserve">要杀整条流水线用 kill -- -$pgid，不是 kill $!。</text>
+<text x="36" y="706" font-size="12.3" fill="#64748b" xml:space="preserve">模板：.图表模板/svg-figure-template.py</text>
+<text x="36" y="724" font-size="12.3" fill="#64748b" xml:space="preserve">语义见 bash 的 $! 与 PIPESTATUS；进程组细节见 Shell 篇图 05。</text>
+</svg>

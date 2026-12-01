@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="680" viewBox="0 0 1220 680" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="680" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 10 · 数组退化：sizeof 在定义处和传参后不一样</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">调用者手里的 a 是 4 个 int 的数组；传给函数后，形参只剩一个地址。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">数组长度不会随地址一起传过去，所以函数必须另收 len。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">数组对象</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">指针变量</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">丢失的信息</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 调用者：数组在栈上，长度 4</text>
+<rect x="60" y="210" width="480" height="220" fill="#f8fafc" rx="10" stroke="#475569" stroke-width="1"/>
+<text x="76" y="234" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">调用者 f(a)</text>
+<rect x="100" y="270" width="70" height="44" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="135" y="296" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="135" y="326" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1000</text>
+<rect x="176" y="270" width="70" height="44" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="211" y="296" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="211" y="326" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1004</text>
+<rect x="252" y="270" width="70" height="44" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="287" y="296" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="287" y="326" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1008</text>
+<rect x="328" y="270" width="70" height="44" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="363" y="296" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="363" y="326" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0x100c</text>
+<rect x="100" y="360" width="170" height="28" fill="#f2fcf5" rx="6" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="185" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">sizeof(a) = 16</text>
+<rect x="300" y="360" width="130" height="28" fill="#f2fcf5" rx="6" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="365" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">len = 4</text>
+<text x="680" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 被调函数：参数只剩首地址</text>
+<rect x="680" y="210" width="480" height="220" fill="#f8fafc" rx="10" stroke="#475569" stroke-width="1"/>
+<text x="696" y="234" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">void f(int a[4])</text>
+<rect x="720" y="270" width="210" height="44" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="825" y="297" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">a = 0x1000</text>
+<rect x="720" y="360" width="170" height="28" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="805" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">sizeof(a) = 8</text>
+<rect x="920" y="360" width="120" height="28" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="980" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">len = ?</text>
+<line x1="540" y1="320" x2="680" y2="320" stroke="#475569" stroke-width="2.2"/>
+<polygon points="680,320 671,315.5 671,324.5" fill="#475569"/>
+<text x="618" y="314" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">f(a)：只传首地址</text>
+<text x="700" y="410" font-size="9.4" fill="#dc2626" xml:space="preserve" font-weight="700">数组大小信息在这里丢失</text>
+<rect x="60" y="480" width="1100" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="76" y="510" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界：形参数组只是一种写法</text>
+<text x="76" y="534" font-size="10.2" fill="#334155" xml:space="preserve">`void f(int a[4])` 与 `void f(int *a)` 完全等价；`4` 只是给人看的注释。</text>
+<text x="76" y="552" font-size="10.2" fill="#334155" xml:space="preserve">函数内 `sizeof(a)` 得到的是指针大小（本图假设 8 字节），不是 16。</text>
+<text x="76" y="570" font-size="10.2" fill="#334155" xml:space="preserve">没有长度就无法判断 `a[3]` 是否越界；接口应写成 `f(const int *a, size_t len)`。</text>
+<text x="36" y="626" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="644" font-size="12.3" fill="#64748b" xml:space="preserve">指针宽度和 int 宽度随平台变化；这里用 8B/4B 演示。</text>
+</svg>

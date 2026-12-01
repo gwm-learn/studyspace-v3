@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="640" viewBox="0 0 1500 640" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1500" height="640" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1464" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 07 · ACS 请求分流：先看 Body，再看会话状态</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">Handler 只按 Body 的第一个元素和当前会话分流，不依赖 SOAPAction。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">空 Body 是 CPE 把话头交给 ACS 的时刻。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">正常推进</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">结束</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">错误</text>
+<rect x="610" y="200" width="280" height="58" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="610" y="200" width="4.5" height="58" fill="#475569" rx="2"/>
+<text x="623" y="219" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">POST /acs</text>
+<text x="623" y="236" font-size="9.6" fill="#334155" xml:space="preserve">认证 → 读 Body（限 1 MiB）</text>
+<rect x="36" y="320" width="271.2" height="57.4" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="36" y="320" width="4.5" height="57.4" fill="#d97706" rx="2"/>
+<text x="49" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">空 Body</text>
+<text x="49" y="356" font-size="9.6" fill="#334155" xml:space="preserve">CPE 没有更多请求</text>
+<line x1="656.67" y1="258" x2="171.6" y2="320" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="171.6,320 181.1,323.32 179.96,314.4" fill="#d97706"/>
+<text x="46" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 有 RPC→200；否则 204</text>
+<rect x="325.2" y="320" width="271.2" height="57.4" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="325.2" y="320" width="4.5" height="57.4" fill="#4f46e5" rx="2"/>
+<text x="338.2" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">Inform</text>
+<text x="338.2" y="356" font-size="9.6" fill="#334155" xml:space="preserve">会话开始</text>
+<line x1="703.33" y1="258" x2="460.8" y2="320" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="460.8,320 470.63,322.13 468.41,313.41" fill="#4f46e5"/>
+<text x="335.2" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 建会话 + 200 InformResponse</text>
+<rect x="614.4" y="320" width="271.2" height="57.4" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="614.4" y="320" width="4.5" height="57.4" fill="#4f46e5" rx="2"/>
+<text x="627.4" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">*Response</text>
+<text x="627.4" y="356" font-size="9.6" fill="#334155" xml:space="preserve">上一条 RPC 的结果</text>
+<line x1="750" y1="258" x2="750" y2="320" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="750,320 754.5,311 745.5,311" fill="#4f46e5"/>
+<text x="624.4" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 记录 → 继续/204</text>
+<rect x="903.6" y="320" width="271.2" height="57.4" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="903.6" y="320" width="4.5" height="57.4" fill="#dc2626" rx="2"/>
+<text x="916.6" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">Fault</text>
+<text x="916.6" y="356" font-size="9.6" fill="#334155" xml:space="preserve">CPE 报错</text>
+<line x1="796.67" y1="258" x2="1039.2" y2="320" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="1039.2,320 1031.59,313.41 1029.37,322.13" fill="#dc2626"/>
+<text x="913.6" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 记录 → 继续/终止</text>
+<rect x="1192.8" y="320" width="271.2" height="57.4" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="1192.8" y="320" width="4.5" height="57.4" fill="#0891b2" rx="2"/>
+<text x="1205.8" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">CPE RPC</text>
+<text x="1205.8" y="356" font-size="9.6" fill="#334155" xml:space="preserve">如 TransferComplete</text>
+<line x1="843.33" y1="258" x2="1328.4" y2="320" stroke="#0891b2" stroke-width="1.8"/>
+<polygon points="1328.4,320 1320.04,314.4 1318.9,323.32" fill="#0891b2"/>
+<text x="1202.8" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 回 Response，等下一个 POST</text>
+<rect x="36" y="470" width="1428" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="500" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="52" y="524" font-size="10.2" fill="#334155" xml:space="preserve">XML 不合法、会话缺失/过期、协议违规：HTTP 400，不带 SOAP。</text>
+<text x="52" y="542" font-size="10.2" fill="#334155" xml:space="preserve">认证失败：HTTP 401；不要在处理链里把 401 当成 RPC 错误。</text>
+<text x="36" y="586" font-size="12.3" fill="#64748b" xml:space="preserve">图源：50-软件开发/54-Go/04-HTTP服务与TR-069-ACS.md</text>
+<text x="36" y="604" font-size="12.3" fill="#64748b" xml:space="preserve">生成：.图表模板/svg-figure-template.py</text>
+</svg>

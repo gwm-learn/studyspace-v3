@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="720" viewBox="0 0 1220 720" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="720" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 19 · 位域：共享存储单元，位序由实现决定</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">a:3、b:5、c:8 共 16 位，正好装进一个 16 位单元。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">但 a 从低位还是高位开始，标准没有统一；所以位域不适合直接当线格式。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">a:3</text>
+<line x1="117.8" y1="142" x2="147.8" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="155.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">b:5</text>
+<line x1="199.6" y1="142" x2="229.6" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="237.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">c:8</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 同一个结构体，两种位序</text>
+<text x="36" y="206" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">struct flags { unsigned a:3; unsigned b:5; unsigned c:8; };</text>
+<text x="36" y="282" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700">LSB-first：a 从 bit0 开始</text>
+<rect x="180" y="260" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="202" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="202" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="226" y="260" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="248" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="248" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="272" y="260" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="294" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="294" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="318" y="260" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="340" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="340" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="260" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="386" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="386" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="410" y="260" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="432" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="432" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="456" y="260" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="478" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="478" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="502" y="260" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="524" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="524" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="548" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="570" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="570" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="594" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="616" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="616" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<rect x="640" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="662" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="662" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">10</text>
+<rect x="686" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="708" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="708" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">11</text>
+<rect x="732" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="754" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="754" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">12</text>
+<rect x="778" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="800" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="800" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">13</text>
+<rect x="824" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="846" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="846" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">14</text>
+<rect x="870" y="260" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="892" y="280.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="892" y="306" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">15</text>
+<line x1="180" y1="250" x2="316" y2="250" stroke="#0f9d58" stroke-width="2"/>
+<text x="248" y="244" font-size="9" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">a:3</text>
+<line x1="318" y1="250" x2="546" y2="250" stroke="#d97706" stroke-width="2"/>
+<text x="432" y="244" font-size="9" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">b:5</text>
+<line x1="548" y1="250" x2="914" y2="250" stroke="#4f46e5" stroke-width="2"/>
+<text x="731" y="244" font-size="9" fill="#4f46e5" xml:space="preserve" font-weight="700" text-anchor="middle">c:8</text>
+<text x="36" y="412" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700">MSB-first：a 从 bit15 开始</text>
+<rect x="180" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="202" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="202" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="226" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="248" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="248" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="272" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="294" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="294" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="318" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="340" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="340" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="386" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="386" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="410" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="432" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="432" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="456" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="478" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="478" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="502" y="390" width="44" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="524" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="524" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="548" y="390" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="570" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="570" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="594" y="390" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="616" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="616" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<rect x="640" y="390" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="662" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="662" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">10</text>
+<rect x="686" y="390" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="708" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="708" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">11</text>
+<rect x="732" y="390" width="44" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="754" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="754" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">12</text>
+<rect x="778" y="390" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="800" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="800" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">13</text>
+<rect x="824" y="390" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="846" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="846" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">14</text>
+<rect x="870" y="390" width="44" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="892" y="410.6" font-size="9" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="892" y="436" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">15</text>
+<line x1="778" y1="380" x2="914" y2="380" stroke="#0f9d58" stroke-width="2"/>
+<text x="846" y="374" font-size="9" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">a:3</text>
+<line x1="548" y1="380" x2="776" y2="380" stroke="#d97706" stroke-width="2"/>
+<text x="662" y="374" font-size="9" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">b:5</text>
+<line x1="180" y1="380" x2="546" y2="380" stroke="#4f46e5" stroke-width="2"/>
+<text x="363" y="374" font-size="9" fill="#4f46e5" xml:space="preserve" font-weight="700" text-anchor="middle">c:8</text>
+<text x="36" y="470" font-size="9.8" fill="#64748b" xml:space="preserve">同一组字段值：a=5(101)，b=17(10001)，c=0xA5(10100101)。</text>
+<text x="36" y="494" font-size="9.8" fill="#64748b" xml:space="preserve">两种实现写出的 16 位字不同；接收方按另一种位序读就会得到别的值。</text>
+<rect x="36" y="526" width="1140" height="107" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="52" y="556" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">安全写法：不要依赖位域布局，用显式移位和掩码</text>
+<text x="52" y="580" font-size="10.2" fill="#334155" xml:space="preserve">编码：w = (a &amp; 0x7) | ((b &amp; 0x1F) &lt;&lt; 3) | ((uint16_t)c &lt;&lt; 8);</text>
+<text x="52" y="597" font-size="10.2" fill="#334155" xml:space="preserve">解码：a = w &amp; 0x7;  b = (w &gt;&gt; 3) &amp; 0x1F;  c = (w &gt;&gt; 8) &amp; 0xFF;</text>
+<text x="52" y="614" font-size="10.2" fill="#334155" xml:space="preserve">线格式先约定好每个字段的位偏移和字节序，再写编码/解码函数；不要直接 memcpy 位域结构体。</text>
+<text x="36" y="666" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="684" font-size="12.3" fill="#64748b" xml:space="preserve">位域的分配单位、跨单元规则、符号性都依实现；图中假设 16 位单元且字段连续。</text>
+</svg>

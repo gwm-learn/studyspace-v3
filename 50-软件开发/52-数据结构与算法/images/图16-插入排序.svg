@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="660" viewBox="0 0 1220 660" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="660" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 16 · 插入排序：像理牌，左边始终有序</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数组 [5, 1, 4, 2, 8]；绿色是已经理好的前缀，橙色是正在插入的元素。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">取一个元素，在有序前缀里从右往左找位置，比它大的都往右挪一格。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">有序前缀</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">正在插入</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">未处理</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 五步走查</text>
+<text x="36" y="219" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">初始</text>
+<rect x="196" y="200" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="215" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="215" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="238" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="257" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="257" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="280" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="299" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="299" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="322" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="341" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="341" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="383" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="383" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="214" y="254" font-size="9.4" fill="#64748b" xml:space="preserve">前缀只有 5</text>
+<text x="36" y="299" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">取 1：5 后移</text>
+<rect x="196" y="280" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="215" y="299.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="215" y="323" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="238" y="280" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="257" y="299.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="257" y="323" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="280" y="280" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="299" y="299.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="299" y="323" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="322" y="280" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="341" y="299.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="341" y="323" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="280" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="383" y="299.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="383" y="323" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="214" y="334" font-size="9.4" fill="#64748b" xml:space="preserve">1 &lt; 5，插到 5 前面</text>
+<text x="36" y="379" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">取 4：5 后移</text>
+<rect x="196" y="360" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="215" y="379.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="215" y="403" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="238" y="360" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="257" y="379.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="257" y="403" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="280" y="360" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="299" y="379.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="299" y="403" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="322" y="360" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="341" y="379.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="341" y="403" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="360" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="383" y="379.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="383" y="403" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="214" y="414" font-size="9.4" fill="#64748b" xml:space="preserve">1 &lt; 4 &lt; 5，插到中间</text>
+<text x="36" y="459" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">取 2：4、5 后移</text>
+<rect x="196" y="440" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="215" y="459.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="215" y="483" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="238" y="440" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="257" y="459.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="257" y="483" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="280" y="440" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="299" y="459.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="299" y="483" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="322" y="440" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="341" y="459.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="341" y="483" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="440" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="383" y="459.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="383" y="483" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="214" y="494" font-size="9.4" fill="#64748b" xml:space="preserve">1 &lt; 2 &lt; 4，插到 1 后面</text>
+<text x="36" y="539" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">取 8：不动</text>
+<rect x="196" y="520" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="215" y="539.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="215" y="563" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="238" y="520" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="257" y="539.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="257" y="563" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="280" y="520" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="299" y="539.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="299" y="563" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="322" y="520" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="341" y="539.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="341" y="563" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="364" y="520" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="383" y="539.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="383" y="563" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="214" y="574" font-size="9.4" fill="#64748b" xml:space="preserve">8 最大，直接放末尾</text>
+<rect x="640" y="196" width="500" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="656" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么工程里常用它</text>
+<text x="656" y="250" font-size="10.2" fill="#334155" xml:space="preserve">n 小（&lt;16）时常数比快排/归并小，混合排序用它收尾。</text>
+<text x="656" y="268" font-size="10.2" fill="#334155" xml:space="preserve">近乎有序时，每个元素只挪一两格，接近 O(n)。</text>
+<text x="656" y="286" font-size="10.2" fill="#334155" xml:space="preserve">稳定、原地、实现短，嵌入式场景很常见。</text>
+<rect x="640" y="340" width="500" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="656" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="656" y="394" font-size="10.2" fill="#334155" xml:space="preserve">最坏（逆序）每轮都要挪满前缀，O(n²)。</text>
+<text x="656" y="412" font-size="10.2" fill="#334155" xml:space="preserve">二分插入只把比较降到 O(n log n)，移动仍是 O(n²)。</text>
+<text x="656" y="430" font-size="10.2" fill="#334155" xml:space="preserve">数据量大且随机时，不要单独用它。</text>
+<text x="36" y="606" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="624" font-size="12.3" fill="#64748b" xml:space="preserve">“后移”是数组插入的核心动作；链表插入不需要搬移，但找位置仍要扫描。</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="700" viewBox="0 0 1220 700" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="700" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 25 · extern &quot;C&quot;：只改 C++ 的名字修饰</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">C++ 会把函数名改编成带参数信息的符号；C 不会。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">没有 extern &quot;C&quot; 时，C++ 目标文件里的符号名和 C 库对不上，链接器报 undefined reference。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">C 符号</text>
+<line x1="133.2" y1="142" x2="163.2" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="171.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">C++ 修饰名</text>
+<line x1="254.6" y1="142" x2="284.6" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="292.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">链接成功</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 没有 extern &quot;C&quot;：符号名对不上</text>
+<rect x="60" y="220" width="220" height="80" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="220" width="4.5" height="80" fill="#4f46e5" rx="2"/>
+<text x="73" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C++ 调用方</text>
+<text x="73" y="256" font-size="8.8" fill="#334155" xml:space="preserve">module_init();</text>
+<rect x="320" y="220" width="200" height="80" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="320" y="220" width="4.5" height="80" fill="#dc2626" rx="2"/>
+<text x="333" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C++ 目标文件</text>
+<text x="333" y="256" font-size="8.8" fill="#334155" xml:space="preserve">_Z11module_initv</text>
+<rect x="60" y="340" width="220" height="80" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="60" y="340" width="4.5" height="80" fill="#0f9d58" rx="2"/>
+<text x="73" y="359" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C 实现</text>
+<text x="73" y="376" font-size="8.8" fill="#334155" xml:space="preserve">int module_init(void)</text>
+<rect x="320" y="340" width="200" height="80" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="320" y="340" width="4.5" height="80" fill="#0f9d58" rx="2"/>
+<text x="333" y="359" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C 目标文件</text>
+<text x="333" y="376" font-size="8.8" fill="#334155" xml:space="preserve">module_init</text>
+<line x1="280" y1="260" x2="320" y2="260" stroke="#475569" stroke-width="1.6"/>
+<polygon points="320,260 311,255.5 311,264.5" fill="#475569"/>
+<line x1="280" y1="380" x2="320" y2="380" stroke="#475569" stroke-width="1.6"/>
+<polygon points="320,380 311,375.5 311,384.5" fill="#475569"/>
+<line x1="420" y1="300" x2="420" y2="340" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+<polygon points="420,340 424.5,331 415.5,331" fill="#dc2626"/>
+<text x="430" y="324" font-size="9.2" fill="#dc2626" xml:space="preserve" font-weight="700">名字不同</text>
+<text x="60" y="450" font-size="9.4" fill="#dc2626" xml:space="preserve">链接器找不到 module_init（C++ 里叫 _Z11module_initv）→ undefined reference</text>
+<text x="640" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 有 extern &quot;C&quot;：两边都叫 module_init</text>
+<text x="640" y="210" font-size="9.2" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">#ifdef __cplusplus</text>
+<text x="640" y="230" font-size="9.2" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">extern &quot;C&quot; {</text>
+<text x="640" y="250" font-size="9.2" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">int module_init(void);</text>
+<text x="640" y="270" font-size="9.2" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">}</text>
+<text x="640" y="290" font-size="9.2" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">#endif</text>
+<rect x="640" y="330" width="220" height="80" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="640" y="330" width="4.5" height="80" fill="#0f9d58" rx="2"/>
+<text x="653" y="349" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C++ 目标文件</text>
+<text x="653" y="366" font-size="8.8" fill="#334155" xml:space="preserve">module_init</text>
+<rect x="940" y="330" width="200" height="80" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="940" y="330" width="4.5" height="80" fill="#0f9d58" rx="2"/>
+<text x="953" y="349" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">C 目标文件</text>
+<text x="953" y="366" font-size="8.8" fill="#334155" xml:space="preserve">module_init</text>
+<line x1="860" y1="370" x2="940" y2="370" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="940,370 931,365.5 931,374.5" fill="#0f9d58"/>
+<text x="640" y="450" font-size="9.6" fill="#0f9d58" xml:space="preserve">名字一致 → 链接成功。</text>
+<rect x="60" y="500" width="1100" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="76" y="530" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="76" y="554" font-size="10.2" fill="#334155" xml:space="preserve">extern &quot;C&quot; 只影响名字修饰，不改变参数类型、返回值或 ABI 调用约定。</text>
+<text x="76" y="572" font-size="10.2" fill="#334155" xml:space="preserve">C++ 侧仍然要做类型检查；头文件里的声明必须和 C 实现完全一致，否则 UB。</text>
+<text x="76" y="590" font-size="10.2" fill="#334155" xml:space="preserve">C 代码不需要写 extern &quot;C&quot;，用 #ifdef __cplusplus 包住即可。</text>
+<text x="36" y="646" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="664" font-size="12.3" fill="#64748b" xml:space="preserve">修饰名格式依 Itanium C++ ABI；不同编译器/平台可能不同，以 nm 输出为准。</text>
+</svg>

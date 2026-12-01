@@ -2,7 +2,7 @@
 title: Compose 与交叉编译环境
 tags: [工具, Docker, Compose, 交叉编译, 构建环境]
 status: draft
-updated: 2026-11-22
+updated: 2026-12-01
 layer: 60-工具与环境/62-Docker
 ---
 
@@ -51,6 +51,9 @@ Compose：compose.yaml ──► project（services + networks + volumes）─�
 | 顶层结构 | `services`、`networks`、`volumes`、`configs`、`secrets` |
 | 常用服务字段 | `image`、`build`、`command`、`environment`、`ports`、`volumes`、`depends_on` |
 | 项目隔离 | 项目名 + 网络/卷前缀，默认按目录名生成 |
+| 组合机制 | `include`（引入文件）、`extends`（继承服务）、`x-` 锚点 |
+| 变量优先级 | shell 环境 > `--env-file`/`.env` > Compose 默认值 |
+| 健康检查 | 0 healthy、1 unhealthy、2 reserved |
 | 生命周期 | `up`、`ps`、`logs`、`exec`、`stop`、`down` |
 | 交叉编译 | 工具链镜像 + bind mount + 构建脚本 |
 | 离线分发 | `docker save` / `docker load`，或私有 registry |
@@ -94,6 +97,10 @@ volumes:
 | `volumes` | 定义命名卷 | 服务里引用，删除容器不删卷 |
 | `configs` | 非敏感配置 | Swarm 场景常用 |
 | `secrets` | 敏感数据 | 单机 Compose 也支持文件式 secret |
+| `include` | 引入另一份 Compose 文件 | 版本较新；路径相对当前文件，适合拆分基础设施 |
+| `name` | 显式指定项目名 | 覆盖默认的目录名 |
+
+`x-` 开头的顶层键是扩展字段，Compose 不解释它，专门留给 YAML 锚点复用：把公共片段定义成 `x-common: &common`，服务里用 `<<: *common` 展开。锚点是 YAML 语法，在 Compose 合并之前就生效。
 
 ### 3.2 服务常用字段
 
@@ -111,27 +118,44 @@ volumes:
 | `depends_on` | 启动顺序 | 默认只保证启动，不保证就绪 |
 | `healthcheck` | 健康检查 | 需要镜像内有检查命令 |
 | `restart` | 重启策略 | 与 `docker run --restart` 相同 |
+| `platform` | 指定镜像平台 | 与 build 的 `platforms` 不是一回事 |
+| `pull_policy` | 拉取策略 | `always`/`missing`/`never`/`build`，选项随版本变化 |
+| `init` | 用 tini 作为 PID 1 | 镜像里需要有 `docker-init` |
+| `stop_grace_period` | stop 的宽限期 | 覆盖默认 10s，慢退出服务要调大 |
+| `develop.watch` | 文件变更触发同步/重建 | 需要 Compose watch 支持，不是生产热更新 |
 | `profiles` | 按需启用服务 | `--profile` 控制 |
 | `extends` | 继承另一个服务定义 | 可跨文件，见 3.5 |
 | `deploy.resources` | 资源限制 | Compose 本地支持部分字段 |
 
 ### 3.3 变量插值与多文件覆盖
 
-Compose 会读取同目录 `.env`，并在 YAML 中做 `${VAR}` 插值：
-
-```yaml
-services:
-  app:
-    image: "registry.local/app:${TAG:-latest}"
-```
-
-多文件覆盖：
+Compose 会读取同目录 `.env`，并在 YAML 中做 `${VAR}` 插值。多文件覆盖：
 
 ```bash
 docker compose -f compose.yaml -f compose.override.yaml up -d
 ```
 
-后面的文件覆盖前面的同名字段，适合"基础配置 + 本地开发覆盖"。注意：`ports`、`volumes` 等列表字段的合并规则与标量不同，实际以 Compose 规范为准。
+后面的文件覆盖前面的同名字段，适合"基础配置 + 本地开发覆盖"。合并不是简单的"后来者全赢"，按字段类型分：
+
+| 字段类型 | 默认行为 | 边界 |
+| --- | --- | --- |
+| 标量（`image`、`command`） | 后者覆盖前者 | 空值也会覆盖 |
+| 映射（`environment`、`build.args`） | 按键合并，同名覆盖 | 想删掉某个键，不能只写空值 |
+| 序列（`ports`、`volumes`） | **追加**，不是替换 | 想"只要这几个"会得到"两批都要" |
+| `!reset` / `!override` | 清空 / 替换序列 | 版本相关（Compose 2.24+），先 `compose config` 验证 |
+
+变量插值的优先级（从高到低）：**shell 环境变量 → `--env-file` / 项目目录的 `.env` → Compose 文件里的默认值**。
+
+```yaml
+services:
+  app:
+    image: "registry.local/app:${TAG:-latest}"   # 缺省用 latest
+    environment:
+      TOKEN: "${TOKEN:?TOKEN is required}"        # 缺失时直接报错
+      LITERAL: "$$HOME"                            # 输出字面量 $HOME
+```
+
+> **边界**：`.env` 默认取**项目目录**下那份，不是 `-f` 文件所在目录；多文件时用 `--env-file` 显式指定。变量拼错时 Compose 不会报错，只会得到空字符串——这是"配置看起来对、服务起不来"的常见来源。
 
 > **一条排障习惯**：任何时候先看"最终生效的配置"，而不是盯着某个文件猜。
 >
@@ -194,15 +218,29 @@ services:
       service: base
 ```
 
-合并规则与"多文件覆盖"不完全一样，容易踩的点：
+`include` 与 `extends` 解决的不是同一个问题：
 
-| 字段类型 | 默认行为 | 例子 |
-| --- | --- | --- |
-| 标量 | 后者覆盖前者 | `command`、`image` |
-| 映射（`environment`、`build.args`） | 按键合并，同名覆盖 | 可以只覆盖一个变量 |
-| 序列（`ports`、`volumes`） | **追加**，不是替换 | 想"只要这几个"会得到"两批都要" |
+- `extends` 继承**一个服务**的字段，适合共享构建参数、挂载和用户配置。
+- `include` 把**另一份 Compose 文件**整体并入当前项目，可跨目录复用整套服务；适合把监控、数据库等基础设施拆出去。
+- `x-` 锚点复用**同一文件内**的片段，在 Compose 合并之前由 YAML 解析器展开。
 
-> **待验证**：Compose 规范较新版本支持 `!reset` / `!override` 标签来改变序列合并行为，但可用性随 Compose CLI 版本变化。不确定时，用 `docker compose config` 看结果，别凭记忆推断。
+```yaml
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+
+services:
+  app:
+    <<: *common
+    image: app:1.0
+```
+
+> **边界**：锚点是 YAML 语法，`include` 是 Compose 语义，`!reset/!override` 是合并阶段的标签；三者不在同一层，混用时先 `docker compose config` 看最终结果。
+
+合并的基本规则（标量覆盖、映射按键合并、序列追加）与多文件覆盖相同，见上文 3.3。`extends` 还有一条额外边界：**`links`、`volumes_from`、`depends_on` 不会被继承**，需要在使用方显式重写；否则会得到"看起来继承了，实际没带依赖"的配置。
+
+> **待验证**：不同 Compose 版本对"哪些键不继承"的范围不完全一致（例如 `depends_on` 在部分版本会被继承），以 `docker compose config` 的展开结果为准。
 
 ## 4 · 编排与交叉编译流程
 
@@ -275,6 +313,17 @@ docker run --rm -it \
 | 中间产物 | `--mount=type=cache` | 第二次构建不必全量重编（见 [01 §4.4](./01-镜像分层与构建.md)） |
 | 产物 | 写到挂载目录 | 宿主机可直接打包/签名 |
 | 离线 | `docker save/load` | 内网/无外网环境分发 |
+
+**产物验收不能只看"构建成功"**。交叉编译最常见的失败是"编出来了，但架构不对或动态库缺失"，构建命令本身不会报错：
+
+| 检查 | 命令 | 看到什么才算对 |
+| --- | --- | --- |
+| 架构 | `file app` / `readelf -h app` | `Machine: AArch64` 等目标架构，不是 x86-64 |
+| 动态库 | `readelf -d app` | 依赖的库在目标 rootfs 里存在 |
+| 符号版本 | `readelf -s app` / `nm -D app` | 没有超出目标 glibc 版本的符号 |
+| 段与大小 | `size app` | 与预期量级一致，没有误链调试库 |
+
+> **边界**：`ldd` 在宿主上跑的是宿主 loader，不能直接验证目标 rootfs 的依赖；要在目标机，或 `qemu-<arch>` + sysroot 下验证。
 
 ### 4.3 用 Compose 管理构建环境
 
@@ -379,24 +428,51 @@ created ──up──► running ──stop──► exited ──start──�
 | --- | --- | --- |
 | created | 容器已创建未启动 | `docker compose ps -a` |
 | running | 服务在运行 | `docker compose ps` |
+| restarting | 退出后按策略重启中 | `docker compose ps` |
 | exited | 主进程退出 | `docker compose ps -a` |
 | healthy / unhealthy | 健康检查结果 | `docker compose ps` 的状态列 |
 | completed | 一次性任务成功结束 | `service_completed_successfully` 依赖它 |
+| removing | 正在删除 | `down` 过程中的短暂状态 |
 
 ### 5.2 依赖顺序的边界
 
-`depends_on` 有两种语义：
+`depends_on` 不止"启动顺序"一种，按 `condition` 分四种：
 
 ```yaml
-# 只保证启动顺序：db 容器启动了，但不代表数据库可连接
+# 1. 只保证启动顺序：db 容器启动了，但不代表数据库可连接
 depends_on:
   - db
 
-# 等健康检查通过：需要 db 定义 healthcheck
+# 2. 等进程启动：比 1 多一步，仍不保证端口可连
+depends_on:
+  db:
+    condition: service_started
+
+# 3. 等健康检查通过：需要 db 定义 healthcheck
 depends_on:
   db:
     condition: service_healthy
+
+# 4. 等一次性任务成功结束：适合构建/迁移
+depends_on:
+  migrate:
+    condition: service_completed_successfully
 ```
+
+![图 12 · depends_on 的四种等待语义](images/图12-depends_on语义.svg)
+
+**读图**：四个分支从"容器创建"到"健康/完成"，箭头标出 `app` 在哪个点被放行。越往右等得越久、越接近"真的可用"，代价是启动更慢，且依赖服务必须提供对应信号（健康检查或退出码）。
+
+> 图源：`images/图12-depends_on语义.svg`
+
+| 写法 | 等到哪一步 | 边界 |
+| --- | --- | --- |
+| `depends_on: [db]` | 容器创建/启动 | 不保证进程可用，最常见误用 |
+| `condition: service_started` | db 进程已启动 | 仍不保证端口已监听 |
+| `condition: service_healthy` | healthcheck 通过 | db 必须定义 healthcheck，且 `start_period` 足够 |
+| `condition: service_completed_successfully` | 一次性任务 exit 0 | 只保证退出码，不保证产物完整 |
+| `required: false` | 依赖不可用时仍启动本服务 | 版本相关 |
+| `restart: true` | 依赖更新时本服务跟着重启 | 版本相关，别和容器 `restart` 策略混淆 |
 
 即使配置了健康检查，应用仍应实现重试/退避；容器编排只能降低启动时的竞态，不能替代应用层的容错。
 
@@ -411,7 +487,16 @@ Compose 没有"协议定时器"，但健康检查有周期参数：
 | `interval` | 检查间隔 | 30s |
 | `timeout` | 单次检查超时 | 30s |
 | `retries` | 连续失败多少次判定 unhealthy | 3 |
-| `start_period` | 启动宽限期 | 0s |
+| `start_period` | 启动宽限期，期间失败不计入 `retries` | 0s |
+| `start_interval` | 宽限期内的检查间隔 | 5s（版本相关） |
+
+健康检查的退出码只有三种含义：
+
+| 退出码 | 含义 | 处理 |
+| --- | --- | --- |
+| 0 | healthy | 状态转为 healthy |
+| 1 | unhealthy | 累计到 `retries` 后标记 unhealthy |
+| 2 | reserved | 不要用，行为由运行时保留 |
 
 健康检查失败不会自动重启容器（除非编排层另有策略），它只是把状态标成 unhealthy。
 
@@ -425,6 +510,8 @@ healthcheck:
   retries: 3
   start_period: 40s     # 给 40 秒启动时间，期间失败不计数
 ```
+
+> **边界**：健康检查命令在容器内执行，镜像里没有 `curl`/`wget` 时，`CMD` 形式会直接失败；要么换成镜像里已有的工具，要么用 `CMD-SHELL` 并确认 shell 存在。`HEALTHCHECK NONE`（Dockerfile）或 `healthcheck.disable: true`（Compose，版本相关）可以关掉继承来的检查。
 
 > **推论**：`interval` 决定"多久发现故障"，`start_period` 决定"多久内不追究"。前者影响恢复速度，后者影响启动成功率，两者不要混用同一个值。
 
@@ -471,7 +558,10 @@ Compose 适合单机多容器：开发环境、测试环境、小型部署。它
 - "镜像里有工具链，容器就能跑"：还要挂载源码、设置工作目录、传入正确的环境变量。
 - "`docker save` 能备份数据库"：只备份镜像，数据在 volume 里。
 - "`.env` 会自动被所有 `-f` 文件读取"：`.env` 默认取**项目目录**下那份，`--env-file` 才能显式指定。
-- "列表字段覆盖文件里写一份就替换"：默认是追加，结果常常是"两批都要"。
+- "列表字段覆盖文件里写一份就替换"：默认是追加，结果常常是"两批都要"；要替换得用 `!override`（版本相关）。
+- "`include` 和 `extends` 是一回事"：`include` 并入整份文件，`extends` 只继承一个服务。
+- "`docker compose up` 会重建所有容器"：只有配置或镜像变化才重建；`--force-recreate` 才强制。
+- "写了 `service_healthy` 就一定等到就绪"：依赖服务必须定义 healthcheck，且 `start_period` 要覆盖真实启动时间。
 
 ## 7 · 与相邻主题的关系
 
@@ -504,7 +594,19 @@ Compose 适合单机多容器：开发环境、测试环境、小型部署。它
 | profile | — | 按需启用服务的分组机制。 |
 | extends | — | 继承另一个服务定义的机制，可跨文件。 |
 | override | — | 覆盖文件机制，按顺序合并多个 Compose 文件。 |
+| include | — | 把另一份 Compose 文件整体并入当前项目。 |
+| anchor | YAML Anchor | YAML 的 `&name`/`*name`/`<<` 复用语法。 |
+| !reset / !override | — | Compose 合并时清空/替换序列的标签，版本相关。 |
+| pull_policy | — | 镜像拉取策略。 |
+| stop_grace_period | — | stop 的宽限期，覆盖默认 10s。 |
+| start_interval | — | 健康检查启动宽限期内的检查间隔。 |
+| service_completed_successfully | — | 依赖服务以退出码 0 结束的条件。 |
+| required | — | `depends_on` 的字段，依赖不可用时是否仍启动本服务。 |
+| restart | — | `depends_on` 的字段，依赖更新时联动重启本服务。 |
 | bind mount | — | 把宿主目录挂载进容器。 |
+| sysroot | — | 交叉编译使用的目标根文件系统。 |
+| readelf | — | 读取 ELF 头、段和符号的工具。 |
+| ccache | — | 编译缓存工具，复用目标文件加速重建。 |
 | UID / GID | User Identifier / Group Identifier | 用户 ID / 组 ID。 |
 | SDK | Software Development Kit | 软件开发工具包。 |
 | toolchain | — | 编译器、链接器、库和构建工具的集合。 |
@@ -517,9 +619,10 @@ Compose 适合单机多容器：开发环境、测试环境、小型部署。它
 
 **标准与文档**
 
-- Docker Compose 官方文档：Compose file reference、services、networks、volumes、extends、merge
+- Docker Compose 官方文档：Compose file reference、services、networks、volumes、extends、include、merge、depends_on、healthcheck
 - Docker 官方文档：Buildx、Multi-platform builds、Save/Load
-- Compose Specification：`service_completed_successfully`、`profiles`、变量插值、合并规则
+- Compose Specification：`service_completed_successfully`、`profiles`、变量插值、合并规则、`!reset`/`!override`
+- GNU binutils：`readelf`、`size`、`nm`；ccache 文档
 
 **关联**
 
@@ -531,6 +634,6 @@ Compose 适合单机多容器：开发环境、测试环境、小型部署。它
 
 ---
 
-> **本篇定位**：讲清 Compose 的声明式模型、多文件覆盖与依赖顺序，以及交叉编译环境的落地方式；不展开 Kubernetes 编排。
+> **本篇定位**：讲清 Compose 的声明式模型、多文件覆盖与合并规则、依赖顺序与健康检查，以及交叉编译环境的落地与产物验收；不展开 Kubernetes 编排。
 > **素材来源**：`studyspace-v2/10.工程方法/3.开发环境/01-docker-examples/`（Q22/T750 的 UID/GID、bind mount、save/load 实践）、`studyspace/4.其他技能/1.docker/docker.md`（build/run/macvlan 示例）、`studyspace-v2/10.工程方法/3.开发环境/02-WSL2.md`（Docker 安装），Compose 部分按官方规范补写。
-> **待验证**：Compose 各版本对 `deploy`、`profiles`、`platforms`、`!reset`/`!override` 与 `depends_on.condition` 的支持范围不同；不同平台的 bind mount 性能差异需实测。
+> **待验证**：Compose 各版本对 `include`、`deploy`、`profiles`、`platforms`、`!reset`/`!override`、`depends_on.required/restart`、`healthcheck.start_interval/disable` 的支持范围不同；不同平台的 bind mount 性能差异需实测。

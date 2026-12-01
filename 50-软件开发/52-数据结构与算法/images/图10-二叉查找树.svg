@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="800" viewBox="0 0 1220 800" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="800" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 10 · 二叉查找树：左小右大，一路向下</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">查 6：8 → 3 → 6；每往下一层，候选范围就砍掉一半（平衡时）。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">如果把有序数据依次插入，树会退化成一条链，查找变回 O(n)。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">查找路径</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">普通节点</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 平衡形态：每次比较都能排除一侧</text>
+<rect x="279" y="215" width="42" height="30" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.3"/>
+<text x="300" y="234" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<rect x="169" y="295" width="42" height="30" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.3"/>
+<text x="190" y="314" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="389" y="295" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="410" y="314" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<rect x="109" y="375" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="130" y="394" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<rect x="229" y="375" width="42" height="30" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.3"/>
+<text x="250" y="394" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<rect x="449" y="375" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="470" y="394" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">14</text>
+<rect x="189" y="455" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="210" y="474" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<rect x="269" y="455" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="290" y="474" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<rect x="409" y="455" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="430" y="474" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">13</text>
+<line x1="300" y1="245" x2="190" y2="295" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="300" y1="245" x2="410" y2="295" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="190" y1="325" x2="130" y2="375" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="190" y1="325" x2="250" y2="375" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="410" y1="325" x2="470" y2="375" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="250" y1="405" x2="210" y2="455" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="250" y1="405" x2="290" y2="455" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="470" y1="405" x2="430" y2="455" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="130" y="540" font-size="9.8" fill="#64748b" xml:space="preserve">查 6 只走了 3 步：8（向右找小的）→ 3（向右）→ 6（命中）。</text>
+<text x="130" y="562" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">平衡时树高 ≈ log₂n，100 万个节点约 20 层。</text>
+<text x="680" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 退化形态：有序插入变成链表</text>
+<rect x="819" y="215" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="840" y="234" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<rect x="819" y="285" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="840" y="304" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<line x1="840" y1="245" x2="840" y2="285" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="819" y="355" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="840" y="374" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<line x1="840" y1="315" x2="840" y2="355" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="819" y="425" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="840" y="444" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<line x1="840" y1="385" x2="840" y2="425" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="819" y="495" width="42" height="30" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.3"/>
+<text x="840" y="514" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<line x1="840" y1="455" x2="840" y2="495" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="900" y="250" font-size="9.4" fill="#64748b" xml:space="preserve">只往右</text>
+<text x="700" y="580" font-size="9.8" fill="#64748b" xml:space="preserve">查 5 要比较 5 次；n 个节点最坏 n 次。</text>
+<rect x="700" y="606" width="460" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="716" y="636" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="716" y="660" font-size="10.2" fill="#334155" xml:space="preserve">平均 O(log n) 只在“随机插入”时成立。</text>
+<text x="716" y="678" font-size="10.2" fill="#334155" xml:space="preserve">删除有两个孩子的节点，要用后继/前驱替换。</text>
+<text x="716" y="696" font-size="10.2" fill="#334155" xml:space="preserve">重复 key 要约定放左边还是右边，否则行为不确定。</text>
+<text x="36" y="746" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="764" font-size="12.3" fill="#64748b" xml:space="preserve">中序遍历 BST 会得到有序序列，这也是它支持范围查询的基础。</text>
+</svg>

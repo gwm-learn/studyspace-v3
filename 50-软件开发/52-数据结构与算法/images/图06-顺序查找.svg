@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="540" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 06 · 顺序查找：从头到尾，一个一个比</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">目标 key=4；橙色是当前正在比较的元素，灰色表示已经排除。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">数组没有排序也能用，代价是比较次数随 n 线性增长。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">当前比较</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已排除</text>
+<line x1="237" y1="142" x2="267" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="275" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">命中</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 一次完整走查：数组 [7, 3, 9, 4, 8]</text>
+<text x="36" y="215" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 1 次：7 ≠ 4</text>
+<rect x="176" y="196" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="193" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="193" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="196" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="231" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="231" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="196" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="269" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="269" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="196" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="307" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="307" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="196" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="277" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 2 次：3 ≠ 4</text>
+<rect x="176" y="258" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="277.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="193" y="301" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="258" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="231" y="277.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="231" y="301" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="258" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="269" y="277.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="269" y="301" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="258" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="307" y="277.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="307" y="301" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="258" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="277.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="301" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="339" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 3 次：9 ≠ 4</text>
+<rect x="176" y="320" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="193" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="320" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="231" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="231" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="320" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="269" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="320" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="307" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="307" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="320" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="401" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 4 次：4 = 4</text>
+<rect x="176" y="382" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="401.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="193" y="425" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="382" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="231" y="401.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="231" y="425" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="382" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="269" y="401.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="269" y="425" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="382" width="34" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="307" y="401.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="307" y="425" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="382" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="401.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="425" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="176" y="450" font-size="9.6" fill="#64748b" xml:space="preserve">找到就停；最坏要把 5 个都比一遍。</text>
+<rect x="620" y="196" width="520" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="636" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么还需要它</text>
+<text x="636" y="250" font-size="10.2" fill="#334155" xml:space="preserve">不用排序、不用建索引，插删也不破坏结构。</text>
+<text x="636" y="268" font-size="10.2" fill="#334155" xml:space="preserve">数据量小（几十个）或只查一次时，预处理反而不划算。</text>
+<text x="636" y="286" font-size="10.2" fill="#334155" xml:space="preserve">链表只能顺序访问，二分在这里用不上。</text>
+<rect x="620" y="340" width="520" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="636" y="394" font-size="10.2" fill="#334155" xml:space="preserve">成功查找平均比较 (n+1)/2 次，失败固定 n 次。</text>
+<text x="636" y="412" font-size="10.2" fill="#334155" xml:space="preserve">n 很大时线性增长，不能靠常数优化救。</text>
+<text x="636" y="430" font-size="10.2" fill="#334155" xml:space="preserve">加“哨兵”可以省掉每次的越界判断，但复杂度不变。</text>
+<text x="36" y="486" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="504" font-size="12.3" fill="#64748b" xml:space="preserve">数组取值仅用于演示，不代表任何实现细节。</text>
+</svg>

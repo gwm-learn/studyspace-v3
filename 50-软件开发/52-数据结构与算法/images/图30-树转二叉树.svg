@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1200" height="580" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1164" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 30 · 树转二叉树：左孩子是第一个孩子，右孩子是下一个兄弟</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同一个结构，两种指针语义：父子边变成左链，兄弟边变成右链。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：绿色是“第一个孩子”，橙色是“下一个兄弟”；节点数不变，只改指针含义。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">左指针：第一个孩子</text>
+<line x1="197" y1="142" x2="227" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="235" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">右指针：下一个兄弟</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 原树：A 的孩子是 B、C、D，B 的孩子是 E、F</text>
+<rect x="300" y="200" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="322" y="222.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="200" y="300" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="222" y="322.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="300" y="300" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="322" y="322.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="400" y="300" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="422" y="322.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<rect x="150" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="172" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">E</text>
+<rect x="250" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="272" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">F</text>
+<line x1="322" y1="238" x2="222" y2="300" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="222,300 232.02,299.08 227.28,291.43" fill="#0f9d58"/>
+<line x1="322" y1="238" x2="322" y2="300" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="322,300 326.5,291 317.5,291" fill="#0f9d58"/>
+<line x1="322" y1="238" x2="422" y2="300" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="422,300 416.72,291.43 411.98,299.08" fill="#0f9d58"/>
+<line x1="222" y1="338" x2="172" y2="400" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="172,400 181.15,395.82 174.15,390.17" fill="#0f9d58"/>
+<line x1="222" y1="338" x2="272" y2="400" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="272,400 269.85,390.17 262.85,395.82" fill="#0f9d58"/>
+<text x="660" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 转成二叉树：左孩子 + 右兄弟</text>
+<rect x="900" y="200" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="922" y="222.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="840" y="300" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="862" y="322.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="960" y="300" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="982" y="322.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="780" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="802" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">E</text>
+<rect x="900" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="922" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">F</text>
+<rect x="1080" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="1102" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<line x1="922" y1="238" x2="862" y2="300" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="862,300 871.49,296.66 865.03,290.4" fill="#0f9d58"/>
+<text x="880" y="269" font-size="9.2" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">左</text>
+<line x1="862" y1="338" x2="802" y2="400" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="802,400 811.49,396.66 805.03,390.4" fill="#0f9d58"/>
+<text x="822" y="369" font-size="9.2" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">左</text>
+<line x1="862" y1="338" x2="982" y2="300" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="982,300 972.06,298.43 974.78,307.01" fill="#d97706"/>
+<text x="934" y="310" font-size="9.2" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">右</text>
+<line x1="802" y1="438" x2="922" y2="400" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="922,400 912.06,398.43 914.78,407.01" fill="#d97706"/>
+<text x="858" y="408" font-size="9.2" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">右</text>
+<line x1="982" y1="338" x2="1102" y2="400" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="1102,400 1096.07,391.87 1091.94,399.87" fill="#d97706"/>
+<text x="1054" y="360" font-size="9.2" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">右</text>
+<text x="660" y="500" font-size="10.2" fill="#334155" xml:space="preserve">D 在原树里是 A 的孩子，在二叉树里是 C 的右孩子——右指针表示兄弟，不是父子。</text>
+<text x="660" y="524" font-size="10" fill="#64748b" xml:space="preserve">任意树都能这样转成二叉树；反过来，沿右链断开再挂回去，就还原成树或森林。</text>
+<text x="36" y="544" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 02-树与堆 §4.4；孩子兄弟表示法也叫“左孩子右兄弟”。</text>
+</svg>

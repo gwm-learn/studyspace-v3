@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1400" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1364" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 05 · 逃逸分析：什么情况下变量被放到堆上</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">只要变量的地址可能活过当前栈帧，编译器就把它放到堆上。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">图只列常见模式，不是编译器的完整判定表。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">逃逸到堆</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">可能逃逸</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">留在栈</text>
+<rect x="570" y="200" width="260" height="58" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="570" y="200" width="4.5" height="58" fill="#475569" rx="2"/>
+<text x="583" y="219" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">函数内创建变量 x</text>
+<text x="583" y="236" font-size="9.6" fill="#334155" xml:space="preserve">编译器做逃逸分析</text>
+<rect x="36" y="320" width="318.5" height="57.4" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="36" y="320" width="4.5" height="57.4" fill="#dc2626" rx="2"/>
+<text x="49" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">返回 &amp;x / 存入堆对象</text>
+<text x="49" y="356" font-size="9.6" fill="#334155" xml:space="preserve">地址活过当前栈帧</text>
+<line x1="622" y1="258" x2="195.25" y2="320" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="195.25,320 204.8,323.16 203.51,314.25" fill="#dc2626"/>
+<text x="46" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 堆</text>
+<rect x="372.5" y="320" width="318.5" height="57.4" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="372.5" y="320" width="4.5" height="57.4" fill="#d97706" rx="2"/>
+<text x="385.5" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">被逃逸闭包捕获</text>
+<text x="385.5" y="356" font-size="9.6" fill="#334155" xml:space="preserve">闭包可能在函数返回后执行</text>
+<line x1="674" y1="258" x2="531.75" y2="320" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="531.75,320 541.8,320.53 538.2,312.28" fill="#d97706"/>
+<text x="382.5" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 堆</text>
+<rect x="709" y="320" width="318.5" height="57.4" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="709" y="320" width="4.5" height="57.4" fill="#d97706" rx="2"/>
+<text x="722" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">装箱成 any / interface</text>
+<text x="722" y="356" font-size="9.6" fill="#334155" xml:space="preserve">动态类型在运行时才确定</text>
+<line x1="726" y1="258" x2="868.25" y2="320" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="868.25,320 861.8,312.28 858.2,320.53" fill="#d97706"/>
+<text x="719" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 堆</text>
+<rect x="1045.5" y="320" width="318.5" height="57.4" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="1045.5" y="320" width="4.5" height="57.4" fill="#0f9d58" rx="2"/>
+<text x="1058.5" y="339" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">仅函数内读写</text>
+<text x="1058.5" y="356" font-size="9.6" fill="#334155" xml:space="preserve">大小已知，不外泄地址</text>
+<line x1="778" y1="258" x2="1204.75" y2="320" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="1204.75,320 1196.49,314.25 1195.2,323.16" fill="#0f9d58"/>
+<text x="1055.5" y="397.4" font-size="9.4" fill="#64748b" xml:space="preserve">→ 栈</text>
+<rect x="36" y="440" width="1328" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="470" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">两个边界</text>
+<text x="52" y="494" font-size="10.2" fill="#334155" xml:space="preserve">切片 / 映射的底层数据总在堆上，变量本身在栈上也可能指向堆。</text>
+<text x="52" y="512" font-size="10.2" fill="#334155" xml:space="preserve">go build -gcflags=&#x27;-m=2&#x27; 是线索，不是保证；内联和版本会影响结果。</text>
+<text x="36" y="566" font-size="12.3" fill="#64748b" xml:space="preserve">图源：50-软件开发/54-Go/03-内存管理与GC.md</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">生成：.图表模板/svg-figure-template.py</text>
+</svg>

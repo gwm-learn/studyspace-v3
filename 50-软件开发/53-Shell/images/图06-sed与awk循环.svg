@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="720" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 06 · sed 与 awk 的处理循环</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">两者都是“一条记录一轮”，差别在：sed 的舞台是模式空间，awk 的舞台是字段和变量。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">箭头是处理顺序；中间几步每轮都跑一次。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">记录循环</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">输出</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">钩子/可选</text>
+<text x="40" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① sed：读一行 → 模式空间 → 命令 → 自动打印 → 清空</text>
+<rect x="40" y="192" width="150" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="40" y="192" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="53" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">读一行</text>
+<text x="53" y="228" font-size="9.6" fill="#334155" xml:space="preserve">读不到就结束</text>
+<line x1="190" y1="236" x2="198" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="198,236 189,231.5 189,240.5" fill="#94a3b8"/>
+<rect x="198" y="192" width="170" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="198" y="192" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="211" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">模式空间</text>
+<text x="211" y="228" font-size="9.6" fill="#334155" xml:space="preserve">当前行的工作副本</text>
+<line x1="368" y1="236" x2="376" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="376,236 367,231.5 367,240.5" fill="#94a3b8"/>
+<rect x="376" y="192" width="180" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="376" y="192" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="389" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">应用命令</text>
+<text x="389" y="228" font-size="9.6" fill="#334155" xml:space="preserve">地址匹配才执行</text>
+<text x="389" y="243.4" font-size="9.6" fill="#334155" xml:space="preserve">s/// d p h x ...</text>
+<line x1="556" y1="236" x2="564" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="564,236 555,231.5 555,240.5" fill="#94a3b8"/>
+<rect x="564" y="192" width="150" height="88" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="564" y="192" width="4.5" height="88" fill="#0f9d58" rx="2"/>
+<text x="577" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">自动打印</text>
+<text x="577" y="228" font-size="9.6" fill="#334155" xml:space="preserve">-n 时跳过</text>
+<line x1="714" y1="236" x2="722" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="722,236 713,231.5 713,240.5" fill="#94a3b8"/>
+<rect x="722" y="192" width="120" height="88" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="722" y="192" width="4.5" height="88" fill="#475569" rx="2"/>
+<text x="735" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">清空</text>
+<text x="735" y="228" font-size="9.6" fill="#334155" xml:space="preserve">保持空间保留</text>
+<line x1="842" y1="236" x2="850" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="850,236 841,231.5 841,240.5" fill="#94a3b8"/>
+<rect x="850" y="192" width="130" height="88" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="850" y="192" width="4.5" height="88" fill="#475569" rx="2"/>
+<text x="863" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">下一行</text>
+<text x="863" y="228" font-size="9.6" fill="#334155" xml:space="preserve">回到第一步</text>
+<text x="40" y="306" font-size="10.2" fill="#64748b" xml:space="preserve">↺ 循环直到输入耗尽；保持空间（h/H/g/G/x）是唯一跨轮的存储，默认为空。</text>
+<text x="40" y="356" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② awk：BEGIN 一次 → 记录循环 → END 一次</text>
+<rect x="40" y="372" width="150" height="88" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="40" y="372" width="4.5" height="88" fill="#d97706" rx="2"/>
+<text x="53" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">BEGIN</text>
+<text x="53" y="408" font-size="9.6" fill="#334155" xml:space="preserve">初始化 FS/OFS/变量</text>
+<line x1="190" y1="416" x2="198" y2="416" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="198,416 189,411.5 189,420.5" fill="#94a3b8"/>
+<rect x="198" y="372" width="160" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="198" y="372" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="211" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">读一条记录</text>
+<text x="211" y="408" font-size="9.6" fill="#334155" xml:space="preserve">RS 默认换行</text>
+<line x1="358" y1="416" x2="366" y2="416" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="366,416 357,411.5 357,420.5" fill="#94a3b8"/>
+<rect x="366" y="372" width="170" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="366" y="372" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="379" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">切字段</text>
+<text x="379" y="408" font-size="9.6" fill="#334155" xml:space="preserve">按 FS 得到 $1..$NF</text>
+<line x1="536" y1="416" x2="544" y2="416" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="544,416 535,411.5 535,420.5" fill="#94a3b8"/>
+<rect x="544" y="372" width="190" height="88" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="544" y="372" width="4.5" height="88" fill="#4f46e5" rx="2"/>
+<text x="557" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">pattern/action</text>
+<text x="557" y="408" font-size="9.6" fill="#334155" xml:space="preserve">匹配才执行</text>
+<text x="557" y="423.4" font-size="9.6" fill="#334155" xml:space="preserve">next 跳过剩余规则</text>
+<line x1="734" y1="416" x2="742" y2="416" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="742,416 733,411.5 733,420.5" fill="#94a3b8"/>
+<rect x="742" y="372" width="150" height="88" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="742" y="372" width="4.5" height="88" fill="#475569" rx="2"/>
+<text x="755" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">下一条记录</text>
+<text x="755" y="408" font-size="9.6" fill="#334155" xml:space="preserve">回到“读记录”</text>
+<line x1="892" y1="416" x2="900" y2="416" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="900,416 891,411.5 891,420.5" fill="#94a3b8"/>
+<rect x="900" y="372" width="170" height="88" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="900" y="372" width="4.5" height="88" fill="#d97706" rx="2"/>
+<text x="913" y="391" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">END</text>
+<text x="913" y="408" font-size="9.6" fill="#334155" xml:space="preserve">汇总输出，exit 也会跑</text>
+<text x="40" y="486" font-size="10.2" fill="#64748b" xml:space="preserve">↺ 循环由 awk 自己驱动：脚本里不用写 while，规则体就是循环体。</text>
+<rect x="40" y="520" width="1100" height="110" fill="#ecfeff" rx="10" stroke="#0891b2" stroke-width="1"/>
+<text x="56" y="550" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">三个差异决定你该选谁</text>
+<text x="56" y="574" font-size="10.2" fill="#334155" xml:space="preserve">· sed 没有字段概念：要按第 3 列处理，别硬用 sed 数空格。</text>
+<text x="56" y="592" font-size="10.2" fill="#334155" xml:space="preserve">· awk 没有保持空间：跨记录的暂存直接用变量或数组，语义更清楚。</text>
+<text x="56" y="610" font-size="10.2" fill="#334155" xml:space="preserve">· sed 每轮自动输出，-n 后必须自己 p；awk 只输出你写的 print/printf，忘了 \n 就粘成一行。</text>
+<text x="36" y="666" font-size="12.3" fill="#64748b" xml:space="preserve">模板：.图表模板/svg-figure-template.py</text>
+<text x="36" y="684" font-size="12.3" fill="#64748b" xml:space="preserve">循环语义见 POSIX sed/awk 规范；GNU 扩展（如 0~3 地址、asorti）不在图内。</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="800" viewBox="0 0 1220 800" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="800" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 09 · 指针步长：p+1 到底加多少</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同一个基地址，指针类型不同，p+1 跨过的字节数就不同。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">步长等于 sizeof(*p)；char 是 1，int 是 4，结构体和数组指针更大。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">基地址</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">char +1</text>
+<line x1="239.2" y1="142" x2="269.2" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="277.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">int +4</text>
+<line x1="340.8" y1="142" x2="370.8" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="378.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">struct +8</text>
+<line x1="462.2" y1="142" x2="492.2" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="500.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">数组指针 +12</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 同一块内存，四种指针的步长</text>
+<rect x="180" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="197" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="216" y="230" width="34" height="34" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="233" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="252" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="269" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="288" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="305" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="324" y="230" width="34" height="34" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="341" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="360" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="377" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="396" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="413" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="432" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="449" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="468" y="230" width="34" height="34" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="485" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="504" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="521" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="540" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="557" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="576" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="593" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="612" y="230" width="34" height="34" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="629" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="648" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="665" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="684" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="701" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<rect x="720" y="230" width="34" height="34" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="737" y="251" font-size="8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="180" y="220" font-size="9.4" fill="#0f172a" xml:space="preserve" font-weight="700">base = 0x1000</text>
+<text x="180" y="276" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1000</text>
+<text x="324" y="276" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1004</text>
+<text x="468" y="276" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0x1008</text>
+<text x="612" y="276" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0x100c</text>
+<text x="36" y="334" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700">char *c</text>
+<line x1="180" y1="330" x2="214" y2="330" stroke="#0f9d58" stroke-width="2.2"/>
+<line x1="180" y1="325" x2="180" y2="335" stroke="#0f9d58" stroke-width="2.2"/>
+<line x1="214" y1="325" x2="214" y2="335" stroke="#0f9d58" stroke-width="2.2"/>
+<text x="197" y="347" font-size="9.2" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">+1B</text>
+<text x="36" y="384" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700">int *p</text>
+<line x1="180" y1="380" x2="322" y2="380" stroke="#4f46e5" stroke-width="2.2"/>
+<line x1="180" y1="375" x2="180" y2="385" stroke="#4f46e5" stroke-width="2.2"/>
+<line x1="322" y1="375" x2="322" y2="385" stroke="#4f46e5" stroke-width="2.2"/>
+<text x="251" y="397" font-size="9.2" fill="#4f46e5" xml:space="preserve" font-weight="700" text-anchor="middle">+4B</text>
+<text x="36" y="434" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700">struct S *s</text>
+<line x1="180" y1="430" x2="466" y2="430" stroke="#d97706" stroke-width="2.2"/>
+<line x1="180" y1="425" x2="180" y2="435" stroke="#d97706" stroke-width="2.2"/>
+<line x1="466" y1="425" x2="466" y2="435" stroke="#d97706" stroke-width="2.2"/>
+<text x="323" y="447" font-size="9.2" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">+8B</text>
+<text x="36" y="484" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700">int (*row)[3]</text>
+<line x1="180" y1="480" x2="610" y2="480" stroke="#0891b2" stroke-width="2.2"/>
+<line x1="180" y1="475" x2="180" y2="485" stroke="#0891b2" stroke-width="2.2"/>
+<line x1="610" y1="475" x2="610" y2="485" stroke="#0891b2" stroke-width="2.2"/>
+<text x="395" y="497" font-size="9.2" fill="#0891b2" xml:space="preserve" font-weight="700" text-anchor="middle">+12B</text>
+<rect x="800" y="220" width="380" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="816" y="250" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么不是地址 +1</text>
+<text x="816" y="274" font-size="10.2" fill="#334155" xml:space="preserve">p 的类型是“指向 T 的指针”，p+1 指向下一个 T。</text>
+<text x="816" y="292" font-size="10.2" fill="#334155" xml:space="preserve">所以实际地址加 sizeof(T)，不是加 1 字节。</text>
+<text x="816" y="310" font-size="10.2" fill="#334155" xml:space="preserve">void * 在标准 C 里不能做算术；先转成具体类型。</text>
+<text x="36" y="540" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② a 与 &amp;a：值相同，类型和步长不同</text>
+<rect x="180" y="610" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="205" y="633" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<rect x="234" y="610" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="259" y="633" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<rect x="288" y="610" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="313" y="633" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="342" y="610" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="367" y="633" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="36" y="634" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">int a[4]</text>
+<line x1="180" y1="578" x2="230" y2="578" stroke="#0f9d58" stroke-width="2.2"/>
+<line x1="180" y1="573" x2="180" y2="583" stroke="#0f9d58" stroke-width="2.2"/>
+<line x1="230" y1="573" x2="230" y2="583" stroke="#0f9d58" stroke-width="2.2"/>
+<text x="205" y="595" font-size="9.2" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">a+1：+4B（一个 int）</text>
+<line x1="180" y1="664" x2="392" y2="664" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="180" y1="659" x2="180" y2="669" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="392" y1="659" x2="392" y2="669" stroke="#dc2626" stroke-width="2.2"/>
+<text x="286" y="681" font-size="9.2" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">&amp;a+1：+16B（整个数组）</text>
+<text x="36" y="700" font-size="9.8" fill="#64748b" xml:space="preserve">a 的类型是 int *；&amp;a 的类型是 int (*)[4]。</text>
+<text x="36" y="722" font-size="9.8" fill="#64748b" xml:space="preserve">两者数值一样，但 +1 跨过的对象不同。</text>
+<text x="36" y="746" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="764" font-size="12.3" fill="#64748b" xml:space="preserve">示例假设 int=4B、struct S 含两个 int（8B）；实际以 sizeof 为准。</text>
+</svg>

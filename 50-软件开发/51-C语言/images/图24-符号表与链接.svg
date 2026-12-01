@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="860" viewBox="0 0 1220 860" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="860" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 24 · 符号表与链接：U 等别人，T/D 给别人，static 只给自己</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">链接器只看目标文件的符号表，不看头文件写了什么。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">声明不分配空间，定义才分配；static 符号不出现在全局符号表里。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已定义（T/D）</text>
+<line x1="172.8" y1="142" x2="202.8" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="210.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">未定义（U）</text>
+<line x1="296.4" y1="142" x2="326.4" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="334.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">本地 static</text>
+<line x1="426.6" y1="142" x2="456.6" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="464.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">冲突</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 两个 .o 的符号表：helper 和 g 怎么被解析</text>
+<rect x="60" y="220" width="300" height="110" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="220" width="4.5" height="110" fill="#4f46e5" rx="2"/>
+<text x="73" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">a.o</text>
+<text x="73" y="256" font-size="8.8" fill="#334155" xml:space="preserve">T main</text>
+<text x="73" y="271.4" font-size="8.8" fill="#334155" xml:space="preserve">U helper</text>
+<text x="73" y="286.8" font-size="8.8" fill="#334155" xml:space="preserve">D g（定义）</text>
+<text x="73" y="302.2" font-size="8.8" fill="#334155" xml:space="preserve">b s（static）</text>
+<rect x="60" y="370" width="300" height="110" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="370" width="4.5" height="110" fill="#4f46e5" rx="2"/>
+<text x="73" y="389" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">b.o</text>
+<text x="73" y="406" font-size="8.8" fill="#334155" xml:space="preserve">T helper</text>
+<text x="73" y="421.4" font-size="8.8" fill="#334155" xml:space="preserve">U g（只声明）</text>
+<text x="73" y="436.8" font-size="8.8" fill="#334155" xml:space="preserve">b s（static）</text>
+<rect x="460" y="280" width="260" height="120" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="460" y="280" width="4.5" height="120" fill="#0f9d58" rx="2"/>
+<text x="473" y="299" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">链接器 ld</text>
+<text x="473" y="316" font-size="8.8" fill="#334155" xml:space="preserve">U helper ← b.o 的 T helper</text>
+<text x="473" y="331.4" font-size="8.8" fill="#334155" xml:space="preserve">U g ← a.o 的 D g</text>
+<text x="473" y="346.8" font-size="8.8" fill="#334155" xml:space="preserve">两个 s 各自本地，不冲突</text>
+<rect x="800" y="220" width="340" height="110" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="800" y="220" width="4.5" height="110" fill="#0f9d58" rx="2"/>
+<text x="813" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">可执行文件</text>
+<text x="813" y="256" font-size="8.8" fill="#334155" xml:space="preserve">T main</text>
+<text x="813" y="271.4" font-size="8.8" fill="#334155" xml:space="preserve">T helper</text>
+<text x="813" y="286.8" font-size="8.8" fill="#334155" xml:space="preserve">D g</text>
+<text x="813" y="302.2" font-size="8.8" fill="#334155" xml:space="preserve">s 各自保留在 .o 内</text>
+<line x1="360" y1="275" x2="460" y2="310" stroke="#475569" stroke-width="1.6"/>
+<polygon points="460,310 452.99,302.78 450.02,311.27" fill="#475569"/>
+<line x1="360" y1="425" x2="460" y2="370" stroke="#475569" stroke-width="1.6"/>
+<polygon points="460,370 449.95,370.39 454.28,378.28" fill="#475569"/>
+<line x1="720" y1="340" x2="800" y2="275" stroke="#475569" stroke-width="1.6"/>
+<polygon points="800,275 790.18,277.18 795.85,284.17" fill="#475569"/>
+<text x="36" y="520" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 反例：头文件里写 int g; 被两个 .c 包含</text>
+<rect x="60" y="556" width="300" height="80" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="60" y="556" width="4.5" height="80" fill="#dc2626" rx="2"/>
+<text x="73" y="575" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">a.o</text>
+<text x="73" y="592" font-size="8.8" fill="#334155" xml:space="preserve">D g（定义）</text>
+<rect x="400" y="556" width="300" height="80" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="400" y="556" width="4.5" height="80" fill="#dc2626" rx="2"/>
+<text x="413" y="575" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">b.o</text>
+<text x="413" y="592" font-size="8.8" fill="#334155" xml:space="preserve">D g（定义）</text>
+<rect x="740" y="556" width="300" height="80" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="740" y="556" width="4.5" height="80" fill="#dc2626" rx="2"/>
+<text x="753" y="575" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">链接器</text>
+<text x="753" y="592" font-size="8.8" fill="#334155" xml:space="preserve">multiple definition of `g`</text>
+<line x1="360" y1="596" x2="400" y2="596" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="400,596 391,591.5 391,600.5" fill="#dc2626"/>
+<line x1="700" y1="596" x2="740" y2="596" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="740,596 731,591.5 731,600.5" fill="#dc2626"/>
+<text x="60" y="660" font-size="9.6" fill="#0f9d58" xml:space="preserve">正确做法：头文件只写 extern int g;，在一个 .c 里写 int g = 0;</text>
+<rect x="60" y="690" width="1100" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="76" y="720" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">符号类型速查</text>
+<text x="76" y="744" font-size="10.2" fill="#334155" xml:space="preserve">T/D/B：全局函数、已初始化数据、未初始化数据；U：未定义，等别人给；小写 t/d/b：static，本地符号。</text>
+<text x="76" y="762" font-size="10.2" fill="#334155" xml:space="preserve">`nm`/`readelf -s` 能看到这些字母；先确认符号是 U 还是 T/D，再查库顺序/static/重复定义。</text>
+<text x="36" y="806" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="824" font-size="12.3" fill="#64748b" xml:space="preserve">不同链接器/编译器对 common symbol 的处理可能不同；这里用现代 GCC 的 -fno-common 语义演示。</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="620" viewBox="0 0 1260 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1260" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1224" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 31 · 最小生成树：Prim 扩割，Kruskal 选边</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同一张无向带权图，两种贪心：Prim 在割上找最小，Kruskal 在全局找最小且不成环。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：绿色是选入 MST 的边，灰色是落选边，橙色虚线是 Prim 当前的割。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已选 MST 边</text>
+<line x1="164" y1="142" x2="194" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="202" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">未选/落选边</text>
+<line x1="287.6" y1="142" x2="317.6" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="325.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">当前割与待选边</text>
+<line x1="426.6" y1="142" x2="456.6" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="464.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">成环跳过</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① Prim：从 A 出发，每次跨割选最小</text>
+<line x1="172" y1="259" x2="342" y2="189" stroke="#0f9d58" stroke-width="2.4"/>
+<text x="265" y="218" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<line x1="342" y1="189" x2="362" y2="359" stroke="#0f9d58" stroke-width="2.4"/>
+<text x="360" y="268" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<line x1="172" y1="259" x2="362" y2="359" stroke="#475569" stroke-width="1.4"/>
+<text x="275" y="303" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<line x1="362" y1="359" x2="582" y2="249" stroke="#d97706" stroke-width="2.4"/>
+<text x="480" y="298" font-size="10" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<line x1="342" y1="189" x2="582" y2="249" stroke="#475569" stroke-width="1.4"/>
+<text x="470" y="213" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<line x1="582" y1="249" x2="662" y2="419" stroke="#475569" stroke-width="1.4"/>
+<text x="630" y="328" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<line x1="362" y1="359" x2="662" y2="419" stroke="#475569" stroke-width="1.4"/>
+<text x="520" y="383" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<rect x="150" y="240" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="172" y="262.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">A</text>
+<rect x="320" y="170" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="342" y="192.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">B</text>
+<rect x="340" y="340" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="362" y="362.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">C</text>
+<rect x="560" y="230" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="582" y="252.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">D</text>
+<rect x="640" y="400" width="44" height="38" fill="#f8fafc" rx="6" stroke="#475569" stroke-width="1.2"/>
+<text x="662" y="422.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">E</text>
+<line x1="500" y1="140" x2="500" y2="450" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3 3"/>
+<text x="500" y="130" font-size="9.8" fill="#d97706" xml:space="preserve" font-weight="700" text-anchor="middle">割 {A,B,C} | {D,E}</text>
+<text x="740" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② Kruskal：全局按权排序，成环就跳过</text>
+<rect x="740" y="192" width="470" height="30" fill="#f1f5f9" rx="6"/>
+<text x="748" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="start">边</text>
+<text x="916.25" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">权</text>
+<text x="1033.75" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">判断</text>
+<text x="1151.25" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">累计</text>
+<rect x="740" y="222" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="222" x2="1210" y2="222" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="242" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">A-B</text>
+<text x="916.25" y="242" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">1</text>
+<text x="1033.75" y="242" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">✓</text>
+<text x="1151.25" y="242" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="740" y="252" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="252" x2="1210" y2="252" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="272" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">B-C</text>
+<text x="916.25" y="272" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">2</text>
+<text x="1033.75" y="272" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">✓</text>
+<text x="1151.25" y="272" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="740" y="282" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="282" x2="1210" y2="282" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="302" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">A-C</text>
+<text x="916.25" y="302" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">3</text>
+<text x="1033.75" y="302" font-size="10" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">✗</text>
+<text x="1151.25" y="302" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="740" y="312" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="312" x2="1210" y2="312" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="332" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">C-D</text>
+<text x="916.25" y="332" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">4</text>
+<text x="1033.75" y="332" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">✓</text>
+<text x="1151.25" y="332" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="740" y="342" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="342" x2="1210" y2="342" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="362" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">B-D</text>
+<text x="916.25" y="362" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">5</text>
+<text x="1033.75" y="362" font-size="10" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">✗</text>
+<text x="1151.25" y="362" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="740" y="372" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="372" x2="1210" y2="372" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="392" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">D-E</text>
+<text x="916.25" y="392" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">6</text>
+<text x="1033.75" y="392" font-size="10" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">✓</text>
+<text x="1151.25" y="392" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">13</text>
+<rect x="740" y="402" width="470" height="30" fill="#ffffff"/>
+<line x1="740" y1="402" x2="1210" y2="402" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="748" y="422" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">C-E</text>
+<text x="916.25" y="422" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">7</text>
+<text x="1033.75" y="422" font-size="10" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">✗</text>
+<text x="1151.25" y="422" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">13</text>
+<line x1="740" y1="432" x2="1210" y2="432" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="740" y="440" width="470" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="756" y="470" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么两条路一样</text>
+<text x="756" y="494" font-size="10.2" fill="#334155" xml:space="preserve">割性质：跨割最小边一定在某棵 MST 里 → Prim 的选法。</text>
+<text x="756" y="512" font-size="10.2" fill="#334155" xml:space="preserve">环性质：环上最大边可安全排除 → Kruskal 跳过成环边。</text>
+<text x="756" y="530" font-size="10.2" fill="#334155" xml:space="preserve">本例最终都选到 A-B、B-C、C-D、D-E，总权 1+2+4+6 = 13。</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 03-图 §4.2；边权取值便于手算，MST 唯一。</text>
+</svg>

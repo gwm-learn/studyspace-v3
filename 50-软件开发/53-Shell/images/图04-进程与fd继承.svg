@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="920" viewBox="0 0 1180 920" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="920" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 04 · 管道两端的 fd 怎么接上</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">左：父 shell 先 pipe() 再 fork 两次；中：子进程各自 dup2 换掉自己的 0 或 1；</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">右：exec 之后 fd 保留，两个程序隔着内核缓冲区通信。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">父 shell</text>
+<line x1="148.6" y1="142" x2="178.6" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="186.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">子进程</text>
+<line x1="243.6" y1="142" x2="273.6" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="281.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">管道/内核</text>
+<text x="40" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① fork → dup2 → exec 的顺序</text>
+<rect x="40" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#4f46e5" stroke-width="1"/>
+<text x="52" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">父 shell</text>
+<rect x="370" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#0f9d58" stroke-width="1"/>
+<text x="382" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">子进程 A：ls</text>
+<rect x="700" y="190" width="250" height="42" fill="#f1f5f9" rx="8" stroke="#0f9d58" stroke-width="1"/>
+<text x="712" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">子进程 B：grep</text>
+<line x1="165" y1="232" x2="165" y2="620" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="495" y1="232" x2="495" y2="620" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="825" y1="232" x2="825" y2="620" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="165" y1="260" x2="199" y2="260" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="199" y1="260" x2="199" y2="274" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="199" y1="274" x2="171" y2="274" stroke="#0891b2" stroke-width="1.8"/>
+<polygon points="167,274 176,278.5 176,269.5" fill="#0891b2"/>
+<text x="171" y="253" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">pipe() 得到 pipe[0] 读端、pipe[1] 写端</text>
+<line x1="165" y1="298" x2="495" y2="298" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="495,298 486,293.5 486,302.5" fill="#4f46e5"/>
+<text x="171" y="291" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">fork()：复制整张 fd 表</text>
+<line x1="165" y1="336" x2="825" y2="336" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="825,336 816,331.5 816,340.5" fill="#4f46e5"/>
+<text x="171" y="329" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">fork()：再复制一份</text>
+<line x1="495" y1="374" x2="529" y2="374" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="529" y1="374" x2="529" y2="388" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="529" y1="388" x2="501" y2="388" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="497,388 506,392.5 506,383.5" fill="#0f9d58"/>
+<text x="501" y="367" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">dup2(pipe[1], 1)：stdout 换成写端</text>
+<line x1="825" y1="412" x2="859" y2="412" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="859" y1="412" x2="859" y2="426" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="859" y1="426" x2="831" y2="426" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="827,426 836,430.5 836,421.5" fill="#0f9d58"/>
+<text x="831" y="405" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">dup2(pipe[0], 0)：stdin 换成读端</text>
+<line x1="495" y1="450" x2="529" y2="450" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="529" y1="450" x2="529" y2="464" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="529" y1="464" x2="501" y2="464" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="497,464 506,468.5 506,459.5" fill="#0f9d58"/>
+<text x="501" y="443" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">exec ls：fd 保留，程序替换</text>
+<line x1="825" y1="488" x2="859" y2="488" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="859" y1="488" x2="859" y2="502" stroke="#0f9d58" stroke-width="1.8"/>
+<line x1="859" y1="502" x2="831" y2="502" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="827,502 836,506.5 836,497.5" fill="#0f9d58"/>
+<text x="831" y="481" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">exec grep：fd 保留，程序替换</text>
+<line x1="495" y1="526" x2="825" y2="526" stroke="#0891b2" stroke-width="1.8"/>
+<polygon points="825,526 816,521.5 816,530.5" fill="#0891b2"/>
+<text x="501" y="519" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">写数据（内核缓冲区，约 64 KB）</text>
+<line x1="495" y1="564" x2="165" y2="564" stroke="#475569" stroke-width="1.8"/>
+<polygon points="165,564 174,568.5 174,559.5" fill="#475569"/>
+<text x="171" y="557" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">退出码 0</text>
+<line x1="825" y1="602" x2="165" y2="602" stroke="#475569" stroke-width="1.8"/>
+<polygon points="165,602 174,606.5 174,597.5" fill="#475569"/>
+<text x="171" y="595" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">退出码 1（无匹配也是失败）</text>
+<text x="40" y="650" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 每个进程看到的 fd 表（fork 是副本，不是共享同一个槽位）</text>
+<rect x="40" y="664" width="690" height="30" fill="#f1f5f9" rx="6"/>
+<text x="48" y="684" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="start">进程</text>
+<text x="298.75" y="684" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">fd 0（stdin）</text>
+<text x="471.25" y="684" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">fd 1（stdout）</text>
+<text x="643.75" y="684" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">fd 2（stderr）</text>
+<rect x="40" y="694" width="690" height="30" fill="#ffffff"/>
+<line x1="40" y1="694" x2="730" y2="694" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="48" y="714" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">父 shell</text>
+<text x="298.75" y="714" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<text x="471.25" y="714" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<text x="643.75" y="714" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<rect x="40" y="724" width="690" height="30" fill="#ffffff"/>
+<line x1="40" y1="724" x2="730" y2="724" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="48" y="744" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">子进程 A（ls 前）</text>
+<text x="298.75" y="744" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<text x="471.25" y="744" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">pipe[1]</text>
+<text x="643.75" y="744" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<rect x="40" y="754" width="690" height="30" fill="#ffffff"/>
+<line x1="40" y1="754" x2="730" y2="754" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="48" y="774" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">子进程 B（grep 前）</text>
+<text x="298.75" y="774" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">pipe[0]</text>
+<text x="471.25" y="774" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<text x="643.75" y="774" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">tty</text>
+<line x1="40" y1="784" x2="730" y2="784" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="760" y="664" width="380" height="182" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="776" y="694" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">推论与边界</text>
+<text x="776" y="718" font-size="10.2" fill="#334155" xml:space="preserve">· 复制的是&quot;指向&quot;，不是文件名：</text>
+<text x="776" y="736" font-size="10.2" fill="#334155" xml:space="preserve">  所以 2&gt;&amp;1 的结果取决于写的先后。</text>
+<text x="776" y="754" font-size="10.2" fill="#334155" xml:space="preserve">· fork 后父子共享文件偏移：</text>
+<text x="776" y="772" font-size="10.2" fill="#334155" xml:space="preserve">  两边读同一文件会互相推进 offset。</text>
+<text x="776" y="790" font-size="10.2" fill="#334155" xml:space="preserve">· 忘了 dup2 前关掉 pipe 端，</text>
+<text x="776" y="808" font-size="10.2" fill="#334155" xml:space="preserve">  读端永远等不到 EOF。</text>
+<text x="776" y="826" font-size="10.2" fill="#334155" xml:space="preserve">· exec 之后程序可自行改回 fd。</text>
+<text x="36" y="866" font-size="12.3" fill="#64748b" xml:space="preserve">模板：.图表模板/svg-figure-template.py</text>
+<text x="36" y="884" font-size="12.3" fill="#64748b" xml:space="preserve">fd 表为 `cmd1 | cmd2` 在 Linux 上 fork/dup2/exec 的典型情形。</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="740" viewBox="0 0 1220 740" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="740" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 21 · 宏展开：括号能救优先级，救不了重复求值</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">宏只做文本替换，不计算、不检查类型、不保证参数只求值一次。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">左列是错误写法，右列是能救回来的写法；注意最后一行的 MAX 两边都救不回来。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">宏参数</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">替换后的文本</text>
+<line x1="259" y1="142" x2="289" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="297" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">错误</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① SQ(a + 1)：括号决定乘法先跟谁结合</text>
+<text x="36" y="202" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">#define SQ(x) x*x</text>
+<rect x="36" y="226" width="170" height="32" fill="#f2fcf5" rx="6" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="121" y="245.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">SQ(a + 1)</text>
+<line x1="120" y1="258" x2="120" y2="288" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="120,288 124.5,279 115.5,279" fill="#94a3b8"/>
+<rect x="36" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="53" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">a</text>
+<rect x="80" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="97" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">+</text>
+<rect x="124" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="141" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<rect x="168" y="296" width="34" height="32" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.2"/>
+<text x="185" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">*</text>
+<rect x="212" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="229" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">a</text>
+<rect x="256" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="273" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">+</text>
+<rect x="300" y="296" width="34" height="32" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="317" y="315.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="36" y="352" font-size="9.4" fill="#dc2626" xml:space="preserve">展开成 a + 1 * a + 1，乘法先算 → a + a + 1 = 2a + 1</text>
+<text x="36" y="374" font-size="9.4" fill="#64748b" xml:space="preserve">调用者想要的是 (a+1)²，结果错了。</text>
+<text x="640" y="202" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">#define SQ(x) ((x)*(x))</text>
+<rect x="640" y="226" width="170" height="32" fill="#f2fcf5" rx="6" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="725" y="245.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">SQ(a + 1)</text>
+<line x1="724" y1="258" x2="724" y2="288" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="724,288 728.5,279 719.5,279" fill="#94a3b8"/>
+<text x="640" y="312" font-size="10.2" fill="#0f9d58" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">((a + 1) * (a + 1))</text>
+<text x="640" y="352" font-size="9.4" fill="#0f9d58" xml:space="preserve">参数和整体都有括号，优先级正确。</text>
+<text x="640" y="374" font-size="9.4" fill="#dc2626" xml:space="preserve">但 SQ(i++) 仍会自增两次。</text>
+<text x="36" y="420" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② MAX(i++, j++)：括号解决不了重复求值</text>
+<text x="36" y="446" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">#define MAX(a,b) ((a)&gt;(b)?(a):(b))</text>
+<text x="36" y="472" font-size="9.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">MAX(i++, j++)</text>
+<text x="36" y="496" font-size="9.8" fill="#dc2626" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">→ ((i++)&gt;(j++)?(i++):(j++))</text>
+<text x="36" y="520" font-size="9.4" fill="#dc2626" xml:space="preserve">条件里各加一次，选中的分支再加一次；其中一个自增两次。</text>
+<text x="640" y="446" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">static inline int max_int(int a, int b)</text>
+<text x="640" y="470" font-size="9.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">{ return a &gt; b ? a : b; }</text>
+<text x="640" y="496" font-size="9.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">max_int(i++, j++)</text>
+<text x="640" y="520" font-size="9.4" fill="#0f9d58" xml:space="preserve">参数只求值一次，还有类型检查。</text>
+<rect x="36" y="560" width="1140" height="92" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="590" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="52" y="614" font-size="10.2" fill="#334155" xml:space="preserve">对象宏/函数宏适合条件编译、__FILE__/__LINE__、编译期常量；有副作用、要类型检查、要调试信息时用 inline 函数。</text>
+<text x="52" y="632" font-size="10.2" fill="#334155" xml:space="preserve">宏展开后的报错位置通常指向调用点，不是宏定义处；先用 gcc -E 看展开结果，再判断是宏还是代码问题。</text>
+<text x="36" y="686" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="704" font-size="12.3" fill="#64748b" xml:space="preserve">示例假设 int 运算；括号写法是通用规则，但不会改变副作用求值次数。</text>
+</svg>

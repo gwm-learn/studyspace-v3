@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="580" viewBox="0 0 1180 580" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="580" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 15 · 选择排序：每轮挑最小，放到前面</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数组 [5, 1, 4, 2, 8]；橙色是扫描范围，红色是本轮最小值，绿色是已就位前缀。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">无论数据是否有序，比较次数都固定；优势是交换次数少。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">扫描范围</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">本轮最小</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已就位</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 四轮走查</text>
+<text x="36" y="219" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 1 轮：min=1</text>
+<rect x="176" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="193" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="193" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="200" width="34" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="231" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="231" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="307" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="307" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="345" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="190" y="254" font-size="9.4" fill="#64748b" xml:space="preserve">与 5 交换 → [1,5,4,2,8]</text>
+<text x="36" y="297" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 2 轮：min=2</text>
+<rect x="176" y="278" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="193" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="278" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="231" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="231" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="278" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="278" width="34" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="307" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="307" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="278" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="345" y="297.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="321" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="190" y="332" font-size="9.4" fill="#64748b" xml:space="preserve">与 5 交换 → [1,2,4,5,8]</text>
+<text x="36" y="375" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 3 轮：min=4</text>
+<rect x="176" y="356" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="193" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="356" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="231" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="231" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="356" width="34" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="269" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="356" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="307" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="307" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="356" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="345" y="375.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="399" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="190" y="410" font-size="9.4" fill="#64748b" xml:space="preserve">已在位，不交换</text>
+<text x="36" y="453" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第 4 轮：min=5</text>
+<rect x="176" y="434" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="193" y="453.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="477" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="434" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="231" y="453.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="231" y="477" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="434" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="269" y="453.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="477" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="434" width="34" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="307" y="453.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="307" y="477" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="434" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="345" y="453.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="477" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="190" y="488" font-size="9.4" fill="#64748b" xml:space="preserve">已在位，不交换</text>
+<rect x="620" y="196" width="520" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="636" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">它省在哪</text>
+<text x="636" y="250" font-size="10.2" fill="#334155" xml:space="preserve">每轮只交换一次，总共最多 n-1 次交换。</text>
+<text x="636" y="268" font-size="10.2" fill="#334155" xml:space="preserve">写放大敏感的场景（如大结构体、Flash）比冒泡友好。</text>
+<text x="636" y="286" font-size="10.2" fill="#334155" xml:space="preserve">比较次数恒为 n(n-1)/2，不会因为已有序而减少。</text>
+<rect x="620" y="340" width="520" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="636" y="394" font-size="10.2" fill="#334155" xml:space="preserve">不稳定：远距离交换会打乱相等元素的相对顺序。</text>
+<text x="636" y="412" font-size="10.2" fill="#334155" xml:space="preserve">不是自适应算法，近乎有序也照样 O(n²)。</text>
+<text x="636" y="430" font-size="10.2" fill="#334155" xml:space="preserve">适合 n 小、交换代价高、又不要求稳定的场合。</text>
+<text x="36" y="526" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="544" font-size="12.3" fill="#64748b" xml:space="preserve">示例只画每轮结束后的状态，扫描过程在“扫描范围”里完成。</text>
+</svg>

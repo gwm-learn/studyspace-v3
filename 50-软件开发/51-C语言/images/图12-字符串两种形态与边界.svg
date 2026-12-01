@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="600" viewBox="0 0 1220 600" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="600" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 12 · 字符串的两种形态与缓冲区边界</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">char s[] 是可写副本；char *p 指向只读字面量。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">strcpy 不检查目标容量，写穿后破坏的是相邻对象。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">字符数组</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">指针</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">只读字面量</text>
+<line x1="343" y1="142" x2="373" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="381" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">越界</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① char s[] = &quot;abc&quot;：栈上的可写副本</text>
+<rect x="90" y="230" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="122" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;a&#x27;</text>
+<text x="122" y="284" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">s[0]</text>
+<rect x="160" y="230" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="192" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;b&#x27;</text>
+<text x="192" y="284" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">s[1]</text>
+<rect x="230" y="230" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="262" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;c&#x27;</text>
+<text x="262" y="284" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">s[2]</text>
+<rect x="300" y="230" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="332" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;\0&#x27;</text>
+<text x="332" y="284" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">s[3]</text>
+<text x="90" y="300" font-size="9.6" fill="#64748b" xml:space="preserve">sizeof(s)=4，strlen(s)=3；s[0]=&#x27;A&#x27; 合法。</text>
+<text x="640" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② char *p = &quot;abc&quot;：指向只读字面量</text>
+<rect x="660" y="230" width="150" height="42" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="735" y="256" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">p = 0x2000</text>
+<line x1="810" y1="251" x2="880" y2="251" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="880,251 871,246.5 871,255.5" fill="#94a3b8"/>
+<rect x="880" y="230" width="58" height="42" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="909" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;a&#x27;</text>
+<rect x="944" y="230" width="58" height="42" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="973" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;b&#x27;</text>
+<rect x="1008" y="230" width="58" height="42" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="1037" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;c&#x27;</text>
+<rect x="1072" y="230" width="58" height="42" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="1101" y="255" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;\0&#x27;</text>
+<text x="880" y="292" font-size="9.2" fill="#64748b" xml:space="preserve">.rodata（只读）</text>
+<text x="640" y="306" font-size="9.6" fill="#dc2626" xml:space="preserve">sizeof(p)=8，strlen(p)=3；p[0]=&#x27;A&#x27; 是 UB。</text>
+<text x="36" y="360" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ strcpy 写穿 4 字节目标</text>
+<text x="36" y="392" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">char dst[4];  strcpy(dst, &quot;abcdef&quot;);</text>
+<rect x="90" y="420" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="122" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;a&#x27;</text>
+<rect x="160" y="420" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="192" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;b&#x27;</text>
+<rect x="230" y="420" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="262" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;c&#x27;</text>
+<rect x="300" y="420" width="64" height="42" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="332" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;d&#x27;</text>
+<rect x="370" y="420" width="64" height="42" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="402" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;e&#x27;</text>
+<rect x="440" y="420" width="64" height="42" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="472" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;f&#x27;</text>
+<rect x="510" y="420" width="64" height="42" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="542" y="445" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">&#x27;\0&#x27;</text>
+<text x="90" y="490" font-size="9.6" fill="#dc2626" xml:space="preserve">dst 只有 4 字节；第 5 个字节开始已经写到相邻对象。</text>
+<text x="90" y="514" font-size="9.6" fill="#64748b" xml:space="preserve">strncpy 源过长时不补 \0；snprintf 最多写 size-1 字节并补 \0。</text>
+<rect x="700" y="390" width="480" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="716" y="420" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="716" y="444" font-size="10.2" fill="#334155" xml:space="preserve">str* 系列不检查容量；已知缓冲区大小时用 snprintf/显式长度。</text>
+<text x="716" y="462" font-size="10.2" fill="#334155" xml:space="preserve">不要用 strlen 去测一个没有 \0 的缓冲区：它会一直往后扫。</text>
+<text x="716" y="480" font-size="10.2" fill="#334155" xml:space="preserve">二进制数据用 memcpy + 长度，不要套字符串函数。</text>
+<text x="36" y="546" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="564" font-size="12.3" fill="#64748b" xml:space="preserve">字面量是否合并、地址取值由实现决定；图中地址仅用于演示。</text>
+</svg>

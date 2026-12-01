@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 29 · 哈夫曼树：每次合并最小的两个权值</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">四个权值 1、2、3、4：三次合并后得到唯一一棵树，权值越大离根越近、码越短。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：左列是合并顺序，右列是最终树；边上 0/1 决定码字，叶子下方是编码结果。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">叶子（原始权值）</text>
+<line x1="186" y1="142" x2="216" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="224" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">合并出的内部节点</text>
+<line x1="336" y1="142" x2="366" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="374" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">编码 0/1</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 三次合并（每次取最小）</text>
+<text x="36" y="224" font-size="11" fill="#64748b" xml:space="preserve" font-weight="700">①</text>
+<rect x="66" y="200" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="86" y="221.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="118" y="224" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">+</text>
+<rect x="136" y="200" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="156" y="221.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="188" y="224" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">=</text>
+<rect x="206" y="200" width="44" height="36" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="228" y="221.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="262" y="224" font-size="9.6" fill="#64748b" xml:space="preserve">放回集合</text>
+<text x="36" y="302" font-size="11" fill="#64748b" xml:space="preserve" font-weight="700">②</text>
+<rect x="66" y="278" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="86" y="299.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="118" y="302" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">+</text>
+<rect x="136" y="278" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="156" y="299.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="188" y="302" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">=</text>
+<rect x="206" y="278" width="44" height="36" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="228" y="299.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<text x="262" y="302" font-size="9.6" fill="#64748b" xml:space="preserve">放回集合</text>
+<text x="36" y="380" font-size="11" fill="#64748b" xml:space="preserve" font-weight="700">③</text>
+<rect x="66" y="356" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="86" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="118" y="380" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">+</text>
+<rect x="136" y="356" width="40" height="36" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="156" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<text x="188" y="380" font-size="12" fill="#334155" xml:space="preserve" font-weight="700">=</text>
+<rect x="206" y="356" width="44" height="36" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="228" y="377.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="262" y="380" font-size="9.6" fill="#64748b" xml:space="preserve">放回集合</text>
+<text x="640" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 最终树与编码</text>
+<rect x="860" y="180" width="46" height="38" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="883" y="202.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<rect x="740" y="270" width="46" height="38" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="763" y="292.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<rect x="950" y="270" width="46" height="38" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="973" y="292.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<rect x="900" y="360" width="46" height="38" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="923" y="382.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="1040" y="360" width="46" height="38" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="1063" y="382.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="840" y="450" width="46" height="38" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="863" y="472.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<rect x="960" y="450" width="46" height="38" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.2"/>
+<text x="983" y="472.6" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<line x1="883" y1="218" x2="763" y2="270" stroke="#475569" stroke-width="1.6"/>
+<polygon points="763,270 773.05,270.55 769.47,262.29" fill="#475569"/>
+<text x="811" y="244" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">0</text>
+<line x1="883" y1="218" x2="973" y2="270" stroke="#475569" stroke-width="1.6"/>
+<polygon points="973,270 967.46,261.6 962.96,269.39" fill="#475569"/>
+<text x="940" y="244" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">1</text>
+<line x1="973" y1="308" x2="923" y2="360" stroke="#475569" stroke-width="1.6"/>
+<polygon points="923,360 932.48,356.63 925.99,350.39" fill="#475569"/>
+<text x="936" y="336" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">0</text>
+<line x1="973" y1="308" x2="1063" y2="360" stroke="#475569" stroke-width="1.6"/>
+<polygon points="1063,360 1057.46,351.6 1052.96,359.39" fill="#475569"/>
+<text x="1028" y="334" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">1</text>
+<line x1="923" y1="398" x2="863" y2="450" stroke="#475569" stroke-width="1.6"/>
+<polygon points="863,450 872.75,447.51 866.85,440.71" fill="#475569"/>
+<text x="881" y="426" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">0</text>
+<line x1="923" y1="398" x2="983" y2="450" stroke="#475569" stroke-width="1.6"/>
+<polygon points="983,450 979.15,440.71 973.25,447.51" fill="#475569"/>
+<text x="963" y="426" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700">1</text>
+<text x="764" y="352" font-size="9.8" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">码 0</text>
+<text x="1064" y="440" font-size="9.8" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">码 10</text>
+<text x="864" y="522" font-size="9.8" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">码 110</text>
+<text x="984" y="522" font-size="9.8" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">码 111</text>
+<text x="36" y="530" font-size="10.4" fill="#334155" xml:space="preserve" font-weight="600">WPL = 4×1 + 3×2 + 1×3 + 2×3 = 19；定长编码要 10×2 = 20。</text>
+<text x="36" y="554" font-size="10" fill="#64748b" xml:space="preserve">每个内部节点的权值等于它的子树叶子权值之和，所以 WPL 也等于所有内部节点权值之和：3 + 6 + 10 = 19。</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 02-树与堆 §4.5；权值取 1、2、3、4 便于手算。</text>
+</svg>

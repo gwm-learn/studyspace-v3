@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600" viewBox="0 0 1500 600" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1500" height="600" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1464" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 06 · GC 周期：两段短 STW 夹着并发标记与清扫</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">触发条件是堆增长、GOMEMLIMIT 压力或手动 runtime.GC()。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">STW 只发生在标记开始和结束的短阶段。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">STW</text>
+<line x1="117.8" y1="142" x2="147.8" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="155.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">并发</text>
+<line x1="201.8" y1="142" x2="231.8" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="239.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">清扫</text>
+<rect x="300" y="190" width="900" height="64" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="300" y="190" width="4.5" height="64" fill="#d97706" rx="2"/>
+<text x="313" y="209" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">触发：堆增长到 GOGC 目标 / GOMEMLIMIT 压力 / runtime.GC()</text>
+<text x="313" y="226" font-size="9.6" fill="#334155" xml:space="preserve">GC pacer 根据分配速率和标记进度调整时机</text>
+<line x1="750" y1="254" x2="750" y2="300" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="750,300 754.5,291 745.5,291" fill="#d97706"/>
+<line x1="80" y1="320" x2="1420" y2="320" stroke="#cbd5e1" stroke-width="1.8"/>
+<polygon points="191.67,315 186.67,320 191.67,325 196.67,320" fill="#dc2626"/>
+<text x="191.67" y="302" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">sweep termination</text>
+<text x="191.67" y="288" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">STW</text>
+<polygon points="415,315 410,320 415,325 420,320" fill="#dc2626"/>
+<text x="415" y="344" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">mark setup</text>
+<text x="415" y="358" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">STW；开写屏障</text>
+<polygon points="638.33,315 633.33,320 638.33,325 643.33,320" fill="#4f46e5"/>
+<text x="638.33" y="302" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">concurrent mark</text>
+<text x="638.33" y="288" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">三色标记；25% CPU 目标</text>
+<polygon points="861.67,315 856.67,320 861.67,325 866.67,320" fill="#dc2626"/>
+<text x="861.67" y="344" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">mark termination</text>
+<text x="861.67" y="358" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">STW；关写屏障</text>
+<polygon points="1085,315 1080,320 1085,325 1090,320" fill="#0f9d58"/>
+<text x="1085" y="302" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">concurrent sweep</text>
+<text x="1085" y="288" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">并发清扫</text>
+<polygon points="1308.33,315 1303.33,320 1308.33,325 1313.33,320" fill="#475569"/>
+<text x="1308.33" y="344" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">next cycle</text>
+<text x="1308.33" y="358" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">堆再次增长</text>
+<rect x="80" y="430" width="640" height="92" fill="#eef2ff" rx="10" stroke="#4f46e5" stroke-width="1"/>
+<text x="96" y="460" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">三色不变式</text>
+<text x="96" y="484" font-size="10.2" fill="#334155" xml:space="preserve">白：未标记；灰：待扫描；黑：已扫描。</text>
+<text x="96" y="502" font-size="10.2" fill="#334155" xml:space="preserve">写屏障保证黑对象不会指向白对象。</text>
+<rect x="760" y="430" width="660" height="92" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="776" y="460" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">非移动、非分代</text>
+<text x="776" y="484" font-size="10.2" fill="#334155" xml:space="preserve">对象地址不变；没有压缩，长期运行可能碎片化。</text>
+<text x="776" y="502" font-size="10.2" fill="#334155" xml:space="preserve">每轮扫描整个堆；年轻对象没有特殊待遇。</text>
+<text x="36" y="546" font-size="12.3" fill="#64748b" xml:space="preserve">图源：50-软件开发/54-Go/03-内存管理与GC.md</text>
+<text x="36" y="564" font-size="12.3" fill="#64748b" xml:space="preserve">生成：.图表模板/svg-figure-template.py</text>
+</svg>

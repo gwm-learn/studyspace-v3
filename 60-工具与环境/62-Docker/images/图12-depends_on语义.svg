@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="640" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 12 · depends_on：app 在哪个点放行</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">四种 condition 等的是不同阶段；越往右越接近真的可用，启动也越慢。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：从左到右是等待程度，不是执行顺序。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">只保证启动</text>
+<line x1="147" y1="142" x2="177" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="185" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">进程启动</text>
+<line x1="247" y1="142" x2="277" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="285" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">健康通过</text>
+<line x1="347" y1="142" x2="377" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="385" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">任务完成</text>
+<rect x="465" y="190" width="250" height="58" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="465" y="190" width="4.5" height="58" fill="#4f46e5" rx="2"/>
+<text x="478" y="209" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">app 什么时候启动？</text>
+<text x="478" y="226" font-size="9.6" fill="#334155" xml:space="preserve">取决于 depends_on 的 condition</text>
+<rect x="36" y="302" width="265" height="72.8" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="302" width="4.5" height="72.8" fill="#475569" rx="2"/>
+<text x="49" y="321" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">depends_on: [db]</text>
+<text x="49" y="338" font-size="9.6" fill="#334155" xml:space="preserve">只保证容器</text>
+<text x="49" y="353.4" font-size="9.6" fill="#334155" xml:space="preserve">创建/启动</text>
+<line x1="515" y1="248" x2="168.5" y2="302" stroke="#475569" stroke-width="1.8"/>
+<polygon points="168.5,302 178.09,305.06 176.7,296.17" fill="#475569"/>
+<text x="46" y="394.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 最快，但不保证可用</text>
+<rect x="317" y="302" width="265" height="72.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="317" y="302" width="4.5" height="72.8" fill="#4f46e5" rx="2"/>
+<text x="330" y="321" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">service_started</text>
+<text x="330" y="338" font-size="9.6" fill="#334155" xml:space="preserve">db 进程已启动</text>
+<text x="330" y="353.4" font-size="9.6" fill="#334155" xml:space="preserve">端口未必监听</text>
+<line x1="565" y1="248" x2="449.5" y2="302" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="449.5,302 459.56,302.26 455.75,294.11" fill="#4f46e5"/>
+<text x="327" y="394.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 仍要应用层重试</text>
+<rect x="598" y="302" width="265" height="72.8" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="598" y="302" width="4.5" height="72.8" fill="#0f9d58" rx="2"/>
+<text x="611" y="321" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">service_healthy</text>
+<text x="611" y="338" font-size="9.6" fill="#334155" xml:space="preserve">healthcheck 通过</text>
+<text x="611" y="353.4" font-size="9.6" fill="#334155" xml:space="preserve">才放行 app</text>
+<line x1="615" y1="248" x2="730.5" y2="302" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="730.5,302 724.25,294.11 720.44,302.26" fill="#0f9d58"/>
+<text x="608" y="394.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 需要依赖定义检查</text>
+<rect x="879" y="302" width="265" height="72.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="879" y="302" width="4.5" height="72.8" fill="#d97706" rx="2"/>
+<text x="892" y="321" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">service_completed_successfully</text>
+<text x="892" y="338" font-size="9.6" fill="#334155" xml:space="preserve">一次性任务 exit 0</text>
+<text x="892" y="353.4" font-size="9.6" fill="#334155" xml:space="preserve">才放行 app</text>
+<line x1="665" y1="248" x2="1011.5" y2="302" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="1011.5,302 1003.3,296.17 1001.91,305.06" fill="#d97706"/>
+<text x="889" y="394.8" font-size="9.4" fill="#64748b" xml:space="preserve">→ 适合构建/迁移</text>
+<rect x="36" y="470" width="900" height="92" fill="#fff5f5" rx="10" stroke="#dc2626" stroke-width="1"/>
+<text x="52" y="500" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界：depends_on 只影响启动</text>
+<text x="52" y="524" font-size="10.2" fill="#334155" xml:space="preserve">运行中 db 挂了，app 不会因此重启；要联动得用 --abort-on-container-exit 或交给编排层。</text>
+<text x="52" y="542" font-size="10.2" fill="#334155" xml:space="preserve">required: false 让依赖缺失时仍启动本服务；restart: true 让依赖更新时联动重启（版本相关）。</text>
+<text x="36" y="586" font-size="12.3" fill="#64748b" xml:space="preserve">图源：Docker Compose 文档 depends_on / healthcheck；Compose Specification。</text>
+<text x="36" y="604" font-size="12.3" fill="#64748b" xml:space="preserve">边界：required、restart、start_interval 等字段的支持范围随 Compose 版本变化，以 docker compose config 为准。</text>
+</svg>

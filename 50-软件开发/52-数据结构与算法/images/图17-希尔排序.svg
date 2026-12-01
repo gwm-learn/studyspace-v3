@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="600" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 17 · 希尔排序：先按间隔分组排，再缩小间隔</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数组 [8, 3, 5, 1, 9, 2, 7, 4]；同一颜色是同一组。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">gap=4 时比 4 个隔开的对；gap=2 时排两个交错子序列；gap=1 就是普通插入排序。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">A 组</text>
+<line x1="122.2" y1="142" x2="152.2" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="160.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">B 组</text>
+<line x1="208.4" y1="142" x2="238.4" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="246.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">C 组</text>
+<line x1="294.6" y1="142" x2="324.6" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="332.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">D 组</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① gap=4：位置 0↔4、1↔5、2↔6、3↔7</text>
+<text x="36" y="219" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">gap=4</text>
+<rect x="146" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="165" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="165" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="188" y="200" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="207" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="207" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="230" y="200" width="38" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="249" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="249" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="272" y="200" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="291" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="291" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="314" y="200" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="333" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="333" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="356" y="200" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="375" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="375" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="398" y="200" width="38" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="417" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="417" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="440" y="200" width="38" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="459" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="459" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<text x="36" y="260" font-size="9.8" fill="#64748b" xml:space="preserve">只有 (3,2) 逆序，交换 → [8,2,5,1,9,3,7,4]</text>
+<text x="36" y="300" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② gap=2：两个交错子序列分别插入排序</text>
+<text x="36" y="343" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">gap=2</text>
+<rect x="146" y="324" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="165" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="165" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="188" y="324" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="207" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="207" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="230" y="324" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="249" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="249" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="272" y="324" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="291" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="291" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="314" y="324" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="333" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="333" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="356" y="324" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="375" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="375" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="398" y="324" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="417" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="417" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="440" y="324" width="38" height="30" fill="#ecfeff" rx="4" stroke="#0891b2" stroke-width="1.2"/>
+<text x="459" y="343.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="459" y="367" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<text x="36" y="384" font-size="9.8" fill="#64748b" xml:space="preserve">偶数位 [8,5,9,7] → [5,7,8,9]；奇数位 [2,1,3,4] → [1,2,3,4]</text>
+<text x="36" y="424" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ gap=1：最后一遍普通插入排序</text>
+<text x="36" y="467" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">gap=1</text>
+<rect x="146" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="165" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="165" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="188" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="207" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="207" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="230" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="249" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="249" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="272" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="291" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="291" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="314" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="333" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="333" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="356" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="375" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="375" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="398" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="417" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">9</text>
+<text x="417" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="440" y="448" width="38" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="459" y="467.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="459" y="491" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<text x="36" y="508" font-size="9.8" fill="#64748b" xml:space="preserve">此时数组已经“基本有序”，插入排序只需少量搬移 → [1,2,3,4,5,7,8,9]</text>
+<rect x="640" y="196" width="500" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="656" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">它解决什么问题</text>
+<text x="656" y="250" font-size="10.2" fill="#334155" xml:space="preserve">插入排序对“近乎有序”很快，但逆序元素一次只能挪一格。</text>
+<text x="656" y="268" font-size="10.2" fill="#334155" xml:space="preserve">先用大步长把远处的元素换到附近，最后 gap=1 就轻松了。</text>
+<text x="656" y="286" font-size="10.2" fill="#334155" xml:space="preserve">空间 O(1)，中等规模实用。</text>
+<rect x="640" y="340" width="500" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="656" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="656" y="394" font-size="10.2" fill="#334155" xml:space="preserve">不稳定：跨 gap 的交换会打乱相等元素。</text>
+<text x="656" y="412" font-size="10.2" fill="#334155" xml:space="preserve">复杂度取决于增量序列；n/2 序列最坏仍是 O(n²)。</text>
+<text x="656" y="430" font-size="10.2" fill="#334155" xml:space="preserve">常用 Knuth 的 3h+1 或 Sedgewick 序列，别随便写。</text>
+<text x="36" y="546" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="564" font-size="12.3" fill="#64748b" xml:space="preserve">“O(n^1.3) 左右”是常见增量序列下的经验值，不是所有序列的保证。</text>
+</svg>

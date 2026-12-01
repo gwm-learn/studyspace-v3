@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="700" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 14 · 冒泡排序：相邻比较，大的往右冒</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数组 [5, 1, 4, 2, 8]；橙色是本轮正在比较的一对，绿色是已经就位的尾部。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">只要某一轮没有发生交换，就说明已经有序，可以提前结束。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">正在比较</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">本轮已扫过</text>
+<line x1="259" y1="142" x2="289" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="297" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已就位</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 第 1 轮：把最大的 8 送到最右边</text>
+<text x="36" y="219" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">① 5 &gt; 1，交换</text>
+<rect x="176" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="193" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="193" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="200" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="231" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="231" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="200" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="269" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="200" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="307" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="307" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="200" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="219.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="243" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="279" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">② 5 &gt; 4，交换</text>
+<rect x="176" y="260" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="279.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="303" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="260" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="231" y="279.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="231" y="303" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="260" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="279.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="303" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="260" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="307" y="279.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="307" y="303" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="260" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="279.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="303" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="339" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">③ 5 &gt; 2，交换</text>
+<rect x="176" y="320" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="320" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="231" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="231" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="320" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="269" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="320" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="307" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="307" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="320" width="34" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="345" y="339.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="363" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="399" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">④ 5 &lt; 8，不换</text>
+<rect x="176" y="380" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="399.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="423" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="380" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="231" y="399.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="231" y="423" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="380" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="269" y="399.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="269" y="423" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="380" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="307" y="399.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="307" y="423" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="380" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="345" y="399.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="423" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="470" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 第 2 轮：尾部已经有序，只比前面</text>
+<text x="36" y="513" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">⑤ 4 &gt; 2，交换</text>
+<rect x="176" y="494" width="34" height="30" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.2"/>
+<text x="193" y="513.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="537" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="494" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="231" y="513.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="231" y="537" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="494" width="34" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="269" y="513.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="537" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="494" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="307" y="513.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="307" y="537" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="494" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="345" y="513.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="537" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="573" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">⑥ 整轮无交换</text>
+<rect x="176" y="554" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="193" y="573.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="193" y="597" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="214" y="554" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="231" y="573.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="231" y="597" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="252" y="554" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="269" y="573.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="269" y="597" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="290" y="554" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="307" y="573.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="307" y="597" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="328" y="554" width="34" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="345" y="573.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">8</text>
+<text x="345" y="597" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="176" y="616" font-size="9.6" fill="#64748b" xml:space="preserve">第 3 轮发现没有交换 → 提前结束，不必跑满 n 轮。</text>
+<rect x="620" y="196" width="520" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么它慢</text>
+<text x="636" y="250" font-size="10.2" fill="#334155" xml:space="preserve">每一轮只把一个最大值送到末尾，要做 n 轮。</text>
+<text x="636" y="268" font-size="10.2" fill="#334155" xml:space="preserve">比较和交换都是 O(n²)，大量时间花在搬数据上。</text>
+<text x="636" y="286" font-size="10.2" fill="#334155" xml:space="preserve">最好情况（已有序 + 标志位）是 O(n)。</text>
+<rect x="620" y="340" width="520" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="636" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="636" y="394" font-size="10.2" fill="#334155" xml:space="preserve">稳定：相等时不交换，相对顺序不变。</text>
+<text x="636" y="412" font-size="10.2" fill="#334155" xml:space="preserve">原地：只用一个临时变量。</text>
+<text x="636" y="430" font-size="10.2" fill="#334155" xml:space="preserve">工程上很少直接用；教学价值大于实用价值。</text>
+<text x="36" y="646" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="664" font-size="12.3" fill="#64748b" xml:space="preserve">第 1 轮结束 8 就位；第 2 轮结束 5、8 就位。</text>
+</svg>

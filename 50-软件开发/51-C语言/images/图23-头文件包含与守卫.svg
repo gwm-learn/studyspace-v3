@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="740" viewBox="0 0 1220 740" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="740" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 23 · 头文件：include 是文本插入，守卫只防重复插入</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">#include 不是导入模块，而是把文件内容原地粘过来。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">include guard 让同一个头文件在同一个翻译单元里只展开一次。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">源文件</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">头文件</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已定义/跳过</text>
+<line x1="349.6" y1="142" x2="379.6" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="387.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">重复展开</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 文本插入：main.c 里出现 #include，预处理器就把内容粘进来</text>
+<rect x="60" y="220" width="240" height="80" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="220" width="4.5" height="80" fill="#4f46e5" rx="2"/>
+<text x="73" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">main.c</text>
+<text x="73" y="256" font-size="8.8" fill="#334155" xml:space="preserve">#include &quot;config.h&quot;</text>
+<text x="73" y="271.4" font-size="8.8" fill="#334155" xml:space="preserve">int main(void) { ... }</text>
+<line x1="300" y1="260" x2="380" y2="260" stroke="#475569" stroke-width="1.8"/>
+<polygon points="380,260 371,255.5 371,264.5" fill="#475569"/>
+<rect x="380" y="220" width="280" height="80" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="380" y="220" width="4.5" height="80" fill="#0891b2" rx="2"/>
+<text x="393" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">预处理后的 .i</text>
+<text x="393" y="256" font-size="8.8" fill="#334155" xml:space="preserve">config.h 的内容</text>
+<text x="393" y="271.4" font-size="8.8" fill="#334155" xml:space="preserve">原样出现在这里</text>
+<line x1="520" y1="300" x2="520" y2="350" stroke="#475569" stroke-width="1.8"/>
+<polygon points="520,350 524.5,341 515.5,341" fill="#475569"/>
+<text x="528" y="319" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">文本替换</text>
+<rect x="380" y="350" width="280" height="70" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="380" y="350" width="4.5" height="70" fill="#475569" rx="2"/>
+<text x="393" y="369" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">编译器只看到展开结果</text>
+<text x="393" y="386" font-size="8.8" fill="#334155" xml:space="preserve">不知道哪行来自哪个头文件</text>
+<text x="36" y="460" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② include guard：第二次 include 直接跳过</text>
+<rect x="60" y="500" width="220" height="70" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="500" width="4.5" height="70" fill="#4f46e5" rx="2"/>
+<text x="73" y="519" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">a.h</text>
+<text x="73" y="536" font-size="8.8" fill="#334155" xml:space="preserve">#include &quot;config.h&quot;</text>
+<rect x="60" y="590" width="220" height="70" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="590" width="4.5" height="70" fill="#4f46e5" rx="2"/>
+<text x="73" y="609" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">b.h</text>
+<text x="73" y="626" font-size="8.8" fill="#334155" xml:space="preserve">#include &quot;config.h&quot;</text>
+<rect x="360" y="500" width="260" height="70" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="360" y="500" width="4.5" height="70" fill="#0f9d58" rx="2"/>
+<text x="373" y="519" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第一次：CONFIG_H 未定义</text>
+<text x="373" y="536" font-size="8.8" fill="#334155" xml:space="preserve">插入 config.h 内容</text>
+<text x="373" y="551.4" font-size="8.8" fill="#334155" xml:space="preserve">然后 #define CONFIG_H</text>
+<rect x="360" y="590" width="260" height="70" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="360" y="590" width="4.5" height="70" fill="#475569" rx="2"/>
+<text x="373" y="609" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">第二次：CONFIG_H 已定义</text>
+<text x="373" y="626" font-size="8.8" fill="#334155" xml:space="preserve">#ifndef 为假</text>
+<text x="373" y="641.4" font-size="8.8" fill="#334155" xml:space="preserve">整段跳过</text>
+<line x1="280" y1="525" x2="360" y2="525" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="360,525 351,520.5 351,529.5" fill="#0f9d58"/>
+<line x1="280" y1="625" x2="360" y2="625" stroke="#475569" stroke-width="1.6"/>
+<polygon points="360,625 351,620.5 351,629.5" fill="#475569"/>
+<text x="640" y="525" font-size="9.4" fill="#0f9d58" xml:space="preserve">结果：同一个翻译单元里，config.h 只展开一次。</text>
+<text x="640" y="625" font-size="9.4" fill="#dc2626" xml:space="preserve">如果没有 guard，typedef/定义会被插入两次。</text>
+<rect x="700" y="220" width="480" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="716" y="250" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">extern &quot;C&quot; 的位置</text>
+<text x="716" y="274" font-size="10.2" fill="#334155" xml:space="preserve">C++ 编译时把声明包在 extern &quot;C&quot; { ... } 里，避免名字修饰。</text>
+<text x="716" y="292" font-size="10.2" fill="#334155" xml:space="preserve">C 编译时 __cplusplus 未定义，这段被预处理器跳过。</text>
+<text x="716" y="310" font-size="10.2" fill="#334155" xml:space="preserve">它只影响 C++ 的符号命名，不改变 C 的语义。</text>
+<text x="36" y="686" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="704" font-size="12.3" fill="#64748b" xml:space="preserve">#pragma once 是常见扩展；标准写法是 #ifndef/#define/#endif。</text>
+</svg>

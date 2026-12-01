@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="580" viewBox="0 0 1400 580" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1400" height="580" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1364" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 08 · ACS 会话状态：Inform 建会话，空 POST 推进，204 结束</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">状态由 HTTP 请求驱动；没有后台线程主动推进。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">任一阶段超过会话超时都进入 Expired，ACS 回 400。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">正常推进</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">结束</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">超时</text>
+<rect x="540" y="180" width="220" height="54" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="540" y="180" width="4.5" height="54" fill="#475569" rx="2"/>
+<text x="553" y="199" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">Idle</text>
+<text x="553" y="216" font-size="9.6" fill="#334155" xml:space="preserve">等待 Inform</text>
+<rect x="380" y="300" width="220" height="54" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="380" y="300" width="4.5" height="54" fill="#4f46e5" rx="2"/>
+<text x="393" y="319" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">InSession</text>
+<text x="393" y="336" font-size="9.6" fill="#334155" xml:space="preserve">InformResponse 已发</text>
+<rect x="700" y="300" width="220" height="54" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="700" y="300" width="4.5" height="54" fill="#4f46e5" rx="2"/>
+<text x="713" y="319" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">SendingRPC</text>
+<text x="713" y="336" font-size="9.6" fill="#334155" xml:space="preserve">已下发 RPC</text>
+<rect x="1000" y="300" width="220" height="54" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="1000" y="300" width="4.5" height="54" fill="#0f9d58" rx="2"/>
+<text x="1013" y="319" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">Closed</text>
+<text x="1013" y="336" font-size="9.6" fill="#334155" xml:space="preserve">已回 204</text>
+<rect x="700" y="450" width="220" height="54" fill="#fff5f5" rx="8" stroke="#dc2626" stroke-width="1.1"/>
+<rect x="700" y="450" width="4.5" height="54" fill="#dc2626" rx="2"/>
+<text x="713" y="469" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">Expired</text>
+<text x="713" y="486" font-size="9.6" fill="#334155" xml:space="preserve">会话超时</text>
+<line x1="650" y1="234" x2="490" y2="300" stroke="#475569" stroke-width="1.6"/>
+<polygon points="490,300 500.04,300.73 496.6,292.41" fill="#475569"/>
+<text x="578" y="261" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">Inform</text>
+<line x1="600" y1="330" x2="700" y2="330" stroke="#4f46e5" stroke-width="1.6"/>
+<polygon points="700,330 691,325.5 691,334.5" fill="#4f46e5"/>
+<text x="658" y="324" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">有 RPC</text>
+<line x1="700" y1="346" x2="600" y2="346" stroke="#d97706" stroke-width="1.6"/>
+<polygon points="600,346 609,350.5 609,341.5" fill="#d97706"/>
+<text x="600" y="358" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">Response</text>
+<line x1="920" y1="330" x2="1000" y2="330" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="1000,330 991,325.5 991,334.5" fill="#0f9d58"/>
+<line x1="490" y1="300" x2="490" y2="268" stroke="#0f9d58" stroke-width="1.6"/>
+<line x1="490" y1="268" x2="1110" y2="268" stroke="#0f9d58" stroke-width="1.6"/>
+<line x1="1110" y1="268" x2="1110" y2="300" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="1110,300 1114.5,291 1105.5,291" fill="#0f9d58"/>
+<text x="800" y="260" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">无 RPC</text>
+<line x1="490" y1="354" x2="490" y2="420" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="490" y1="420" x2="700" y2="420" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="700" y1="420" x2="700" y2="450" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="700,450 704.5,441 695.5,441" fill="#dc2626"/>
+<text x="595" y="412" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">超时</text>
+<line x1="810" y1="354" x2="810" y2="450" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="810,450 814.5,441 805.5,441" fill="#dc2626"/>
+<text x="818" y="396" font-size="10.2" fill="#64748b" xml:space="preserve" font-weight="600">超时</text>
+<text x="36" y="526" font-size="12.3" fill="#64748b" xml:space="preserve">图源：50-软件开发/54-Go/04-HTTP服务与TR-069-ACS.md</text>
+<text x="36" y="544" font-size="12.3" fill="#64748b" xml:space="preserve">生成：.图表模板/svg-figure-template.py</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="720" viewBox="0 0 1220 720" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="720" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 20 · 线格式：只传字段，不传填充</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">内存结构体有 12 字节，其中 5 字节是填充；线格式只传 7 字节有效字段。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">编码时逐字段写固定宽度和网络序，解码时逐字段读回。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">type</text>
+<line x1="124.4" y1="142" x2="154.4" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="162.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">seq</text>
+<line x1="206.2" y1="142" x2="236.2" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="244.2" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">len</text>
+<line x1="288" y1="142" x2="318" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="326" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">填充（不传）</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 内存里的结构体：type + pad + seq + len + pad</text>
+<rect x="100" y="250" width="50" height="38" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="125" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">type</text>
+<text x="125" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="152" y="250" width="50" height="38" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.1"/>
+<text x="177" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">pad</text>
+<text x="177" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="204" y="250" width="50" height="38" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.1"/>
+<text x="229" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">pad</text>
+<text x="229" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="256" y="250" width="50" height="38" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.1"/>
+<text x="281" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">pad</text>
+<text x="281" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="308" y="250" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="333" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s0</text>
+<text x="333" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="360" y="250" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="385" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s1</text>
+<text x="385" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="412" y="250" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="437" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s2</text>
+<text x="437" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="464" y="250" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="489" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s3</text>
+<text x="489" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">7</text>
+<rect x="516" y="250" width="50" height="38" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="541" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">l0</text>
+<text x="541" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="568" y="250" width="50" height="38" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="593" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">l1</text>
+<text x="593" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">9</text>
+<rect x="620" y="250" width="50" height="38" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.1"/>
+<text x="645" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">pad</text>
+<text x="645" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">10</text>
+<rect x="672" y="250" width="50" height="38" fill="#f8fafc" rx="4" stroke="#475569" stroke-width="1.1"/>
+<text x="697" y="272.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">pad</text>
+<text x="697" y="300" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">11</text>
+<text x="100" y="308" font-size="9.6" fill="#64748b" xml:space="preserve">sizeof(struct wire) = 12（含 5 字节填充）</text>
+<text x="36" y="425" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">线格式</text>
+<rect x="100" y="420" width="50" height="38" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="125" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">type</text>
+<text x="125" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="152" y="420" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="177" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s0</text>
+<text x="177" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="204" y="420" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="229" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s1</text>
+<text x="229" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="256" y="420" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="281" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s2</text>
+<text x="281" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="308" y="420" width="50" height="38" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="333" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">s3</text>
+<text x="333" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="360" y="420" width="50" height="38" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="385" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">l0</text>
+<text x="385" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="412" y="420" width="50" height="38" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.1"/>
+<text x="437" y="442.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">l1</text>
+<text x="437" y="470" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<text x="100" y="478" font-size="9.6" fill="#64748b" xml:space="preserve">wire size = 7；填充字节不参与传输</text>
+<line x1="125" y1="288" x2="125" y2="420" stroke="#0f9d58" stroke-width="1.4"/>
+<polygon points="125,420 129.5,411 120.5,411" fill="#0f9d58"/>
+<line x1="333" y1="288" x2="177" y2="420" stroke="#4f46e5" stroke-width="1.4"/>
+<polygon points="177,420 186.78,417.62 180.96,410.75" fill="#4f46e5"/>
+<line x1="541" y1="288" x2="385" y2="420" stroke="#d97706" stroke-width="1.4"/>
+<polygon points="385,420 394.78,417.62 388.96,410.75" fill="#d97706"/>
+<text x="760" y="230" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">编码（发送端）</text>
+<text x="760" y="256" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">buf[0] = type;</text>
+<text x="760" y="278" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">uint32_t n = htonl(seq);</text>
+<text x="760" y="300" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">memcpy(buf+1, &amp;n, 4);</text>
+<text x="760" y="322" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">uint16_t m = htons(len);</text>
+<text x="760" y="344" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">memcpy(buf+5, &amp;m, 2);</text>
+<text x="760" y="390" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">解码（接收端）</text>
+<text x="760" y="416" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">type = buf[0];</text>
+<text x="760" y="438" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">memcpy(&amp;n, buf+1, 4); seq = ntohl(n);</text>
+<text x="760" y="460" font-size="9.6" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">memcpy(&amp;m, buf+5, 2); len = ntohs(m);</text>
+<line x1="170" y1="262" x2="184" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="184" y1="262" x2="170" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="222" y1="262" x2="236" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="236" y1="262" x2="222" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="274" y1="262" x2="288" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="288" y1="262" x2="274" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="638" y1="262" x2="652" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="652" y1="262" x2="638" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="690" y1="262" x2="704" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="704" y1="262" x2="690" y2="276" stroke="#dc2626" stroke-width="1.8"/>
+<text x="204" y="322" font-size="9" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">填充不传</text>
+<rect x="36" y="530" width="1140" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="52" y="560" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="52" y="584" font-size="10.2" fill="#334155" xml:space="preserve">不要 memcpy 整个结构体上线：填充字节、字节序、位域布局都不可移植。</text>
+<text x="52" y="602" font-size="10.2" fill="#334155" xml:space="preserve">固定宽度类型 + 逐字段编码/解码，是跨平台协议的最低要求；长度字段要校验上限。</text>
+<text x="52" y="620" font-size="10.2" fill="#334155" xml:space="preserve">如果必须匹配已有二进制格式，先写 encoder/decoder，再用已知向量做回归测试。</text>
+<text x="36" y="666" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="684" font-size="12.3" fill="#64748b" xml:space="preserve">示例假设 32 位 seq、16 位 len、网络序为大端；实际字段顺序和字节序由协议规定。</text>
+</svg>

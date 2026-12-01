@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="660" viewBox="0 0 1220 660" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="660" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 21 · 计数排序：数一遍每个值出现几次</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数组 [2, 0, 2, 1, 4, 0, 3]，值域 0..4。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">先统计每个值出现次数，再累加成结束位置，最后从右往左放回输出。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">输入/输出</text>
+<line x1="148.6" y1="142" x2="178.6" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="186.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">计数</text>
+<line x1="232.6" y1="142" x2="262.6" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="270.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已确定位置</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 统计每个值出现几次</text>
+<text x="36" y="215" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">输入</text>
+<rect x="126" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="146" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="146" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="170" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="190" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="190" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="214" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="234" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="234" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="258" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="278" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="278" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="302" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="322" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="322" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="346" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="366" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="366" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="390" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="410" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="410" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<text x="36" y="275" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">次数</text>
+<rect x="126" y="256" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="148" y="275.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="148" y="299" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="174" y="256" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="196" y="275.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="196" y="299" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="222" y="256" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="244" y="275.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="244" y="299" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="270" y="256" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="292" y="275.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="292" y="299" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="318" y="256" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="340" y="275.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="340" y="299" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="322" font-size="9.6" fill="#64748b" xml:space="preserve">下标就是值：count[2]=2 表示 2 出现了两次。</text>
+<text x="36" y="344" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 累加：得到每个值的“结束位置”</text>
+<text x="36" y="387" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">前缀和</text>
+<rect x="126" y="368" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="148" y="387.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="148" y="411" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="174" y="368" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="196" y="387.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="196" y="411" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="222" y="368" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="244" y="387.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="244" y="411" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="270" y="368" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="292" y="387.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">6</text>
+<text x="292" y="411" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="318" y="368" width="44" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="340" y="387.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">7</text>
+<text x="340" y="411" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="432" font-size="9.6" fill="#64748b" xml:space="preserve">值 2 的结束位置是 5（1-based），所以它最后一个 2 放在下标 4。</text>
+<text x="36" y="468" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 从右往左放：相等元素的相对顺序不被打乱</text>
+<text x="36" y="500" font-size="9.6" fill="#64748b" xml:space="preserve">取 3 → 放在 6-1=5；取 0 → 放在 2-1=1；取 2 → 放在 5-1=4……</text>
+<text x="36" y="543" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">输出</text>
+<rect x="126" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="146" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="146" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="170" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="190" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">0</text>
+<text x="190" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="214" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="234" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="234" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="258" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="278" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="278" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="302" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="322" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="322" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="346" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="366" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="366" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">5</text>
+<rect x="390" y="524" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="410" y="543.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="410" y="567" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">6</text>
+<rect x="640" y="196" width="500" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="656" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">它为什么能突破 O(n log n)</text>
+<text x="656" y="250" font-size="10.2" fill="#334155" xml:space="preserve">它不比较元素大小，只做“值 → 下标”的映射。</text>
+<text x="656" y="268" font-size="10.2" fill="#334155" xml:space="preserve">时间 O(n+k)，k 是值域大小。</text>
+<text x="656" y="286" font-size="10.2" fill="#334155" xml:space="preserve">k 与 n 同阶时就是线性；k &gt;&gt; n 时空间/时间都被值域拖垮。</text>
+<rect x="640" y="340" width="500" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="656" y="370" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="656" y="394" font-size="10.2" fill="#334155" xml:space="preserve">只适合整数（或能映射成连续整数）的关键字。</text>
+<text x="656" y="412" font-size="10.2" fill="#334155" xml:space="preserve">浮点、字符串、值域极大都不合适。</text>
+<text x="656" y="430" font-size="10.2" fill="#334155" xml:space="preserve">本文的结束位置写法要从右往左；从左往右会打乱相等元素。</text>
+<text x="36" y="606" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="624" font-size="12.3" fill="#64748b" xml:space="preserve">示例用“结束位置 + 从右往左”的稳定写法；起始位置写法也可稳定，但边界不同。</text>
+</svg>

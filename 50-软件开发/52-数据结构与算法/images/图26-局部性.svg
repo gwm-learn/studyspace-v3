@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1200" height="700" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1164" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 26 · 局部性：数组一次 miss 取回一条行，链表每步都可能 miss</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同样的 16 个元素：数组连续排布，两条缓存行装完；链表节点散在堆上，每个节点各占一条行。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：虚线框是一条缓存行；绿色是顺序扫描，红色是 next 指针跳转。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">缓存行</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">顺序访问</text>
+<line x1="237" y1="142" x2="267" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="275" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">指针跳转</text>
+<text x="36" y="172" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 数组：16 个元素连续排布，占 2 条缓存行</text>
+<rect x="54" y="194" width="502" height="58" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<text x="60" y="188" font-size="9.4" fill="#64748b" xml:space="preserve">缓存行 1</text>
+<rect x="60" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="87" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a0</text>
+<rect x="122" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="149" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a1</text>
+<rect x="184" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="211" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a2</text>
+<rect x="246" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="273" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a3</text>
+<rect x="308" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="335" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a4</text>
+<rect x="370" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="397" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a5</text>
+<rect x="432" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="459" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a6</text>
+<rect x="494" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="521" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a7</text>
+<rect x="560" y="194" width="502" height="58" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<text x="566" y="188" font-size="9.4" fill="#64748b" xml:space="preserve">缓存行 2</text>
+<rect x="566" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="593" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a8</text>
+<rect x="628" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="655" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a9</text>
+<rect x="690" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="717" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a10</text>
+<rect x="752" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="779" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a11</text>
+<rect x="814" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="841" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a12</text>
+<rect x="876" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="903" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a13</text>
+<rect x="938" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="965" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a14</text>
+<rect x="1000" y="202" width="54" height="42" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1"/>
+<text x="1027" y="228" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">a15</text>
+<line x1="60" y1="270" x2="1058" y2="270" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="1058,270 1049,265.5 1049,274.5" fill="#0f9d58"/>
+<text x="570" y="292" font-size="10.2" fill="#0f9d58" xml:space="preserve" font-weight="600" text-anchor="middle">顺序扫描：第 1 次 miss 把整行拉进来，后 7 次命中</text>
+<text x="36" y="344" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 链表：8 个节点散在堆上，每个节点一条缓存行</text>
+<rect x="92" y="364" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="100" y="372" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="160" y="394" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 1</text>
+<text x="160" y="410" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="352" y="364" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="360" y="372" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="420" y="394" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 2</text>
+<text x="420" y="410" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="612" y="364" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="620" y="372" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="680" y="394" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 3</text>
+<text x="680" y="410" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="872" y="364" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="880" y="372" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="940" y="394" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 4</text>
+<text x="940" y="410" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="872" y="468" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="880" y="476" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="940" y="498" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 5</text>
+<text x="940" y="514" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="612" y="468" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="620" y="476" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="680" y="498" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 6</text>
+<text x="680" y="514" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="352" y="468" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="360" y="476" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="420" y="498" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 7</text>
+<text x="420" y="514" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<rect x="92" y="468" width="136" height="64" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<rect x="100" y="476" width="120" height="48" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1"/>
+<text x="160" y="498" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">节点 8</text>
+<text x="160" y="514" font-size="9" fill="#64748b" xml:space="preserve" text-anchor="middle">next →</text>
+<line x1="220" y1="396" x2="352" y2="396" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="352,396 343,391.5 343,400.5" fill="#dc2626"/>
+<line x1="1000" y1="500" x2="612" y2="500" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="612,500 621,504.5 621,495.5" fill="#dc2626"/>
+<line x1="480" y1="396" x2="612" y2="396" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="612,396 603,391.5 603,400.5" fill="#dc2626"/>
+<line x1="740" y1="500" x2="352" y2="500" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="352,500 361,504.5 361,495.5" fill="#dc2626"/>
+<line x1="740" y1="396" x2="872" y2="396" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="872,396 863,391.5 863,400.5" fill="#dc2626"/>
+<line x1="480" y1="500" x2="92" y2="500" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="92,500 101,504.5 101,495.5" fill="#dc2626"/>
+<line x1="940" y1="428" x2="940" y2="468" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="940,468 944.5,459 935.5,459" fill="#dc2626"/>
+<text x="36" y="574" font-size="10.2" fill="#334155" xml:space="preserve">8 个节点分布在 8 条不同的缓存行上：每次 next 都可能是一次 miss；节点越小、越分散，浪费越明显。</text>
+<text x="36" y="598" font-size="10.2" fill="#64748b" xml:space="preserve">所以链表“插入 O(1)”只在已经拿到前驱时成立，遍历和查找的代价远高于同阶的数组。</text>
+<text x="36" y="664" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 00-复杂度与结构选型 §6.1；缓存行按 64 B 估算，节点大小按演示简化。</text>
+</svg>

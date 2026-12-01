@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1400" height="680" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1364" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 23 · 外部排序：把 I/O 趟数当成复杂度</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">数据装不进内存时，比较次数不再是瓶颈；每多一趟归并，就多读写一遍全量数据。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：左边①是分块生成 run，②是 k 路归并取最小，右边③是不同 k 值的 I/O 账本。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">内存内排序</text>
+<line x1="153" y1="142" x2="183" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="191" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">落盘的有序段（run）</text>
+<line x1="322.8" y1="142" x2="352.8" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="360.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">归并输出</text>
+<line x1="428.8" y1="142" x2="458.8" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="466.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">I/O 成本</text>
+<text x="36" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 分块：每块进内存排好，写回成一个 run</text>
+<rect x="36" y="192" width="170" height="82" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="192" width="4.5" height="82" fill="#475569" rx="2"/>
+<text x="49" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">读入一块</text>
+<text x="49" y="228" font-size="9.6" fill="#334155" xml:space="preserve">按内存容量 M 切</text>
+<text x="49" y="243.4" font-size="9.6" fill="#334155" xml:space="preserve">不整文件载入</text>
+<line x1="206" y1="233" x2="232" y2="233" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="232,233 223,228.5 223,237.5" fill="#94a3b8"/>
+<rect x="232" y="192" width="170" height="82" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="232" y="192" width="4.5" height="82" fill="#4f46e5" rx="2"/>
+<text x="245" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">内存排序</text>
+<text x="245" y="228" font-size="9.6" fill="#334155" xml:space="preserve">快排 / 归并</text>
+<text x="245" y="243.4" font-size="9.6" fill="#334155" xml:space="preserve">块内变有序</text>
+<line x1="402" y1="233" x2="428" y2="233" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="428,233 419,228.5 419,237.5" fill="#94a3b8"/>
+<rect x="428" y="192" width="170" height="82" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="428" y="192" width="4.5" height="82" fill="#475569" rx="2"/>
+<text x="441" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">写回磁盘</text>
+<text x="441" y="228" font-size="9.6" fill="#334155" xml:space="preserve">run0, run1, …</text>
+<text x="441" y="243.4" font-size="9.6" fill="#334155" xml:space="preserve">每段长度约 M</text>
+<line x1="598" y1="233" x2="624" y2="233" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="624,233 615,228.5 615,237.5" fill="#94a3b8"/>
+<rect x="624" y="192" width="170" height="82" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="624" y="192" width="4.5" height="82" fill="#d97706" rx="2"/>
+<text x="637" y="211" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">还有数据？</text>
+<text x="637" y="228" font-size="9.6" fill="#334155" xml:space="preserve">是 → 继续切块</text>
+<text x="637" y="243.4" font-size="9.6" fill="#334155" xml:space="preserve">否 → 进入归并</text>
+<text x="36" y="320" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② k 路归并：每次从 k 个队头里取最小</text>
+<rect x="36" y="340" width="132" height="48" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="340" width="4.5" height="48" fill="#475569" rx="2"/>
+<text x="49" y="359" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">run0</text>
+<text x="49" y="376" font-size="8.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">1  4  9  12</text>
+<rect x="36" y="400" width="132" height="48" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="400" width="4.5" height="48" fill="#475569" rx="2"/>
+<text x="49" y="419" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">run1</text>
+<text x="49" y="436" font-size="8.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">2  5  7  13</text>
+<rect x="36" y="460" width="132" height="48" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="460" width="4.5" height="48" fill="#475569" rx="2"/>
+<text x="49" y="479" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">run2</text>
+<text x="49" y="496" font-size="8.8" fill="#334155" xml:space="preserve" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">3  6  8  15</text>
+<rect x="320" y="368" width="210" height="112" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="320" y="368" width="4.5" height="112" fill="#4f46e5" rx="2"/>
+<text x="333" y="387" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">败者树 / 最小堆</text>
+<text x="333" y="404" font-size="9.6" fill="#334155" xml:space="preserve">比 k 个队头，选出最小</text>
+<text x="333" y="419.4" font-size="9.6" fill="#334155" xml:space="preserve">每次 O(log₂k)，回溯一条路径</text>
+<rect x="620" y="368" width="210" height="112" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="620" y="368" width="4.5" height="112" fill="#0f9d58" rx="2"/>
+<text x="633" y="387" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">输出缓冲</text>
+<text x="633" y="404" font-size="9.6" fill="#334155" xml:space="preserve">攒满一页再落盘</text>
+<text x="633" y="419.4" font-size="9.6" fill="#334155" xml:space="preserve">写放大换顺序 I/O</text>
+<line x1="168" y1="364" x2="320" y2="424" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="320,424 313.28,416.51 309.98,424.88" fill="#94a3b8"/>
+<line x1="168" y1="424" x2="320" y2="424" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="320,424 311,419.5 311,428.5" fill="#94a3b8"/>
+<line x1="168" y1="484" x2="320" y2="424" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="320,424 309.98,423.12 313.28,431.49" fill="#94a3b8"/>
+<line x1="530" y1="424" x2="620" y2="424" stroke="#475569" stroke-width="2"/>
+<polygon points="620,424 611,419.5 611,428.5" fill="#475569"/>
+<text x="36" y="528" font-size="10.2" fill="#64748b" xml:space="preserve">k 个输入缓冲 + 1 个输出缓冲都要驻留内存；k 越大，单块缓冲越小，读到小于一页就开始放大 I/O。</text>
+<text x="880" y="178" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 账本：趟数决定总 I/O</text>
+<rect x="880" y="192" width="470" height="32" fill="#f1f5f9" rx="6"/>
+<text x="888" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="start">路数 k</text>
+<text x="1056.25" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">初始 run</text>
+<text x="1173.75" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">趟数</text>
+<text x="1291.25" y="212" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">总 I/O</text>
+<rect x="880" y="224" width="470" height="32" fill="#ffffff"/>
+<line x1="880" y1="224" x2="1350" y2="224" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="888" y="244" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">2</text>
+<text x="1056.25" y="244" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">20</text>
+<text x="1173.75" y="244" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">5</text>
+<text x="1291.25" y="244" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">100 GB</text>
+<rect x="880" y="256" width="470" height="32" fill="#ffffff"/>
+<line x1="880" y1="256" x2="1350" y2="256" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="888" y="276" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">4</text>
+<text x="1056.25" y="276" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">20</text>
+<text x="1173.75" y="276" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">3</text>
+<text x="1291.25" y="276" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">60 GB</text>
+<rect x="880" y="288" width="470" height="32" fill="#ffffff"/>
+<line x1="880" y1="288" x2="1350" y2="288" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="888" y="308" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="start">20</text>
+<text x="1056.25" y="308" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">20</text>
+<text x="1173.75" y="308" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">1</text>
+<text x="1291.25" y="308" font-size="10" fill="#334155" xml:space="preserve" text-anchor="middle">20 GB</text>
+<line x1="880" y1="320" x2="1350" y2="320" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="880" y="330" width="470" height="128" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="896" y="360" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">怎么算</text>
+<text x="896" y="384" font-size="10.2" fill="#334155" xml:space="preserve">前提：10 GB 输入、512 MB 内存 → 20 个 run。</text>
+<text x="896" y="402" font-size="10.2" fill="#334155" xml:space="preserve">每趟读一遍 + 写一遍 = 2N。</text>
+<text x="896" y="420" font-size="10.2" fill="#334155" xml:space="preserve">趟数 = ⌈log_k(run 数)⌉，k 是归并路数。</text>
+<text x="896" y="438" font-size="10.2" fill="#334155" xml:space="preserve">k=2 时 5 趟，k=20 时 1 趟：差的不是比较，是 I/O。</text>
+<rect x="880" y="486" width="470" height="110" fill="#fff5f5" rx="10" stroke="#dc2626" stroke-width="1"/>
+<text x="896" y="516" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="896" y="540" font-size="10.2" fill="#334155" xml:space="preserve">run 数由内存和置换选择决定，置换选择可把 run 拉长约 2 倍。</text>
+<text x="896" y="558" font-size="10.2" fill="#334155" xml:space="preserve">文件句柄、缓冲区总量、页大小三者先撞到哪个，k 就卡在哪个。</text>
+<text x="896" y="576" font-size="10.2" fill="#334155" xml:space="preserve">SSD 随机读便宜，可以把 k 调小换内存；HDD 反过来。</text>
+<text x="36" y="626" font-size="12.3" fill="#64748b" xml:space="preserve">图源：依据《算法导论》外部排序一节与本仓库 52-数据结构与算法 04-查找与排序 §6.4 绘制。</text>
+<text x="36" y="644" font-size="12.3" fill="#64748b" xml:space="preserve">图中数值仅用于演示 I/O 账本，不是任何实现的实测值。</text>
+</svg>

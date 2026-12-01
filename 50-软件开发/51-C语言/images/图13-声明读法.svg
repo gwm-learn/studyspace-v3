@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="620" viewBox="0 0 1220 620" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="620" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 13 · 声明读法：先找标识符，再右后左</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同一个 a，括号位置不同，类型就完全不同。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：从 a 出发，先看右边的 []/()，再看左边的 *，最后回到基类型。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">标识符</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">数组</text>
+<line x1="215" y1="142" x2="245" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="253" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">指针</text>
+<line x1="299" y1="142" x2="329" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="337" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">基类型</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① int *a[10]：a 是数组，元素是 int 指针</text>
+<rect x="36" y="220" width="110" height="72" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="220" width="4.5" height="72" fill="#475569" rx="2"/>
+<text x="49" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">a</text>
+<text x="49" y="256" font-size="8.8" fill="#334155" xml:space="preserve">标识符</text>
+<line x1="146" y1="256" x2="170" y2="256" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="170,256 161,251.5 161,260.5" fill="#94a3b8"/>
+<rect x="170" y="220" width="150" height="72" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="170" y="220" width="4.5" height="72" fill="#4f46e5" rx="2"/>
+<text x="183" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">[10]</text>
+<text x="183" y="256" font-size="8.8" fill="#334155" xml:space="preserve">数组，10 个元素</text>
+<line x1="320" y1="256" x2="344" y2="256" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="344,256 335,251.5 335,260.5" fill="#94a3b8"/>
+<rect x="344" y="220" width="130" height="72" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="344" y="220" width="4.5" height="72" fill="#d97706" rx="2"/>
+<text x="357" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">*</text>
+<text x="357" y="256" font-size="8.8" fill="#334155" xml:space="preserve">元素类型是指针</text>
+<line x1="474" y1="256" x2="498" y2="256" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="498,256 489,251.5 489,260.5" fill="#94a3b8"/>
+<rect x="498" y="220" width="110" height="72" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="498" y="220" width="4.5" height="72" fill="#0f9d58" rx="2"/>
+<text x="511" y="239" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">int</text>
+<text x="511" y="256" font-size="8.8" fill="#334155" xml:space="preserve">基类型</text>
+<text x="36" y="330" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">读法：a 是含 10 个 int 指针的数组。</text>
+<text x="36" y="390" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② int (*a)[10]：a 是指针，指向含 10 个 int 的数组</text>
+<rect x="36" y="434" width="110" height="72" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="36" y="434" width="4.5" height="72" fill="#475569" rx="2"/>
+<text x="49" y="453" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">a</text>
+<text x="49" y="470" font-size="8.8" fill="#334155" xml:space="preserve">标识符</text>
+<line x1="146" y1="470" x2="170" y2="470" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="170,470 161,465.5 161,474.5" fill="#94a3b8"/>
+<rect x="170" y="434" width="130" height="72" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="170" y="434" width="4.5" height="72" fill="#d97706" rx="2"/>
+<text x="183" y="453" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">*</text>
+<text x="183" y="470" font-size="8.8" fill="#334155" xml:space="preserve">a 是指针</text>
+<line x1="300" y1="470" x2="324" y2="470" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="324,470 315,465.5 315,474.5" fill="#94a3b8"/>
+<rect x="324" y="434" width="150" height="72" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="324" y="434" width="4.5" height="72" fill="#4f46e5" rx="2"/>
+<text x="337" y="453" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">[10]</text>
+<text x="337" y="470" font-size="8.8" fill="#334155" xml:space="preserve">指向 10 个 int</text>
+<line x1="474" y1="470" x2="498" y2="470" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="498,470 489,465.5 489,474.5" fill="#94a3b8"/>
+<rect x="498" y="434" width="110" height="72" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="498" y="434" width="4.5" height="72" fill="#0f9d58" rx="2"/>
+<text x="511" y="453" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">int</text>
+<text x="511" y="470" font-size="8.8" fill="#334155" xml:space="preserve">基类型</text>
+<text x="36" y="544" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">读法：a 是指向“含 10 个 int 的数组”的指针。</text>
+<rect x="700" y="220" width="480" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="716" y="250" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">括号改变了结合顺序</text>
+<text x="716" y="274" font-size="10.2" fill="#334155" xml:space="preserve">没有括号：[] 先和 a 结合 → a 是数组。</text>
+<text x="716" y="292" font-size="10.2" fill="#334155" xml:space="preserve">有 (*a)：* 先和 a 结合 → a 是指针。</text>
+<text x="716" y="310" font-size="10.2" fill="#334155" xml:space="preserve">数组指针 int (*p)[N] 用来接收二维数组的行；指针数组 int *p[N] 是 N 个指针。</text>
+<rect x="700" y="400" width="480" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="716" y="430" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">常见误判</text>
+<text x="716" y="454" font-size="10.2" fill="#334155" xml:space="preserve">int ** 不是 int (*)[N]，两者不能互相赋值。</text>
+<text x="716" y="472" font-size="10.2" fill="#334155" xml:space="preserve">函数指针 int (*f)(int) 也是同一套读法：先看 (*f)，再看 (int)。</text>
+<text x="716" y="490" font-size="10.2" fill="#334155" xml:space="preserve">const 修饰它左边最近的东西；在最左边时修饰右边。</text>
+<text x="36" y="566" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="584" font-size="12.3" fill="#64748b" xml:space="preserve">读法适用于大多数声明；遇到 typedef 时先把别名当成一个整体。</text>
+</svg>

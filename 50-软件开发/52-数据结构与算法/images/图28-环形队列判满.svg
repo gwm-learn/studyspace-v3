@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1280" height="700" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1244" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 28 · 环形队列：三种判空判满写法</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">同样的 8 个槽，三种约定决定“满”怎么判、能存几个。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">读法：绿色箭头是读位置 head，红色箭头是写位置 tail，虚格是保留槽。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">head（读）</text>
+<line x1="157.4" y1="142" x2="187.4" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="195.4" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">tail（写）</text>
+<line x1="278.8" y1="142" x2="308.8" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="316.8" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">保留槽</text>
+<text x="36" y="166" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 牺牲一个槽位：head == tail 为空，(tail+1)%8 == head 为满</text>
+<rect x="240" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="272" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">0</text>
+<rect x="308" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="340" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">1</text>
+<rect x="376" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="408" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">2</text>
+<rect x="444" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="476" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">3</text>
+<rect x="512" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="544" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">4</text>
+<rect x="580" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="612" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">5</text>
+<rect x="648" y="206" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="680" y="242" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">6</text>
+<rect x="716" y="206" width="64" height="56" fill="#f8fafc" rx="5" stroke="#475569" stroke-width="1"/>
+<text x="748" y="242" font-size="10.4" fill="#64748b" xml:space="preserve" font-weight="600" text-anchor="middle">7</text>
+<text x="748" y="256" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">保留</text>
+<line x1="272" y1="280" x2="272" y2="264" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="272,264 267.5,273 276.5,273" fill="#0f9d58"/>
+<text x="272" y="294" font-size="9.6" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">head</text>
+<line x1="748" y1="188" x2="748" y2="204" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="748,204 752.5,195 743.5,195" fill="#dc2626"/>
+<text x="748" y="182" font-size="9.6" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">tail</text>
+<rect x="800" y="172" width="440" height="104" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="814" y="200" font-size="10.2" fill="#334155" xml:space="preserve">空：head == tail</text>
+<text x="814" y="219" font-size="10.2" fill="#334155" xml:space="preserve">满：(tail + 1) % 8 == head</text>
+<text x="814" y="238" font-size="10.2" fill="#334155" xml:space="preserve">有效容量：8 − 1 = 7</text>
+<text x="814" y="257" font-size="10.2" fill="#334155" xml:space="preserve">最简单的写法，代价是永远空一格</text>
+<text x="36" y="326" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 独立计数器：count == 0 为空，count == 8 为满</text>
+<rect x="240" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="272" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">0</text>
+<rect x="308" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="340" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">1</text>
+<rect x="376" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="408" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">2</text>
+<rect x="444" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="476" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">3</text>
+<rect x="512" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="544" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">4</text>
+<rect x="580" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="612" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">5</text>
+<rect x="648" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="680" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">6</text>
+<rect x="716" y="366" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="748" y="402" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">7</text>
+<line x1="272" y1="440" x2="272" y2="424" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="272,424 267.5,433 276.5,433" fill="#0f9d58"/>
+<text x="272" y="454" font-size="9.6" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">head</text>
+<line x1="272" y1="348" x2="272" y2="364" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="272,364 276.5,355 267.5,355" fill="#dc2626"/>
+<text x="272" y="342" font-size="9.6" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">tail</text>
+<rect x="800" y="332" width="440" height="104" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="814" y="360" font-size="10.2" fill="#334155" xml:space="preserve">空：count == 0</text>
+<text x="814" y="379" font-size="10.2" fill="#334155" xml:space="preserve">满：count == 8</text>
+<text x="814" y="398" font-size="10.2" fill="#334155" xml:space="preserve">有效容量：8</text>
+<text x="814" y="417" font-size="10.2" fill="#334155" xml:space="preserve">指针相等也分得清空满；并发下 count 要一起保护</text>
+<text x="36" y="486" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 单调序号：write == read 为空，差值为 8 为满</text>
+<rect x="240" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="272" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">0</text>
+<rect x="308" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="340" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">1</text>
+<rect x="376" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="408" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">2</text>
+<rect x="444" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="476" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">3</text>
+<rect x="512" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="544" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">4</text>
+<rect x="580" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="612" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">5</text>
+<rect x="648" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="680" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">6</text>
+<rect x="716" y="526" width="64" height="56" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="748" y="562" font-size="10.4" fill="#0f172a" xml:space="preserve" font-weight="600" text-anchor="middle">7</text>
+<line x1="272" y1="600" x2="272" y2="584" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="272,584 267.5,593 276.5,593" fill="#0f9d58"/>
+<text x="272" y="614" font-size="9.6" fill="#0f9d58" xml:space="preserve" font-weight="700" text-anchor="middle">head</text>
+<line x1="272" y1="508" x2="272" y2="524" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="272,524 276.5,515 267.5,515" fill="#dc2626"/>
+<text x="272" y="502" font-size="9.6" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">tail</text>
+<rect x="800" y="492" width="440" height="104" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="814" y="520" font-size="10.2" fill="#334155" xml:space="preserve">空：write == read</text>
+<text x="814" y="539" font-size="10.2" fill="#334155" xml:space="preserve">满：write − read == 8</text>
+<text x="814" y="558" font-size="10.2" fill="#334155" xml:space="preserve">有效容量：8</text>
+<text x="814" y="577" font-size="10.2" fill="#334155" xml:space="preserve">序号只增不回绕，下标 = 序号 % 8；64 位实际不会溢出</text>
+<text x="36" y="646" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本仓库 52-数据结构与算法 01-线性表栈与队列 §3.2。</text>
+<text x="36" y="664" font-size="12.3" fill="#64748b" xml:space="preserve">第二、三种写法的 head/tail 下标都落在 0，靠计数器或序号差值区分空满。</text>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="880" viewBox="0 0 1220 880" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="880" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 20 · 堆排序：数组看成完全二叉树，反复取堆顶</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">大顶堆：每个父节点都 ≥ 两个孩子，所以堆顶就是最大值。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">建堆 O(n)；之后每次把堆顶换到末尾，再对剩余部分下沉调整 O(log n)。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">堆顶/最大值</text>
+<line x1="159.6" y1="142" x2="189.6" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="197.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">已就位</text>
+<line x1="254.6" y1="142" x2="284.6" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="292.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">堆内节点</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 数组与完全二叉树是一一对应的</text>
+<text x="36" y="215" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">初始</text>
+<rect x="116" y="196" width="40" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="136" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="136" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="160" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="180" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="180" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="204" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="224" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="224" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="248" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="268" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="268" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="292" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="312" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="312" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="209" y="285" width="42" height="30" fill="#fff9ee" rx="6" stroke="#d97706" stroke-width="1.3"/>
+<text x="230" y="304" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<rect x="149" y="365" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="170" y="384" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<rect x="269" y="365" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="290" y="384" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="119" y="445" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="140" y="464" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<rect x="179" y="445" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="200" y="464" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<line x1="230" y1="315" x2="170" y2="365" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="230" y1="315" x2="290" y2="365" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="170" y1="395" x2="140" y2="445" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="170" y1="395" x2="200" y2="445" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="36" y="500" font-size="9.6" fill="#64748b" xml:space="preserve">下标 i 的孩子是 2i+1、2i+2；父节点是 (i-1)/2。</text>
+<text x="620" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 建堆后：10 上浮到堆顶</text>
+<text x="620" y="215" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">大顶堆</text>
+<rect x="700" y="196" width="40" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="720" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="744" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="764" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="764" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="788" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="808" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="808" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="832" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="852" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="852" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="876" y="196" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="896" y="215.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="896" y="239" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="789" y="285" width="42" height="30" fill="#fff5f5" rx="6" stroke="#dc2626" stroke-width="1.3"/>
+<text x="810" y="304" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<rect x="729" y="365" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="750" y="384" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<rect x="849" y="365" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="870" y="384" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<rect x="699" y="445" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="720" y="464" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<rect x="759" y="445" width="42" height="30" fill="#eef2ff" rx="6" stroke="#4f46e5" stroke-width="1.3"/>
+<text x="780" y="464" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<line x1="810" y1="315" x2="750" y2="365" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="810" y1="315" x2="870" y2="365" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="750" y1="395" x2="720" y2="445" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="750" y1="395" x2="780" y2="445" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="36" y="520" font-size="9.8" fill="#64748b" xml:space="preserve">建堆：4 与 10 交换，4 再与 5 交换 → [10,5,3,4,1]。</text>
+<text x="36" y="552" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 排序：把堆顶换到末尾，再下沉恢复堆</text>
+<text x="36" y="595" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">交换 10↔1</text>
+<rect x="156" y="576" width="40" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="176" y="595.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="176" y="619" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="200" y="576" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="220" y="595.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="220" y="619" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="244" y="576" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="264" y="595.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="264" y="619" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="288" y="576" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="308" y="595.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="308" y="619" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="332" y="576" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="352" y="595.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="352" y="619" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="653" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">下沉 1</text>
+<rect x="156" y="634" width="40" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="176" y="653.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="176" y="677" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="200" y="634" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="220" y="653.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="220" y="677" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="244" y="634" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="264" y="653.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="264" y="677" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="288" y="634" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="308" y="653.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="308" y="677" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="332" y="634" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="352" y="653.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="352" y="677" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="711" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">交换 5↔1</text>
+<rect x="156" y="692" width="40" height="30" fill="#fff9ee" rx="4" stroke="#d97706" stroke-width="1.2"/>
+<text x="176" y="711.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="176" y="735" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="200" y="692" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="220" y="711.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="220" y="735" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="244" y="692" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="264" y="711.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="264" y="735" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="288" y="692" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="308" y="711.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="308" y="735" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="332" y="692" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="352" y="711.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="352" y="735" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<text x="36" y="769" font-size="10.2" fill="#0f172a" xml:space="preserve" font-weight="700">下沉 1</text>
+<rect x="156" y="750" width="40" height="30" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="176" y="769.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="176" y="793" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="200" y="750" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="220" y="769.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="220" y="793" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="244" y="750" width="40" height="30" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="264" y="769.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="264" y="793" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="288" y="750" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="308" y="769.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="308" y="793" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<rect x="332" y="750" width="40" height="30" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.2"/>
+<text x="352" y="769.2" font-size="11.5" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="352" y="793" font-size="8.4" fill="#64748b" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="620" y="540" width="540" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="636" y="570" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">为什么建堆是 O(n)</text>
+<text x="636" y="594" font-size="10.2" fill="#334155" xml:space="preserve">从最后一个非叶节点往前下沉，大部分节点在底层，下沉高度很小。</text>
+<text x="636" y="612" font-size="10.2" fill="#334155" xml:space="preserve">总代价是各层节点数 × 高度，求和后收敛到 O(n)。</text>
+<text x="636" y="630" font-size="10.2" fill="#334155" xml:space="preserve">之后 n 次取堆顶，每次 O(log n)，总计 O(n log n)。</text>
+<rect x="620" y="680" width="540" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="636" y="710" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="636" y="734" font-size="10.2" fill="#334155" xml:space="preserve">不稳定：堆顶与末尾交换是远距离的。</text>
+<text x="636" y="752" font-size="10.2" fill="#334155" xml:space="preserve">原地、最坏 O(n log n)，内存紧或要最坏保证时选它。</text>
+<text x="636" y="770" font-size="10.2" fill="#334155" xml:space="preserve">缓存局部性不如快排，常数通常更大。</text>
+<text x="36" y="826" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="844" font-size="12.3" fill="#64748b" xml:space="preserve">绿色是已经排好、不再参与堆调整的尾部。</text>
+</svg>

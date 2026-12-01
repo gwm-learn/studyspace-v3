@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="680" viewBox="0 0 1220 680" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="680" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 13 · 哈希表：先算桶号，再处理冲突</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">哈希函数 key % 7 把 10、17、24 都映射到 3 号桶：这就是冲突。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">线性探测往后面的空槽找；链地址法在桶上挂一条链。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">普通桶</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">冲突桶</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">链表</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 先算下标：10 % 7 = 3</text>
+<rect x="60" y="196" width="90" height="34" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="105" y="218" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<text x="105" y="248" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">10 % 7 = 3</text>
+<line x1="105" y1="254" x2="400" y2="300" stroke="#475569" stroke-width="1.2"/>
+<polygon points="400,300 391.8,294.17 390.41,303.06" fill="#475569"/>
+<rect x="180" y="196" width="90" height="34" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="225" y="218" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">17</text>
+<text x="225" y="248" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">17 % 7 = 3</text>
+<line x1="225" y1="254" x2="400" y2="300" stroke="#475569" stroke-width="1.2"/>
+<polygon points="400,300 392.44,293.36 390.15,302.06" fill="#475569"/>
+<rect x="300" y="196" width="90" height="34" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1"/>
+<text x="345" y="218" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">24</text>
+<text x="345" y="248" font-size="9.2" fill="#64748b" xml:space="preserve" text-anchor="middle">24 % 7 = 3</text>
+<line x1="345" y1="254" x2="400" y2="300" stroke="#475569" stroke-width="1.2"/>
+<polygon points="400,300 395.98,290.77 390.21,297.68" fill="#475569"/>
+<text x="440" y="218" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="600">三个 key 都落到 3 号桶</text>
+<text x="36" y="300" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 线性探测：3 被占了就往后找空槽</text>
+<rect x="60" y="326" width="80" height="38" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="100" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">空</text>
+<text x="100" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[0]</text>
+<rect x="160" y="326" width="80" height="38" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="200" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">空</text>
+<text x="200" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[1]</text>
+<rect x="260" y="326" width="80" height="38" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="300" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">空</text>
+<text x="300" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[2]</text>
+<rect x="360" y="326" width="80" height="38" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3:10</text>
+<text x="400" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[3]</text>
+<rect x="460" y="326" width="80" height="38" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1.2"/>
+<text x="500" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3:17</text>
+<text x="500" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[4]</text>
+<rect x="560" y="326" width="80" height="38" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1.2"/>
+<text x="600" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">3:24</text>
+<text x="600" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[5]</text>
+<rect x="660" y="326" width="80" height="38" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="700" y="350" font-size="10" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">空</text>
+<text x="700" y="382" font-size="8.6" fill="#64748b" xml:space="preserve" text-anchor="middle">[6]</text>
+<text x="60" y="410" font-size="9.6" fill="#64748b" xml:space="preserve">17 探测 3→4；24 探测 3→4→5。删除时不能直接清空，要留“墓碑”。</text>
+<text x="36" y="450" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">③ 链地址法：桶里挂链，冲突不再挤占别的桶</text>
+<rect x="60" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="100" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 0</text>
+<rect x="160" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="200" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 1</text>
+<rect x="260" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="300" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 2</text>
+<rect x="360" y="476" width="80" height="36" fill="#fff5f5" rx="5" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 3</text>
+<rect x="460" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="500" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 4</text>
+<rect x="560" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="600" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 5</text>
+<rect x="660" y="476" width="80" height="36" fill="#eef2ff" rx="5" stroke="#4f46e5" stroke-width="1.2"/>
+<text x="700" y="499" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">桶 6</text>
+<rect x="340" y="540" width="90" height="34" fill="#f2fcf5" rx="5" stroke="#0f9d58" stroke-width="1"/>
+<text x="385" y="562" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">10</text>
+<line x1="430" y1="557" x2="450" y2="557" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="450,557 441,552.5 441,561.5" fill="#0f9d58"/>
+<rect x="450" y="540" width="90" height="34" fill="#f2fcf5" rx="5" stroke="#0f9d58" stroke-width="1"/>
+<text x="495" y="562" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">17</text>
+<line x1="540" y1="557" x2="560" y2="557" stroke="#0f9d58" stroke-width="1.6"/>
+<polygon points="560,557 551,552.5 551,561.5" fill="#0f9d58"/>
+<rect x="560" y="540" width="90" height="34" fill="#f2fcf5" rx="5" stroke="#0f9d58" stroke-width="1"/>
+<text x="605" y="562" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">24</text>
+<line x1="380" y1="512" x2="380" y2="540" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="380,540 384.5,531 375.5,531" fill="#0f9d58"/>
+<text x="60" y="602" font-size="9.6" fill="#64748b" xml:space="preserve">桶 3 挂 10 → 17 → 24；删除只要摘链，不用墓碑。</text>
+<rect x="760" y="450" width="400" height="110" fill="#f2fcf5" rx="10" stroke="#0f9d58" stroke-width="1"/>
+<text x="776" y="480" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">负载因子 α</text>
+<text x="776" y="504" font-size="10.2" fill="#334155" xml:space="preserve">α = 元素数 / 桶数。</text>
+<text x="776" y="522" font-size="10.2" fill="#334155" xml:space="preserve">链地址法常控制在 0.75~1；开放定址建议 ≤0.7。</text>
+<text x="776" y="540" font-size="10.2" fill="#334155" xml:space="preserve">超过阈值就扩容 + 重排，单次插入摊还仍接近 O(1)。</text>
+<rect x="760" y="196" width="400" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="776" y="226" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="776" y="250" font-size="10.2" fill="#334155" xml:space="preserve">平均 O(1) 依赖均匀哈希 + 有界 α。</text>
+<text x="776" y="268" font-size="10.2" fill="#334155" xml:space="preserve">最坏所有 key 同桶，退化成 O(n)。</text>
+<text x="776" y="286" font-size="10.2" fill="#334155" xml:space="preserve">哈希打散顺序，不支持范围查询/有序遍历。</text>
+<text x="36" y="626" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="644" font-size="12.3" fill="#64748b" xml:space="preserve">二次探测、双重哈希、再哈希只是“找下一个槽”的规则不同，结构不变。</text>
+</svg>

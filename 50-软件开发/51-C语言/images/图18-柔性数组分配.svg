@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="580" viewBox="0 0 1220 580" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1220" height="580" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1184" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 18 · 柔性数组：头部 + 变长数据，一次分配</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">sizeof 只算固定头部，data[] 不占 sizeof；实际空间要 malloc(sizeof(*m)+n)。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">data 的真实偏移用 offsetof 查，不要用 sizeof 猜。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">固定头部</text>
+<line x1="142" y1="142" x2="172" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="180" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">变长数据</text>
+<line x1="248" y1="142" x2="278" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="286" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">越界</text>
+<text x="36" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 规整例子：len/type 都是 2 字节，data 从偏移 4 开始</text>
+<text x="36" y="210" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" font-family="'DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace">struct msg { uint16_t len; uint16_t type; uint8_t data[]; };</text>
+<rect x="100" y="260" width="60" height="40" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="130" y="283.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">len0</text>
+<text x="130" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">0</text>
+<rect x="164" y="260" width="60" height="40" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="194" y="283.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">len1</text>
+<text x="194" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="228" y="260" width="60" height="40" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="258" y="283.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">type0</text>
+<text x="258" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="292" y="260" width="60" height="40" fill="#eef2ff" rx="4" stroke="#4f46e5" stroke-width="1.1"/>
+<text x="322" y="283.6" font-size="8.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">type1</text>
+<text x="322" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">3</text>
+<text x="100" y="330" font-size="9.8" fill="#64748b" xml:space="preserve">sizeof(struct msg)=4，offsetof(data)=4</text>
+<rect x="380" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="400" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="400" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[0]</text>
+<rect x="424" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="444" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="444" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[1]</text>
+<rect x="468" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="488" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="488" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[2]</text>
+<rect x="512" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="532" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="532" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[3]</text>
+<rect x="556" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="576" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="576" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[4]</text>
+<rect x="600" y="260" width="40" height="40" fill="#f2fcf5" rx="4" stroke="#0f9d58" stroke-width="1.1"/>
+<text x="620" y="283.6" font-size="9.6" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle"></text>
+<text x="620" y="312" font-size="8.2" fill="#64748b" xml:space="preserve" text-anchor="middle">data[5]</text>
+<line x1="100" y1="246" x2="640" y2="246" stroke="#475569" stroke-width="2"/>
+<text x="300" y="238" font-size="9.8" fill="#0f172a" xml:space="preserve" font-weight="700" text-anchor="middle">malloc(sizeof(*m) + 6) = 10 字节</text>
+<text x="36" y="390" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">② 只分配 sizeof 的后果</text>
+<rect x="100" y="430" width="256" height="40" fill="#fff5f5" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<text x="228" y="455" font-size="9.6" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">头部 4B</text>
+<rect x="356" y="430" width="240" height="40" fill="#ffffff" rx="4" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="356" y="430" width="240" height="40" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4" rx="4"/>
+<text x="476" y="455" font-size="9.6" fill="#dc2626" xml:space="preserve" font-weight="700" text-anchor="middle">data 没有空间 → 写越界</text>
+<rect x="700" y="390" width="480" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="716" y="420" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界</text>
+<text x="716" y="444" font-size="10.2" fill="#334155" xml:space="preserve">柔性数组必须是最后一个成员；不能按值复制含柔性数组的结构体。</text>
+<text x="716" y="462" font-size="10.2" fill="#334155" xml:space="preserve">`sizeof(*m) + n` 安全但可能多分配尾部填充；`offsetof(data) + n` 最精确。</text>
+<text x="716" y="480" font-size="10.2" fill="#334155" xml:space="preserve">分配后先校验 n 与总分配大小，再 memcpy；len 字段由你自己维护。</text>
+<text x="36" y="526" font-size="12.3" fill="#64748b" xml:space="preserve">图源：本图由 .图表模板/svg-figure-template.py 生成。</text>
+<text x="36" y="544" font-size="12.3" fill="#64748b" xml:space="preserve">示例用 uint16_t 的 type 让偏移无歧义；若 type 是 uint8_t，offsetof(data) 可能小于 sizeof。</text>
+</svg>

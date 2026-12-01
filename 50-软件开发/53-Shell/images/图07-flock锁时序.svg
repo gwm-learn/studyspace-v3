@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1180" height="760" fill="#ffffff"/>
+<line x1="36" y1="112" x2="1144" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 07 · flock 锁的获取与释放</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">锁绑定在“打开的锁文件描述符”上，不是路径；进程退出时内核自动释放。</text>
+<text x="36" y="92" font-size="12.3" fill="#64748b" xml:space="preserve">左侧是正常竞争者，右侧是拿不到锁的那一方。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">持锁方</text>
+<line x1="131" y1="142" x2="161" y2="142" stroke="#dc2626" stroke-width="3"/>
+<text x="169" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">被拒/等待</text>
+<line x1="243.6" y1="142" x2="273.6" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="281.6" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">锁与内核</text>
+<text x="40" y="176" font-size="12" fill="#0f172a" xml:space="preserve" font-weight="700">① 两个实例同时启动，只有一个能进临界区</text>
+<rect x="40" y="190" width="270" height="42" fill="#f1f5f9" rx="8" stroke="#4f46e5" stroke-width="1"/>
+<text x="52" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">脚本 A（cron 第 1 轮）</text>
+<rect x="380" y="190" width="270" height="42" fill="#f1f5f9" rx="8" stroke="#475569" stroke-width="1"/>
+<text x="392" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">锁文件 / 内核</text>
+<rect x="720" y="190" width="270" height="42" fill="#f1f5f9" rx="8" stroke="#dc2626" stroke-width="1"/>
+<text x="732" y="216" font-size="11.2" fill="#0f172a" xml:space="preserve" font-weight="700">脚本 B（第 2 轮提前启动）</text>
+<line x1="175" y1="232" x2="175" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="515" y1="232" x2="515" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="855" y1="232" x2="855" y2="544" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="175" y1="260" x2="515" y2="260" stroke="#475569" stroke-width="1.8"/>
+<polygon points="515,260 506,255.5 506,264.5" fill="#475569"/>
+<text x="181" y="253" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">open app.lock → fd 9</text>
+<line x1="175" y1="298" x2="515" y2="298" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="515,298 506,293.5 506,302.5" fill="#4f46e5"/>
+<text x="181" y="291" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">flock(9, LOCK_EX) 成功</text>
+<line x1="855" y1="336" x2="515" y2="336" stroke="#475569" stroke-width="1.8"/>
+<polygon points="515,336 524,340.5 524,331.5" fill="#475569"/>
+<text x="521" y="329" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">open 同一个文件 → 自己的 fd 9</text>
+<line x1="855" y1="374" x2="515" y2="374" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="515,374 524,378.5 524,369.5" fill="#dc2626"/>
+<text x="521" y="367" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">flock(9, LOCK_EX|LOCK_NB) 失败</text>
+<line x1="855" y1="412" x2="889" y2="412" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="889" y1="412" x2="889" y2="426" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="889" y1="426" x2="861" y2="426" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="857,426 866,430.5 866,421.5" fill="#dc2626"/>
+<text x="861" y="405" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">立即退出，退出码 1（-w 则阻塞等待）</text>
+<line x1="175" y1="450" x2="209" y2="450" stroke="#4f46e5" stroke-width="1.8"/>
+<line x1="209" y1="450" x2="209" y2="464" stroke="#4f46e5" stroke-width="1.8"/>
+<line x1="209" y1="464" x2="181" y2="464" stroke="#4f46e5" stroke-width="1.8"/>
+<polygon points="177,464 186,468.5 186,459.5" fill="#4f46e5"/>
+<text x="181" y="443" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">执行业务，期间一直持锁</text>
+<line x1="175" y1="488" x2="515" y2="488" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="515,488 506,483.5 506,492.5" fill="#0f9d58"/>
+<text x="181" y="481" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">进程退出 → 关闭 fd → 自动释放</text>
+<line x1="855" y1="526" x2="515" y2="526" stroke="#0f9d58" stroke-width="1.8"/>
+<polygon points="515,526 524,530.5 524,521.5" fill="#0f9d58"/>
+<text x="521" y="519" font-size="9.6" fill="#64748b" xml:space="preserve" font-weight="600">下一轮重试：这次拿到锁</text>
+<rect x="40" y="574" width="540" height="110" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="56" y="604" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">三种拿锁方式</text>
+<text x="56" y="628" font-size="10.2" fill="#334155" xml:space="preserve">flock -n 9    拿不到立刻失败 → cron 首选</text>
+<text x="56" y="646" font-size="10.2" fill="#334155" xml:space="preserve">flock -w 30 9 最多等 30 秒 → 短任务排队用</text>
+<text x="56" y="664" font-size="10.2" fill="#334155" xml:space="preserve">flock 9       无限等待 → 容易“卡死”排查困难</text>
+<rect x="600" y="574" width="540" height="110" fill="#fff5f5" rx="10" stroke="#dc2626" stroke-width="1"/>
+<text x="616" y="604" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">三个边界</text>
+<text x="616" y="628" font-size="10.2" fill="#334155" xml:space="preserve">· 锁文件路径必须稳定：用 mktemp 等于没有锁</text>
+<text x="616" y="646" font-size="10.2" fill="#334155" xml:space="preserve">· 删掉锁文件再创建 → 两个进程锁到不同 inode</text>
+<text x="616" y="664" font-size="10.2" fill="#334155" xml:space="preserve">· NFS / 跨主机共享卷上 flock 语义要实测</text>
+<text x="36" y="706" font-size="12.3" fill="#64748b" xml:space="preserve">模板：.图表模板/svg-figure-template.py</text>
+<text x="36" y="724" font-size="12.3" fill="#64748b" xml:space="preserve">语义见 flock(2)；fd 随进程退出关闭，因此正常退出不需要显式解锁。</text>
+</svg>
