@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="960" viewBox="0 0 1000 960" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1000" height="960" fill="#ffffff"/>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 08 · perm（恢复属主）的流程</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">先直接 chown；只有遇到不属于自己的文件才提权。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">常规</text>
+<line x1="120" y1="142" x2="150" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="158" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">判断</text>
+<line x1="204" y1="142" x2="234" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="242" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">提权</text>
+<line x1="288" y1="142" x2="318" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="326" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">结束</text>
+<rect x="60" y="180" width="700" height="74.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="180" width="4.5" height="74.8" fill="#4f46e5" rx="2"/>
+<text x="73" y="199" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">1. 解析参数</text>
+<text x="73" y="216" font-size="9.6" fill="#334155" xml:space="preserve">-p 递归 / -f 单文件</text>
+<text x="73" y="231.4" font-size="9.6" fill="#334155" xml:space="preserve">-u/-g 指定属主，-j 并行</text>
+<line x1="410" y1="254.8" x2="410" y2="278.8" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,278.8 414.5,269.8 405.5,269.8" fill="#94a3b8"/>
+<rect x="60" y="278.8" width="700" height="59.4" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="60" y="278.8" width="4.5" height="59.4" fill="#0891b2" rx="2"/>
+<text x="73" y="297.8" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">2. 是否预览</text>
+<text x="73" y="314.8" font-size="9.6" fill="#334155" xml:space="preserve">--dry-run → 只打印将执行的 chown</text>
+<line x1="410" y1="338.2" x2="410" y2="362.2" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,362.2 414.5,353.2 405.5,353.2" fill="#94a3b8"/>
+<rect x="60" y="362.2" width="700" height="74.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="362.2" width="4.5" height="74.8" fill="#4f46e5" rx="2"/>
+<text x="73" y="381.2" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">3. 直接 chown</text>
+<text x="73" y="398.2" font-size="9.6" fill="#334155" xml:space="preserve">递归时按顶层目录分片并行</text>
+<text x="73" y="413.6" font-size="9.6" fill="#334155" xml:space="preserve">文件本来属于自己 → 直接成功</text>
+<line x1="410" y1="437" x2="410" y2="461" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,461 414.5,452 405.5,452" fill="#94a3b8"/>
+<rect x="60" y="461" width="700" height="74.8" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="60" y="461" width="4.5" height="74.8" fill="#0891b2" rx="2"/>
+<text x="73" y="480" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">4. 判断结果</text>
+<text x="73" y="497" font-size="9.6" fill="#334155" xml:space="preserve">成功 → 结束（不需要 sudo）</text>
+<text x="73" y="512.4" font-size="9.6" fill="#334155" xml:space="preserve">失败 → 进入提权分支</text>
+<line x1="410" y1="535.8" x2="410" y2="559.8" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,559.8 414.5,550.8 405.5,550.8" fill="#94a3b8"/>
+<rect x="60" y="559.8" width="700" height="74.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="60" y="559.8" width="4.5" height="74.8" fill="#d97706" rx="2"/>
+<text x="73" y="578.8" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">5. 准备 sudo</text>
+<text x="73" y="595.8" font-size="9.6" fill="#334155" xml:space="preserve">root 直接可用</text>
+<text x="73" y="611.2" font-size="9.6" fill="#334155" xml:space="preserve">NOPASSWD 或 --sudo-password-stdin</text>
+<line x1="410" y1="634.6" x2="410" y2="658.6" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,658.6 414.5,649.6 405.5,649.6" fill="#94a3b8"/>
+<rect x="60" y="658.6" width="700" height="59.4" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="60" y="658.6" width="4.5" height="59.4" fill="#d97706" rx="2"/>
+<text x="73" y="677.6" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">6. sudo 重试</text>
+<text x="73" y="694.6" font-size="9.6" fill="#334155" xml:space="preserve">sudo -n chown 同样的参数</text>
+<line x1="410" y1="718" x2="410" y2="742" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,742 414.5,733 405.5,733" fill="#94a3b8"/>
+<rect x="60" y="742" width="700" height="59.4" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="60" y="742" width="4.5" height="59.4" fill="#0f9d58" rx="2"/>
+<text x="73" y="761" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">7. 结束</text>
+<text x="73" y="778" font-size="9.6" fill="#334155" xml:space="preserve">成功返回 0；仍失败返回非 0</text>
+<rect x="60" y="827.4" width="700" height="74" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="76" y="857.4" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界与例外</text>
+<text x="76" y="881.4" font-size="10.2" fill="#334155" xml:space="preserve">只改属主/属组，不改可执行位；可执行位由 svn:executable 属性维护。</text>
+<text x="36" y="924" font-size="12.3" fill="#64748b" xml:space="preserve">素材：svncode（studyspace-v3/60-工具与环境/65-SVN）</text>
+</svg>

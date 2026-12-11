@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1100" viewBox="0 0 1000 1100" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1000" height="1100" fill="#ffffff"/>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 09 · upload（add + commit）的流程</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">先扫描出未版本化清单，再逐项 add；提交按“父目录先于文件”排序，必要时分批。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">准备</text>
+<line x1="120" y1="142" x2="150" y2="142" stroke="#0891b2" stroke-width="3"/>
+<text x="158" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">判断</text>
+<line x1="204" y1="142" x2="234" y2="142" stroke="#d97706" stroke-width="3"/>
+<text x="242" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">写操作</text>
+<line x1="299" y1="142" x2="329" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="337" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">收尾</text>
+<rect x="60" y="180" width="700" height="74.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="180" width="4.5" height="74.8" fill="#4f46e5" rx="2"/>
+<text x="73" y="199" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">1. 解析参数</text>
+<text x="73" y="216" font-size="9.6" fill="#334155" xml:space="preserve">位置参数：路径（可多个）</text>
+<text x="73" y="231.4" font-size="9.6" fill="#334155" xml:space="preserve">-u 连 ignored 也加；--batch/--skip</text>
+<line x1="410" y1="254.8" x2="410" y2="278.8" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,278.8 414.5,269.8 405.5,269.8" fill="#94a3b8"/>
+<rect x="60" y="278.8" width="700" height="74.8" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="278.8" width="4.5" height="74.8" fill="#4f46e5" rx="2"/>
+<text x="73" y="297.8" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">2. 定位工作副本根</text>
+<text x="73" y="314.8" font-size="9.6" fill="#334155" xml:space="preserve">路径转绝对路径，向上找 WC 根</text>
+<text x="73" y="330.2" font-size="9.6" fill="#334155" xml:space="preserve">之后固定在根目录执行</text>
+<line x1="410" y1="353.6" x2="410" y2="377.6" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,377.6 414.5,368.6 405.5,368.6" fill="#94a3b8"/>
+<rect x="60" y="377.6" width="700" height="59.4" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="377.6" width="4.5" height="59.4" fill="#4f46e5" rx="2"/>
+<text x="73" y="396.6" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">3. 并行扫描</text>
+<text x="73" y="413.6" font-size="9.6" fill="#334155" xml:space="preserve">复用 st；-u 时加 --no-ignore</text>
+<line x1="410" y1="437" x2="410" y2="461" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,461 414.5,452 405.5,452" fill="#94a3b8"/>
+<rect x="60" y="461" width="700" height="74.8" fill="#ecfeff" rx="8" stroke="#0891b2" stroke-width="1.1"/>
+<rect x="60" y="461" width="4.5" height="74.8" fill="#0891b2" rx="2"/>
+<text x="73" y="480" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">4. 枚举待加项</text>
+<text x="73" y="497" font-size="9.6" fill="#334155" xml:space="preserve">取 ?（-u 时含 I）</text>
+<text x="73" y="512.4" font-size="9.6" fill="#334155" xml:space="preserve">按 --skip 过滤 *.swp/.DS_Store</text>
+<line x1="410" y1="535.8" x2="410" y2="559.8" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,559.8 414.5,550.8 405.5,550.8" fill="#94a3b8"/>
+<rect x="60" y="559.8" width="700" height="74.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="60" y="559.8" width="4.5" height="74.8" fill="#d97706" rx="2"/>
+<text x="73" y="578.8" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">5. 逐项 add</text>
+<text x="73" y="595.8" font-size="9.6" fill="#334155" xml:space="preserve">--depth infinity 整棵加</text>
+<text x="73" y="611.2" font-size="9.6" fill="#334155" xml:space="preserve">嵌套工作副本跳过/逐层兜底</text>
+<line x1="410" y1="634.6" x2="410" y2="658.6" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,658.6 414.5,649.6 405.5,649.6" fill="#94a3b8"/>
+<rect x="60" y="658.6" width="700" height="74.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="60" y="658.6" width="4.5" height="74.8" fill="#d97706" rx="2"/>
+<text x="73" y="677.6" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">6. 二次过滤</text>
+<text x="73" y="694.6" font-size="9.6" fill="#334155" xml:space="preserve">解析 add 的 A 输出</text>
+<text x="73" y="710" font-size="9.6" fill="#334155" xml:space="preserve">命中跳过规则的用 revert 撤销</text>
+<line x1="410" y1="733.4" x2="410" y2="757.4" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,757.4 414.5,748.4 405.5,748.4" fill="#94a3b8"/>
+<rect x="60" y="757.4" width="700" height="74.8" fill="#fff9ee" rx="8" stroke="#d97706" stroke-width="1.1"/>
+<rect x="60" y="757.4" width="4.5" height="74.8" fill="#d97706" rx="2"/>
+<text x="73" y="776.4" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">7. 排序与提交</text>
+<text x="73" y="793.4" font-size="9.6" fill="#334155" xml:space="preserve">按路径排序：父目录在前</text>
+<text x="73" y="808.8" font-size="9.6" fill="#334155" xml:space="preserve">超过 --batch 则分批（--depth empty）</text>
+<line x1="410" y1="832.2" x2="410" y2="856.2" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="410,856.2 414.5,847.2 405.5,847.2" fill="#94a3b8"/>
+<rect x="60" y="856.2" width="700" height="74.8" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="60" y="856.2" width="4.5" height="74.8" fill="#0f9d58" rx="2"/>
+<text x="73" y="875.2" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">8. 收尾</text>
+<text x="73" y="892.2" font-size="9.6" fill="#334155" xml:space="preserve">整体提交剩余 M/D/A</text>
+<text x="73" y="907.6" font-size="9.6" fill="#334155" xml:space="preserve">svn update + 失效缓存</text>
+<rect x="60" y="957" width="700" height="74" fill="#fff9ee" rx="10" stroke="#d97706" stroke-width="1"/>
+<text x="76" y="987" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">边界与例外</text>
+<text x="76" y="1011" font-size="10.2" fill="#334155" xml:space="preserve">提交顺序由字典序保证：父路径是子路径前缀；分批失败会自动回退为整体提交。</text>
+<text x="36" y="1064" font-size="12.3" fill="#64748b" xml:space="preserve">素材：svncode（studyspace-v3/60-工具与环境/65-SVN）</text>
+</svg>

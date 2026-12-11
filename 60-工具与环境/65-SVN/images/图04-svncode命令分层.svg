@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="'Noto Sans CJK SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif">
+<rect width="1000" height="680" fill="#ffffff"/>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="36" y="42" font-size="23" fill="#0f172a" xml:space="preserve" font-weight="700">图 04 · svncode 的三层结构</text>
+<text x="36" y="70" font-size="12.3" fill="#64748b" xml:space="preserve">从上往下读：入口只选动作，能力都在中间，最下面是真正的执行者。</text>
+<line x1="36" y1="142" x2="66" y2="142" stroke="#4f46e5" stroke-width="3"/>
+<text x="74" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">入口</text>
+<line x1="120" y1="142" x2="150" y2="142" stroke="#475569" stroke-width="3"/>
+<text x="158" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">公共能力</text>
+<line x1="226" y1="142" x2="256" y2="142" stroke="#0f9d58" stroke-width="3"/>
+<text x="264" y="146" font-size="11" fill="#334155" xml:space="preserve" font-weight="600">外部依赖</text>
+<rect x="60" y="180" width="880" height="66" fill="#eef2ff" rx="8" stroke="#4f46e5" stroke-width="1.1"/>
+<rect x="60" y="180" width="4.5" height="66" fill="#4f46e5" rx="2"/>
+<text x="73" y="199" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">入口 · svncode &lt;子命令&gt;</text>
+<text x="73" y="216" font-size="9.6" fill="#334155" xml:space="preserve">co（下载） · st（状态） · clean（清理） · perm（属主） · upload（提交）</text>
+<line x1="500" y1="246" x2="500" y2="292" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="500,292 504.5,283 495.5,283" fill="#94a3b8"/>
+<rect x="60" y="292" width="880" height="88" fill="#f8fafc" rx="8" stroke="#475569" stroke-width="1.1"/>
+<rect x="60" y="292" width="4.5" height="88" fill="#475569" rx="2"/>
+<text x="73" y="311" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">公共能力（所有子命令共用）</text>
+<text x="73" y="328" font-size="9.6" fill="#334155" xml:space="preserve">目录切分 + xargs -P 并行扫描 · 状态缓存（10 分钟）</text>
+<text x="73" y="343.4" font-size="9.6" fill="#334155" xml:space="preserve">进度与中断清理 · 提交重试 · sudo 凭据</text>
+<line x1="500" y1="380" x2="500" y2="426" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="500,426 504.5,417 495.5,417" fill="#94a3b8"/>
+<rect x="60" y="426" width="260" height="70" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="60" y="426" width="4.5" height="70" fill="#0f9d58" rx="2"/>
+<text x="73" y="445" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">svn 命令</text>
+<text x="73" y="462" font-size="9.6" fill="#334155" xml:space="preserve">add/commit/revert/update</text>
+<rect x="360" y="426" width="280" height="70" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="360" y="426" width="4.5" height="70" fill="#0f9d58" rx="2"/>
+<text x="373" y="445" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">工作副本 .svn</text>
+<text x="373" y="462" font-size="9.6" fill="#334155" xml:space="preserve">版本化路径 + 基线</text>
+<rect x="680" y="426" width="260" height="70" fill="#f2fcf5" rx="8" stroke="#0f9d58" stroke-width="1.1"/>
+<rect x="680" y="426" width="4.5" height="70" fill="#0f9d58" rx="2"/>
+<text x="693" y="445" font-size="11.8" fill="#0f172a" xml:space="preserve" font-weight="700">~/.cache/svncode</text>
+<text x="693" y="462" font-size="9.6" fill="#334155" xml:space="preserve">状态清单缓存</text>
+<rect x="60" y="536" width="880" height="74" fill="#ecfeff" rx="10" stroke="#0891b2" stroke-width="1"/>
+<text x="76" y="566" font-size="10.6" fill="#0f172a" xml:space="preserve" font-weight="700">读图</text>
+<text x="76" y="590" font-size="10.2" fill="#334155" xml:space="preserve">上面两层只决定“做什么、怎么调度”，所有版本操作最终都由最下面的 svn 命令执行。</text>
+<text x="36" y="644" font-size="12.3" fill="#64748b" xml:space="preserve">素材：svncode</text>
+</svg>
