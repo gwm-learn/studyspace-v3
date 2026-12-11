@@ -1,0 +1,78 @@
+# ============================================================
+# 模板: Ubuntu 16.04 QSDK 编译环境（BE191 / IPQ5018 已验证）
+# 使用: 按项目修改包清单、镜像 tag、用户名
+# 注意: 16.04 自带 Python 3.5，最新 repo 需要 Python 3.6+，
+#       因此固定 repo 1.13.11（repo-1 分支，Python 2.7 兼容）。
+# 校验: bash scripts/check-dockerfile.sh Dockerfile .
+# ============================================================
+FROM docker.m.daocloud.io/library/ubuntu:16.04
+
+# REPO_URL / REPO_REV:
+# 16.04 只有 Python 3.5；repo 2.x 要求 3.6+，故使用 repo 1.13.11。
+ENV DEBIAN_FRONTEND=noninteractive \
+    FORCE_UNSAFE_CONFIGURE=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    REPO_URL=https://mirrors.tuna.tsinghua.edu.cn/git/git-repo \
+    REPO_REV=repo-1
+
+# 使用阿里云 xenial 源（16.04 已 EOL，官方源可能迁移；阿里云当前可用）
+RUN printf '%s\n' \
+      'deb http://mirrors.aliyun.com/ubuntu/ xenial main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ xenial-updates main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ xenial-backports main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ xenial-security main restricted universe multiverse' \
+      > /etc/apt/sources.list
+
+# 编译环境.txt 列出的软件包 + QSDK 宿主机构建常用工具
+# 16.04 的 libssl-dev 就是 OpenSSL 1.0.2，与文档要求一致，无需 libssl1.0-dev
+# 启用 i386：QSDK 的 bootconfig_tool 是 32 位 ELF，需要 /lib/ld-linux.so.2
+RUN dpkg --add-architecture i386 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential gcc g++ binutils patch bzip2 flex bison make \
+        gettext pkg-config unzip zip tar xz-utils zstd cpio file time \
+        rsync bc diffstat quilt \
+        subversion \
+        libc6-dev zlib1g-dev libncurses5-dev libncursesw5-dev \
+        libssl-dev libcurl4-openssl-dev libexpat1-dev \
+        libfdt-dev device-tree-compiler u-boot-tools \
+        gawk sharutils curl wget ca-certificates openssh-client \
+        libxml-parser-perl python-yaml python3-yaml \
+        ocaml-nox ocaml ocaml-findlib \
+        python python2.7 python-dev python3 python3-dev \
+        libelf-dev liblz4-dev liblz4-tool liblzo2-dev libbz2-dev libffi-dev \
+        autoconf automake libtool cmake re2c \
+        git sudo vim less htop lsof strace tree \
+        libc6:i386 lib32z1 lib32ncurses5 lib32stdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# 16.04 仓库自带 git 2.7.4，与文档版本一致，且已启用 OpenSSL；
+# 无需再从源码编译 git。
+RUN git --version
+
+# repo 1.13.11（Python 2.7 兼容；新版 repo 需要 Python 3.6+）
+RUN git clone --depth 1 --branch v1.13.11 "$REPO_URL" /tmp/git-repo \
+    && install -m 0755 /tmp/git-repo/repo /usr/local/bin/repo \
+    && rm -rf /tmp/git-repo \
+    && python -c 'compile(open("/usr/local/bin/repo").read(), "repo", "exec")'
+
+# 校验 Python 2/3
+RUN python --version && python2.7 --version && python3 --version
+
+# 同步容器与宿主机环境
+ARG USER_NAME=dev
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+RUN groupadd -g "${USER_GID}" "${USER_NAME}" \
+    && useradd -m -u "${USER_UID}" -g "${USER_GID}" -s /bin/bash "${USER_NAME}" \
+    && echo "${USER_NAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/99-${USER_NAME}" \
+    && chmod 0440 "/etc/sudoers.d/99-${USER_NAME}" \
+    && mkdir -p /w \
+    && chown "${USER_UID}:${USER_GID}" /w
+
+WORKDIR /w/
+USER ${USER_NAME}
+
+CMD ["/bin/bash"]

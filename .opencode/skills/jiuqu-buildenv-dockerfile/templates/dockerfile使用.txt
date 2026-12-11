@@ -1,0 +1,158 @@
+================================================================
+{{PROJECT_NAME}} 编译环境 Dockerfile 使用说明
+================================================================
+
+文件位置:
+  {{WORKDIR}}/Dockerfile
+本说明:
+  {{WORKDIR}}/dockerfile使用.txt
+
+镜像基于 {{BASE_IMAGE}}，包含 {{PROJECT_NAME}} 编译依赖。
+
+
+----------------------------------------------------------------
+一、前置条件
+----------------------------------------------------------------
+
+1. 已安装 Docker（WSL2 可参考技能 jiuqu-install-docker-wsl）。
+2. 当前用户有 docker 权限，或使用 sudo。
+3. 验证:
+
+     docker --version
+     docker run --rm docker.m.daocloud.io/library/hello-world
+
+
+----------------------------------------------------------------
+二、构建镜像
+----------------------------------------------------------------
+
+进入 Dockerfile 所在目录:
+
+  cd "{{WORKDIR}}"
+
+  docker build \
+    --progress=plain \
+    --build-arg USER_NAME=$(whoami) \
+    --build-arg USER_UID=$(id -u) \
+    --build-arg USER_GID=$(id -g) \
+    -t {{IMAGE_TAG}} .
+
+说明:
+  - UID/GID 用于匹配宿主机，避免挂载源码后权限问题。
+  - 首次构建需要下载软件包，时间取决于网络。
+  - 构建上下文应尽量小；无 COPY/ADD 时 .dockerignore 用 *。
+
+查看镜像:
+
+  docker images | grep {{IMAGE_NAME}}
+
+
+----------------------------------------------------------------
+三、启动编译容器
+----------------------------------------------------------------
+
+  cd {{SDK_DIR}}
+
+  docker run --name {{CONTAINER_NAME}} \
+    -v "$PWD":/w/ \
+    -v /etc/localtime:/etc/localtime:ro \
+    -w /w/ -it {{IMAGE_TAG}}
+
+如需复用 SVN 认证（可选，先确保目录存在）:
+
+  mkdir -p "$HOME/.subversion"
+
+  docker run --name {{CONTAINER_NAME}} \
+    -v "$PWD":/w/ \
+    -v /etc/localtime:/etc/localtime:ro \
+    -v "$HOME/.subversion":/home/$(whoami)/.subversion:ro \
+    -w /w/ -it {{IMAGE_TAG}}
+
+说明:
+  - 容器内默认用户与宿主机一致，工作目录为 /w/。
+  - 源码建议放在 WSL 文件系统（如 ~/code）而不是 /mnt/e，编译更快。
+  - 不要重复使用 --name；已有容器用下面的“重新进入”。
+
+
+----------------------------------------------------------------
+四、环境检查
+----------------------------------------------------------------
+
+  gcc --version
+  g++ --version
+  make --version
+  git --version
+  repo --version
+  python --version
+  python3 --version
+  dtc --version
+  mkimage -V
+
+确认 git 支持 HTTPS:
+
+  git ls-remote https://github.com/git/git HEAD
+
+然后按 {{PROJECT_NAME}} 项目文档执行 repo 初始化/同步和编译。
+
+
+----------------------------------------------------------------
+五、日常使用
+----------------------------------------------------------------
+
+退出容器（容器继续运行）:
+
+  exit
+
+重新进入:
+
+  docker start {{CONTAINER_NAME}}
+  docker exec -it {{CONTAINER_NAME}} /bin/bash
+
+查看/停止/删除:
+
+  docker ps -a
+  docker stop {{CONTAINER_NAME}}
+  docker rm -f {{CONTAINER_NAME}}
+
+
+----------------------------------------------------------------
+六、导出 / 导入镜像
+----------------------------------------------------------------
+
+  docker save -o {{IMAGE_NAME}}-{{IMAGE_TAG_SUFFIX}}.tar {{IMAGE_TAG}}
+  docker load -i {{IMAGE_NAME}}-{{IMAGE_TAG_SUFFIX}}.tar
+  gzip -9 {{IMAGE_NAME}}-{{IMAGE_TAG_SUFFIX}}.tar
+
+
+----------------------------------------------------------------
+七、常见问题
+----------------------------------------------------------------
+
+1. permission denied /var/run/docker.sock
+   当前终端没有 docker 组权限：newgrp docker，或重新登录 WSL。
+
+2. Cannot connect to the Docker daemon
+   sudo systemctl start docker
+   sudo systemctl status docker
+
+3. docker build 卡在 load build context
+   检查 .dockerignore，排除 PDF/RAR/源码目录。
+
+4. apt 下载慢或失败
+   镜像内已使用国内源；检查宿主机网络/代理。
+
+5. 基础镜像拉取失败
+   docker pull {{BASE_IMAGE}}
+   然后重新构建。
+
+6. libssl-dev / libssl1.0-dev 冲突
+   二者不能共存；按 SDK 要求二选一，不要同时安装。
+
+7. 挂载目录权限不足
+   用与宿主机一致的 UID/GID 重新构建:
+     --build-arg USER_UID=$(id -u) --build-arg USER_GID=$(id -g)
+
+8. 磁盘空间不足
+   docker system df
+   docker builder prune
+================================================================

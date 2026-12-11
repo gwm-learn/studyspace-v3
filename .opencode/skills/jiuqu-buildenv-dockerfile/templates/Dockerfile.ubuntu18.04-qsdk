@@ -1,0 +1,86 @@
+# ============================================================
+# 模板: Ubuntu 18.04 QSDK 编译环境（BE191 / IPQ5018 已验证）
+# 使用: 按项目修改包清单、git/repo 版本、镜像 tag、用户名
+# 校验: bash scripts/check-dockerfile.sh Dockerfile .
+# ============================================================
+FROM docker.m.daocloud.io/library/ubuntu:18.04
+
+# REPO_URL: repo 拉取地址（国内加速，可 docker run -e REPO_URL=... 覆盖）
+ENV DEBIAN_FRONTEND=noninteractive \
+    FORCE_UNSAFE_CONFIGURE=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    REPO_URL=https://mirrors.tuna.tsinghua.edu.cn/git/git-repo
+
+# 使用阿里云 bionic 源（EOL 版本先验证 dists/bionic/Release 可访问）
+RUN printf '%s\n' \
+      'deb http://mirrors.aliyun.com/ubuntu/ bionic main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ bionic-updates main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ bionic-backports main restricted universe multiverse' \
+      'deb http://mirrors.aliyun.com/ubuntu/ bionic-security main restricted universe multiverse' \
+      > /etc/apt/sources.list
+
+# 编译环境.txt 列出的软件包 + QSDK 宿主机构建常用工具
+# 注意: libssl1.0-dev 与 libssl-dev 冲突，按文档选 1.0；
+#       因此 git 的 HTTP(S) 支持使用 libcurl4-gnutls-dev（不依赖 libssl-dev）
+# 启用 i386：QSDK 的 bootconfig_tool 是 32 位 ELF，需要 /lib/ld-linux.so.2
+RUN dpkg --add-architecture i386 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential gcc g++ binutils patch bzip2 flex bison make \
+        gettext pkg-config unzip zip tar xz-utils zstd cpio file time \
+        rsync bc diffstat quilt \
+        subversion \
+        libc6-dev zlib1g-dev libncurses5-dev libncursesw5-dev \
+        libssl1.0-dev \
+        libfdt-dev device-tree-compiler u-boot-tools \
+        gawk sharutils curl wget ca-certificates openssh-client \
+        libxml-parser-perl python-yaml python3-yaml \
+        ocaml-nox ocaml ocaml-findlib \
+        python python2.7 python-dev python3 python3-dev \
+        libcurl4-gnutls-dev libexpat1-dev libelf-dev \
+        liblz4-dev liblzo2-dev libbz2-dev libffi-dev \
+        autoconf automake libtool cmake re2c \
+        sudo vim less htop lsof strace tree \
+        libc6:i386 lib32z1 lib32ncurses5 lib32stdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# git 2.7.4（文档要求，启用 OpenSSL）
+RUN curl -fsSL -o /tmp/git-2.7.4.tar.gz \
+        https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.7.4.tar.gz \
+    && tar -xzf /tmp/git-2.7.4.tar.gz -C /tmp \
+    && cd /tmp/git-2.7.4 \
+    && make configure \
+    && ./configure --with-openssl --prefix=/usr \
+    && make -j"$(nproc)" all \
+    && make install \
+    && cd / \
+    && rm -rf /tmp/git-2.7.4 /tmp/git-2.7.4.tar.gz \
+    && git --version
+
+# repo（装到 /usr/local/bin 供所有用户使用）
+RUN curl -fsSL "$REPO_URL" -o /usr/local/bin/repo \
+    && chmod a+x /usr/local/bin/repo \
+    && repo --version
+
+# 简单校验
+RUN python --version && python3 --version
+
+# 同步容器与宿主机环境
+# 构建时传入宿主机的用户名/UID/GID：
+#   --build-arg USER_NAME=$(whoami) --build-arg USER_UID=$(id -u) --build-arg USER_GID=$(id -g)
+ARG USER_NAME=dev
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+RUN groupadd -g "${USER_GID}" "${USER_NAME}" \
+    && useradd -m -u "${USER_UID}" -g "${USER_GID}" -s /bin/bash "${USER_NAME}" \
+    && echo "${USER_NAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/99-${USER_NAME}" \
+    && chmod 0440 "/etc/sudoers.d/99-${USER_NAME}" \
+    && mkdir -p /w \
+    && chown "${USER_UID}:${USER_GID}" /w
+
+WORKDIR /w/
+USER ${USER_NAME}
+
+CMD ["/bin/bash"]
