@@ -1,0 +1,1024 @@
+#!/usr/bin/env bash
+#
+# svncode - SVN 工作副本下载 / 并行状态扫描 / 清理 / 恢复属主 一体化脚本
+#
+# 用法:
+#   svncode co    -r URL -l DIR [-u USER] [-p PASS|--password-stdin] [--retries N]
+#   svncode st    [-p PATH] [--jobs N] [--refresh] [--quiet] [--progress]
+#   svncode clean {-c|-t|-a} [-p PATH] [--jobs N] [--dry-run] [--yes] [-f]
+#                 [--keep LIST] [--purge] [--fix-perm]
+#   svncode perm  [-p PATH | -f FILE] [-u USER] [-g GROUP] [-j N] [--dry-run]
+#   svncode help
+#
+# 设计要点:
+#   1. 不在根目录跑 `svn st`（几万~几十万文件，单线程极慢），而是按目录切分，
+#      用 xargs -P 并行跑 `svn status --depth infinity`。
+#   2. 切分规则: 目录内文件数 > LIMIT 且深度 < MAXDEPTH 时继续下拆；
+#      未版本化目录（? / I）不进入，整棵记录为待清理项。
+#   3. 状态结果按固定列解析（前 7 列状态 + 第 8 列空格 + 路径），不依赖 awk 分列，
+#      路径含空格也能正确处理。
+#   4. 清理: 改动用一次 `svn revert -R` 回滚；临时项用 `rm -rf` 批量删除；
+#      默认 --dry-run 风格先统计，需 --yes 才真正执行。
+#
+# 常用长命令（直接复制使用）:
+#   # 全清 + 恢复属主：等价于旧版 clean + 恢复属主
+#   svncode clean -a --purge --fix-perm --yes
+#
+#   # 清之前先看数量（强烈建议）
+#   svncode clean -a --purge --fix-perm --dry-run
+#
+#   # 保留构建产物，只清临时文件和回滚
+#   svncode clean -a --purge --fix-perm --yes --keep build_dir,staging_dir,feeds,package/feeds,dl
+#
+#   # 只回滚本地修改（走 svn status -q 快路径）
+#   svncode clean -c --yes
+#
+#   # 只删未版本化文件（保留 svn:ignore 的内容）
+#   svncode clean -t --yes
+#
+#   # 只删未版本化 + svn:ignore 的内容（和远程完全一致）
+#   svncode clean -t --purge --yes
+#
+#   # 只清理某个子树
+#   svncode clean -a --purge --yes -p CLO/qsdk
+#
+#   # 强制重新扫描（默认复用 10 分钟缓存）并 16 并发
+#   svncode st --refresh --jobs 16
+#   svncode clean -a --refresh --jobs 16 --dry-run
+#
+#   # 只恢复属主（不清理），并行处理顶层目录
+#   svncode perm -p . -j 16
+#   svncode perm -f some/file --dry-run
+#
+#   # 需要 sudo 时（三种任选）
+#   svncode perm -p . -j 16 --sudo-password-stdin           # TTY 下提示输入
+#   printf '%s\n' "$PASS" | svncode perm -p . -j 16 --sudo-password-stdin
+#   SVNCODE_SUDO_PASSWORD="$PASS" svncode perm -p . -j 16
+#   printf '%s\n' "$PASS" | svncode clean -a --purge --fix-perm --yes -f --sudo-password-stdin
+#
+#   # 下载（密码走 stdin，避免出现在 ps 里）
+#   echo "$PASS" | svncode co -r http://svn.example/repo -l repo_dir -u user --password-stdin
+#   svncode co -r http://svn.example/repo -l repo_dir -u user --retries 5
+#
+set -u
+set -o pipefail
+
+VERSION="1.0"
+
+# 切分阈值: 单任务最多约 15000 个文件；最大下拆 16 层（目录嵌套很深时也能继续拆）
+LIMIT=${SVNCODE_LIMIT:-15000}
+MAXDEPTH=${SVNCODE_MAXDEPTH:-16}
+# 目录权重: 每个目录除了 stat 还要读属性，按 N 个文件等价计算（.repo 这类
+# 4510 文件 / 3237 目录的树按纯文件数会漏拆，实际单任务要跑好几分钟）
+DIR_WEIGHT=${SVNCODE_DIR_WEIGHT:-4}
+
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/svncode"
+CACHE_TTL=${SVNCODE_CACHE_TTL:-600}   # 缓存有效期(秒)，0=不复用
+
+log()  { printf '%s\n' "$*" >&2; }
+die()  { printf 'svncode: %s\n' "$*" >&2; exit 1; }
+
+# 全局清理: 进度监控子进程 + 临时目录（Ctrl-C / kill 时也要停掉，避免进度一直打印）
+SCAN_TMP=""
+CLEAN_TMP=""
+MON_PID=""
+XPID=""
+SPID=""
+kill_tree() {
+	local p=$1 c
+	for c in $(pgrep -P "$p" 2>/dev/null); do kill_tree "$c"; done
+	kill "$p" 2>/dev/null || true
+}
+cleanup_all() {
+	if [ -n "${MON_PID:-}" ]; then
+		kill "$MON_PID" 2>/dev/null || true
+		MON_PID=""
+	fi
+	if [ -n "${XPID:-}" ]; then
+		kill_tree "$XPID"
+		XPID=""
+	fi
+	if [ -n "${SPID:-}" ]; then
+		kill_tree "$SPID"
+		SPID=""
+	fi
+	[ -n "${SCAN_TMP:-}" ]  && rm -rf "$SCAN_TMP"  2>/dev/null
+	[ -n "${CLEAN_TMP:-}" ] && rm -rf "$CLEAN_TMP" 2>/dev/null
+}
+trap cleanup_all EXIT
+trap 'cleanup_all; exit 130' INT
+trap 'cleanup_all; exit 143' TERM
+
+usage() {
+	cat <<'EOF'
+svncode - SVN 工作副本工具（下载 / 并行状态 / 清理 / 恢复属主）
+
+用法:
+  svncode co -r URL -l DIR [-u USER] [-p PASS | --password-stdin]
+             [--retries N] [--depth ARG] [-q]
+      下载（svn checkout），失败自动 svn cleanup + 有限次重试。
+
+  svncode st [-p PATH] [--jobs N] [--refresh] [--quiet] [--progress]
+             [--limit N] [--maxdepth N]
+      并行扫描工作副本状态，结果按路径排序后输出。
+      --jobs N     并行任务数，默认 nproc（16 核环境建议 8~16）
+      --refresh    忽略缓存，强制重新扫描
+      --quiet      不打印状态内容，只更新缓存（clean 内部用）
+      默认在 stderr 显示实时进度: [已完成/总数 done, N running] 百分比 已用 ETA 当前目录
+      --progress   另外对每个完成的目录打一行（更啰嗦）
+      --no-progress 关闭实时进度行/进度条（脚本解析输出时用）
+      --limit N    单个任务最多文件数，超过则继续下拆（默认 15000）
+      --maxdepth N 最大下拆深度（默认 16，不跳过任何目录）
+
+  svncode clean {-c|-t|-a} [-p PATH] [--jobs N] [--dry-run] [--yes]
+                [-f|--force] [--keep LIST] [--refresh]
+                [--limit N] [--maxdepth N]
+      -c  回滚本地修改（svn revert -R）
+      -t  删除未版本化/临时文件（svn status 中的 ? 项）
+      -a  两者都做（= -c + -t）
+      --dry-run   只统计并列出前若干项，不做任何修改
+      --yes       跳过交互确认（非交互环境必须给）
+      -f          删除权限不足时用 sudo -n 重试
+      --keep LIST 逗号分隔的相对路径白名单，例如 build_dir,staging_dir
+      --purge     连 svn:ignore 的内容一起删除（配合 -t/-a），清到与远程完全一致
+      --fix-perm  清理后恢复属主为当前用户（等同原 permission_file.sh）
+      --no-rescan 清理后不重新扫描（只失效缓存），大仓库可省一整次扫描
+      --no-progress 关闭实时进度行/进度条
+      --sudo-password-stdin  从 stdin 读 sudo 密码（TTY 下会提示输入），供 -f 删除/恢复属主使用
+      --sudo-password PASS   直接在命令行给密码（会出现在 ps 里，不推荐）
+      --refresh   清理前强制重新扫描（默认复用 10 分钟内的缓存）
+
+  svncode perm [-p PATH | -f FILE] [-u USER] [-g GROUP] [-j N] [--dry-run]
+      恢复文件/目录属主（原 permission_file.sh）。默认递归整个 PATH。
+      -f FILE     只处理单个文件（不递归）
+      -u/-g       指定属主/属组，默认为当前用户
+      -j N        顶层目录并行处理，默认 1
+      --dry-run   只打印将要执行的 chown
+      --sudo-password-stdin  从 stdin 读 sudo 密码（TTY 下会提示输入）
+      --sudo-password PASS   直接在命令行给密码（会出现在 ps 里，不推荐）
+      权限: root 直接执行；普通用户需要 sudo NOPASSWD / --sudo-password-stdin / SVNCODE_SUDO_PASSWORD
+
+  svncode help      显示本帮助
+
+环境变量:
+  SVNCODE_LIMIT        单任务代价上限（默认 15000，代价=文件数+目录数*权重）
+  SVNCODE_MAXDEPTH     最大下拆深度（默认 16）
+  SVNCODE_DIR_WEIGHT   目录等价文件数（默认 4，目录越多越贵）
+  SVNCODE_CACHE_TTL    状态缓存秒数（默认 600，0 表示不复用）
+  SVNCODE_PASSWORD     co 的密码（避免命令行泄露，配合 --password-stdin 风格的替代）
+
+示例:
+  svncode st --jobs 16 | head
+  svncode clean -a --dry-run
+  svncode clean -a --yes --keep build_dir,staging_dir,feeds
+  svncode clean -c -p CLO/qsdk/qca
+
+  # 全清 + 恢复属主（最常用）
+  svncode clean -a --purge --fix-perm --yes
+  # 保留构建产物
+  svncode clean -a --purge --fix-perm --yes --keep build_dir,staging_dir,feeds,package/feeds,dl
+  # 全清前预览
+  svncode clean -a --purge --fix-perm --dry-run
+  # 强制重扫 + 16 并发
+  svncode st --refresh --jobs 16
+  svncode clean -a --refresh --jobs 16 --dry-run
+  # 只恢复属主
+  svncode perm -p . -j 16
+  svncode perm -f some/file --dry-run
+  # 需要 root 权限时（以下三种任选）
+  svncode perm -p . -j 16 --sudo-password-stdin           # TTY 下提示输入密码
+  printf '%s\n' "$PASS" | svncode perm -p . -j 16 --sudo-password-stdin
+  SVNCODE_SUDO_PASSWORD="$PASS" svncode perm -p . -j 16
+  # 清理时同样适用
+  printf '%s\n' "$PASS" | svncode clean -a --purge --fix-perm --yes -f --sudo-password-stdin
+  # 下载（密码走 stdin）
+  echo "$PASS" | svncode co -r http://svn.example/repo -l repo_dir -u user --password-stdin
+EOF
+}
+
+# ---------------------------------------------------------------- 工具函数
+
+# 从一行 svn status 输出里取路径（前 7 列状态，第 8 列为空格，路径从第 9 列开始）
+status_path() { printf '%s' "${1:8}"; }
+
+# 该行是否是未版本化/被忽略项
+# PURGE=1 时把 svn:ignore 的内容也视为可删除
+is_unversioned_line() {
+	case "${1:0:1}" in
+		\?) return 0 ;;
+		I)  [ "${PURGE:-0}" = 1 ] && return 0 || return 1 ;;
+		*)  return 1 ;;
+	esac
+}
+
+# 该行是否代表本地改动（排除 ? / I / X 和无状态行）
+is_changed_line() {
+	local codes=${1:0:7}
+	[ -z "${codes// /}" ] && return 1
+	case "${codes:0:1}" in
+		\?|I|X) return 1 ;;
+	esac
+	return 0
+}
+
+nproc_safe() {
+	if command -v nproc >/dev/null 2>&1; then nproc; else echo 4; fi
+}
+
+# 计算工作副本根
+wc_root_of() {
+	svn info --show-item wc-root -- "$1" 2>/dev/null
+}
+
+# 扫描缓存文件名（工作副本根 + 子路径 + 扫描模式）
+cache_file_for() {
+	local root=$1 rel=$2 mode=${3:-full} key
+	key=$(printf '%s|%s|%s' "$root" "$rel" "$mode" | sha1sum | awk '{print $1}' | cut -c1-12)
+	printf '%s/%s.status' "$CACHE_DIR" "$key"
+}
+
+# 计算 target 相对工作副本根的路径（根本身为 "."）
+rel_path_of() {
+	local target=$1 root=$2 abs r
+	abs=$(cd "$target" 2>/dev/null && pwd -P) || die "无法进入目录: $target"
+	r=$(cd "$root" 2>/dev/null && pwd -P) || die "无法进入工作副本根: $root"
+	case "$abs" in
+		"$r")    printf '.' ;;
+		"$r"/*)  printf '%s' "${abs#"$r"/}" ;;
+		*)       die "'$target' 不在工作副本根 '$root' 之内" ;;
+	esac
+}
+
+# ---------------------------------------------------------------- 并行扫描
+
+# 全局: TASKS / TASK_COST / UNVER / TEMPS / SCANQ
+TASKS=()
+TASK_COST=()
+TEMPS=()
+SCANQ=0
+SHOW_PROGRESS=${SVNCODE_SHOW_PROGRESS:-1}   # 1=显示实时进度条/进度行
+declare -A UNVER=()
+
+# 探测 dir 的直接子项里哪些是未版本化（? / I），记录到 UNVER/TEMPS
+# 注意: svn status 只输出非 normal 项，所以这里拿到的就是 ?/I/! 等
+probe_unversioned() {
+	local dir=$1 line code path
+	while IFS= read -r line; do
+		[ -z "$line" ] && continue
+		code=${line:0:1}
+		path=${line:8}
+		[ -z "$path" ] && continue
+		case "$code" in
+			\?)
+				UNVER["$path"]=1
+				TEMPS+=("$path")
+				;;
+			I)
+				UNVER["$path"]=1
+				;;
+		esac
+	done < <(svn status --depth immediates -- "$dir" 2>/dev/null)
+}
+
+# 一次性统计每个目录的代价（递归文件数 + 目录数*DIR_WEIGHT），split_node 直接查表
+# 输出 $1/dircount: "代价\t目录"
+build_dir_counts() {
+	local tmp=$1 rel=$2 pid n start lastp tty=0
+	[ -t 2 ] && tty=1
+	log "svncode: 统计目录文件数（find 遍历整个工作副本）..."
+
+	# find 输出先落盘，便于实时统计进度；随后 awk 只读文件
+	find "$rel" -name .svn -prune -o -printf '%y %p\n' 2>/dev/null > "$tmp/dirlist" &
+	pid=$!
+	n=0
+	start=$(date +%s); lastp=$start
+	while kill -0 "$pid" 2>/dev/null; do
+		n=$(wc -l < "$tmp/dirlist" 2>/dev/null || echo 0)
+		now=$(date +%s)
+		if [ "$tty" = 1 ]; then
+			printf '\r统计目录中: %s 项  %ss\033[K' "$n" "$((now - start))" >&2
+		elif [ $((now - lastp)) -ge 3 ]; then
+			printf '统计目录中: %s 项  %ss\n' "$n" "$((now - start))" >&2
+			lastp=$now
+		fi
+		sleep 1
+	done
+	wait "$pid" 2>/dev/null || true
+	n=$(wc -l < "$tmp/dirlist" 2>/dev/null || echo 0)
+	[ "$tty" = 1 ] && printf '\r\033[K' >&2
+	log "svncode: 目录统计完成，共 ${n} 项"
+
+	awk -v w="$DIR_WEIGHT" '
+		function bump(p,   i) {
+			while (1) {
+				i = match(p, /\/[^\/]*$/)
+				if (i) { p = substr(p, 1, i - 1); files[p]++ }
+				else { files["."]++; break }
+			}
+		}
+		$1 == "f" { p = substr($0, 3); sub(/^\.\//, "", p); bump(p) }
+		$1 == "d" {
+			p = substr($0, 3); sub(/^\.\//, "", p)
+			if (p == "") next
+			# 目录本身也算进祖先的目录数
+			while (1) {
+				i = match(p, /\/[^\/]*$/)
+				if (i) { p = substr(p, 1, i - 1); dirs[p]++; files[p] += 0 }
+				else { dirs["."]++; break }
+			}
+		}
+		END {
+			for (d in files) printf "%d\t%s\n", files[d] + w * (dirs[d] + 0), d
+			for (d in dirs) if (!(d in files)) printf "%d\t%s\n", w * dirs[d], d
+		}
+	' "$tmp/dirlist" > "$tmp/dircount"
+}
+
+# 递归切分目录，生成任务列表
+# 任务编码: "files|dir" 表示只扫该目录自身的文件；"inf|dir" 表示整棵子树
+# 代价 = 文件数 + 目录数*DIR_WEIGHT（目录也要 stat + 读属性，.repo 这类目录多、
+#        文件少的树按纯文件数会被误判成"小任务"，实际极慢）
+split_node() {
+	local dir=$1 depth=$2 cost child
+	cost=${DIRCNT[$dir]:-0}
+	if [ "$cost" -le "$LIMIT" ] || [ "$depth" -ge "$MAXDEPTH" ]; then
+		TASKS+=("inf|$dir")
+		TASK_COST+=("$cost")
+		return
+	fi
+
+	# 需要下拆：先探明未版本化子目录，避免把 build_dir 之类拆成上千个任务
+	probe_unversioned "$dir"
+	# 本层自己的文件单独一个任务（子目录任务不包含它们）
+	local ownfiles
+	ownfiles=$(find "$dir" -maxdepth 1 -type f 2>/dev/null | wc -l)
+	TASKS+=("files|$dir")
+	TASK_COST+=("$ownfiles")
+
+	while IFS= read -r -d '' child; do
+		child=${child#./}
+		[ -z "$child" ] && continue
+		case "${child##*/}" in
+			.svn) continue ;;   # SVN 元数据目录，永远不扫
+		esac
+		[ -n "${UNVER[$child]:-}" ] && continue
+		split_node "$child" $((depth + 1))
+	done < <(find "$dir" -mindepth 1 -maxdepth 1 -type d -print0 2>/dev/null)
+}
+
+# 执行任务列表，输出合并到 $1/merged
+run_tasks() {
+	local tmp=$1 jobs=$2 progress=$3
+	local total=${#TASKS[@]} i=0 t
+
+	if [ "$total" -eq 0 ]; then
+		: > "$tmp/merged"
+		return 0
+	fi
+
+	log "svncode: scanning $total task(s) with $jobs job(s) ..."
+
+	# LPT 调度: 代价大的任务先跑，避免最后只剩 1~2 个大任务拖尾
+	local -a order=()
+	for t in "${!TASKS[@]}"; do
+		order+=("${TASK_COST[$t]:-0}|${TASKS[$t]}")
+	done
+	mapfile -t order < <(printf '%s\n' "${order[@]}" | sort -t'|' -k1,1nr)
+
+	# 任务清单落盘（代价|类型|目录），便于外部查看进度/剩余目录
+	printf '%s\n' "${order[@]}" > "$tmp/tasks.list"
+
+	# ---- 实时进度显示 ----
+	# worker 完成时写 done.<idx>（内容是目录名），监控子进程每 0.5s 统计一次。
+	# TTY 下单行刷新；重定向到文件/管道时每 3s 打一行，避免日志被 \r 撑爆。
+	local mon="" start_ts total_cost=0
+	for t in "${!TASKS[@]}"; do total_cost=$((total_cost + ${TASK_COST[$t]:-0})); done
+	if [ "${SHOW_PROGRESS:-1}" = 1 ]; then
+		start_ts=$(date +%s)
+		(
+			tty=0; [ -t 2 ] && tty=1
+			last=0
+			while [ ! -e "$tmp/stop" ] && kill -0 $$ 2>/dev/null; do
+				n=$(ls "$tmp"/done.* 2>/dev/null | wc -l)
+				run=$(ls "$tmp"/run.* 2>/dev/null | wc -l)
+				now=$(date +%s); el=$((now - start_ts))
+				done_cost=$(cat "$tmp"/done.* 2>/dev/null | awk -F'\\t' '{s+=$1} END{print s+0}')
+				# 百分比按"已完成任务数/总任务数"，直观且不会因大任务先跑而长期偏低
+				pct=0; [ "$total" -gt 0 ] && pct=$(( (n * 100 + total - 1) / total ))
+				# ETA 仍按代价加权（更接近真实剩余时间）
+				if [ "$done_cost" -gt 0 ] && [ "$total_cost" -gt 0 ] && [ "$pct" -ge 5 ]; then
+					eta=$(( el * (total_cost - done_cost) / done_cost ))
+					etastr=$(printf '%02d:%02d' $((eta/60)) $((eta%60)))
+				else
+					etastr="--:--"
+				fi
+				# 优先显示正在扫描的目录，其次最近完成的
+				cur=$(ls -t "$tmp"/run.* 2>/dev/null | head -n 1)
+				[ -z "$cur" ] && cur=$(ls -t "$tmp"/done.* 2>/dev/null | head -n 1)
+				cur=$(cut -f2- "$cur" 2>/dev/null)
+				[ ${#cur} -gt 42 ] && cur="...${cur: -39}"
+				if [ "$tty" = 1 ]; then
+					printf '\r[%d/%d done, %d running] %3d%%  %02d:%02d  ETA %s  %s\033[K' \
+						"$n" "$total" "$run" "$pct" $((el/60)) $((el%60)) "$etastr" "$cur" >&2
+				else
+					if [ $((now - last)) -ge 3 ]; then
+						printf '[%d/%d done, %d running] %3d%%  %02d:%02d  ETA %s  %s\n' \
+							"$n" "$total" "$run" "$pct" $((el/60)) $((el%60)) "$etastr" "$cur" >&2
+						last=$now
+					fi
+				fi
+				sleep 0.5
+			done
+			[ "$tty" = 1 ] && printf '\r\033[K' >&2
+		) &
+		mon=$!
+		MON_PID=$mon
+	fi
+
+	# 注意: 任务数据通过 stdin(NUL 分隔) 传给 xargs, 固定变量用环境变量传,
+	# 不能用 `bash -c '...' _ {} "$tmp"` 的写法(positional 会被 -n1 覆盖)。
+	export SVNCODE_TMP="$tmp"
+	export SVNCODE_PROGRESS="$progress"
+	export SVNCODE_SCANQ="$SCANQ"
+	export SVNCODE_NOIGNORE="${SCAN_NOIGNORE:-0}"
+	for t in "${order[@]}"; do
+		i=$((i + 1))
+		printf '%s\0' "$i|$t"
+	done | xargs -0 -r -n1 -P "$jobs" bash -c '
+		item=$1
+		idx=${item%%|*}; rest=${item#*|}      # cost|type|dir
+		cost=${rest%%|*}; rest=${rest#*|}      # type|dir
+		type=${rest%%|*}; dir=${rest#*|}
+		if [ "$type" = files ]; then
+			depth="--depth files"
+		else
+			depth="--depth infinity"
+		fi
+		# 只关心本地修改时加 -q: 不输出未版本化项，跳过 ignore 属性查询，明显更快
+		extra=""
+		[ "$SVNCODE_SCANQ" = 1 ] && extra="-q"
+		[ "$SVNCODE_NOIGNORE" = 1 ] && extra="$extra --no-ignore"
+		printf "%s\t%s" "$cost" "$dir" > "$SVNCODE_TMP/run.$idx"
+		svn status $depth $extra -- "$dir" > "$SVNCODE_TMP/job.$idx" 2> "$SVNCODE_TMP/job.$idx.err"
+		rc=$?
+		if [ $rc -ne 0 ]; then
+			printf "TASKFAIL %s %s %s\n" "$dir" "$rc" "$(head -n1 "$SVNCODE_TMP/job.$idx.err" 2>/dev/null)" > "$SVNCODE_TMP/job.$idx.fail"
+		fi
+		mv -f "$SVNCODE_TMP/run.$idx" "$SVNCODE_TMP/done.$idx"
+		[ "$SVNCODE_PROGRESS" = 1 ] && printf "svncode: done %s\n" "$dir" >&2
+		exit 0
+	' _ &
+
+	# 后台跑 xargs 并 wait：这样收到 SIGINT/SIGTERM 时 bash 能立即执行 trap，
+	# 而不是等整个前台管道跑完（否则 Ctrl-C/停止按钮后进度还会继续打印）。
+	xp=$!
+	XPID=$xp
+	# 用短轮询代替 wait：bash 在执行前台命令期间会推迟 trap，
+	# 轮询间隔 0.2s 可让 Ctrl-C/kill 在 0.2s 内生效并清理子进程。
+	while kill -0 "$xp" 2>/dev/null; do sleep 0.2; done
+	wait "$xp" 2>/dev/null
+	XPID=""
+
+	if [ -n "$mon" ]; then
+		: > "$tmp/stop"
+		wait "$mon" 2>/dev/null || true
+		MON_PID=""
+		# 补打最终 100%（监控进程最后一次采样可能停在 99%）
+		local tty2=0 el2
+		[ -t 2 ] && tty2=1
+		el2=$(( $(date +%s) - start_ts ))
+		if [ "$tty2" = 1 ]; then
+			printf '\r[%d/%d done, 0 running] 100%%  %02d:%02d  ETA 00:00\033[K\n' \
+				"$total" "$total" $((el2/60)) $((el2%60)) >&2
+		else
+			printf '[%d/%d done, 0 running] 100%%  %02d:%02d  ETA 00:00\n' \
+				"$total" "$total" $((el2/60)) $((el2%60)) >&2
+		fi
+	fi
+
+	# 合并: 任务输出 + 被剪枝的未版本化顶层项，排序去重
+	{
+		cat "$tmp"/job.*[0-9] 2>/dev/null
+		for p in "${TEMPS[@]:-}"; do
+			[ -n "$p" ] && printf '?       %s\n' "$p"
+		done
+	} > "$tmp/merged.raw"
+
+	sort -u "$tmp/merged.raw" > "$tmp/merged"
+
+	local failed=0
+	for f in "$tmp"/job.*.fail; do
+		[ -e "$f" ] || continue
+		failed=$((failed + 1))
+		log "svncode: WARNING: $(cat "$f")"
+	done
+	[ "$failed" -gt 0 ] && log "svncode: $failed task(s) reported errors, result may be incomplete"
+	return 0
+}
+
+# 核心扫描: 结果写入缓存并打印（除非 quiet）
+# 参数: target jobs refresh quiet progress [scanq]
+#   scanq=1 时给每个任务加 `svn status -q`，只收集本地修改（clean -c 用）
+#   noignore=1 时加 `--no-ignore`，把 svn:ignore 的内容也列出来（clean --purge 用）
+scan_status() {
+	local target=$1 jobs=$2 refresh=$3 quiet=$4 progress=$5 scanq=${6:-0} noignore=${7:-0}
+	local root rel cache tmp start elapsed mode
+	SCANQ=$scanq
+	SCAN_NOIGNORE=$noignore
+	mode=full
+	[ "$scanq" = 1 ] && mode=changed
+	[ "$noignore" = 1 ] && mode="$mode-ni"
+
+	root=$(wc_root_of "$target") || die "'$target' 不是 SVN 工作副本"
+	[ -n "$root" ] || die "无法确定 '$target' 的工作副本根目录"
+	rel=$(rel_path_of "$target" "$root")
+
+	cache=$(cache_file_for "$root" "$rel" "$mode")
+	if [ "$refresh" != 1 ] && [ "$CACHE_TTL" -gt 0 ] && [ -f "$cache" ] && [ -f "$cache.ts" ]; then
+		local age=$(( $(date +%s) - $(cat "$cache.ts" 2>/dev/null || echo 0) ))
+		if [ "$age" -ge 0 ] && [ "$age" -le "$CACHE_TTL" ]; then
+			log "svncode: using cached status (${age}s old): $cache"
+			[ "$quiet" = 1 ] || cat "$cache"
+			return 0
+		fi
+	fi
+
+	mkdir -p "$CACHE_DIR" || die "无法创建缓存目录 $CACHE_DIR"
+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/svncode.XXXXXX") || die "无法创建临时目录"
+	SCAN_TMP=$tmp
+
+	start=$(date +%s)
+	TASKS=(); TEMPS=(); UNVER=(); TASK_COST=()
+	(
+		cd "$root" || exit 1
+		date +%s > "$tmp/t.split.start"
+		# 一次性统计目录文件数，split_node 直接用，避免逐层重复 find
+		build_dir_counts "$tmp" "$rel"
+		declare -A DIRCNT=()
+		while IFS=$'\t' read -r n d; do
+			[ -n "$d" ] && DIRCNT["$d"]=$n
+		done < "$tmp/dircount"
+		split_node "$rel" 0
+		date +%s > "$tmp/t.split.end"
+		run_tasks "$tmp" "$jobs" "$progress"
+		date +%s > "$tmp/t.scan.end"
+	) &
+	# 同样用轮询而非前台阻塞，保证 kill/Ctrl-C 能立刻进入 trap 清理
+	sp=$!
+	SPID=$sp
+	while kill -0 "$sp" 2>/dev/null; do sleep 0.2; done
+	wait "$sp"; sp_rc=$?
+	SPID=""
+	[ "$sp_rc" -eq 0 ] || die "状态扫描失败"
+
+	if [ ! -f "$tmp/merged" ]; then
+		die "状态扫描没有产生结果"
+	fi
+
+	mv "$tmp/merged" "$cache"
+	date +%s > "$cache.ts"
+	elapsed=$(( $(date +%s) - start ))
+	local t_split=0 t_scan=0
+	if [ -f "$tmp/t.split.start" ] && [ -f "$tmp/t.split.end" ] && [ -f "$tmp/t.scan.end" ]; then
+		t_split=$(( $(cat "$tmp/t.split.end") - $(cat "$tmp/t.split.start") ))
+		t_scan=$(( $(cat "$tmp/t.scan.end") - $(cat "$tmp/t.split.end") ))
+	fi
+	log "svncode: status scan done in ${elapsed}s (split ${t_split}s + scan ${t_scan}s), $(wc -l < "$cache") entries -> $cache"
+
+	[ "$quiet" = 1 ] || cat "$cache"
+	return 0
+}
+
+# ---------------------------------------------------------------- 子命令: st
+
+cmd_st() {
+	local target="." jobs refresh=0 quiet=0 progress=0
+
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			-p|--path)     target=${2:-}; shift 2 ;;
+			-j|--jobs)     jobs=${2:-}; shift 2 ;;
+			--refresh)     refresh=1; shift ;;
+			--limit)       LIMIT=${2:-}; shift 2 ;;
+			--maxdepth)    MAXDEPTH=${2:-}; shift 2 ;;
+			-q|--quiet)    quiet=1; shift ;;
+			--progress)    progress=1; shift ;;
+			--no-progress) SHOW_PROGRESS=0; shift ;;
+			-h|--help)     usage; exit 0 ;;
+			-*)            die "st: 未知参数 $1" ;;
+			*)             target=$1; shift ;;
+		esac
+	done
+
+	[ -n "$target" ] || die "st: 路径为空"
+	[ -d "$target" ] || die "st: 路径不存在: $target"
+	case "$LIMIT" in ''|*[!0-9]*) die "st: --limit 需要正整数" ;; esac
+	case "$MAXDEPTH" in ''|*[!0-9]*) die "st: --maxdepth 需要正整数" ;; esac
+	jobs=${jobs:-$(nproc_safe)}
+	scan_status "$target" "$jobs" "$refresh" "$quiet" "$progress" 0
+}
+
+# ---------------------------------------------------------------- 子命令: clean
+
+prompt_confirm() {
+	local msg=$1
+	if [ ! -t 0 ]; then
+		die "$msg (非交互环境请加 --yes)"
+	fi
+	printf '%s [y/N] ' "$msg" >&2
+	local ans
+	read -r ans
+	case "$ans" in
+		y|Y|yes|YES) return 0 ;;
+		*) die "已取消" ;;
+	esac
+}
+
+is_kept() {
+	local path=$1 keep=$2 k
+	[ -z "$keep" ] && return 1
+	local IFS=','
+	for k in $keep; do
+		[ -z "$k" ] && continue
+		k=${k#./}
+		k=${k%/}
+		case "$path" in
+			"$k"|"$k"/*) return 0 ;;
+		esac
+	done
+	return 1
+}
+
+cmd_clean() {
+	local target="." jobs="" mode="" dry=0 yes=0 force=0 keep="" refresh=0 purge=0 fixperm=0 norescan=0
+	local jobs_set=0
+
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			-c|--changed)  mode=changed; shift ;;
+			-t|--temp)     mode=temp; shift ;;
+			-a|--all)      mode=all; shift ;;
+			--purge)       purge=1; shift ;;
+			-p|--path)     target=${2:-}; shift 2 ;;
+			-j|--jobs)     jobs=${2:-}; jobs_set=1; shift 2 ;;
+			--dry-run)     dry=1; shift ;;
+			-y|--yes)      yes=1; shift ;;
+			-f|--force)    force=1; shift ;;
+			--keep)        keep=${2:-}; shift 2 ;;
+			--fix-perm)    fixperm=1; shift ;;
+			--no-rescan)   norescan=1; shift ;;
+			--no-progress) SHOW_PROGRESS=0; shift ;;
+			--sudo-password-stdin)
+				if [ -t 0 ]; then
+					read -r -s -p "sudo 密码: " SVNCODE_SUDO_PASSWORD; echo >&2
+				else
+					IFS= read -r SVNCODE_SUDO_PASSWORD
+				fi
+				export SVNCODE_SUDO_PASSWORD; shift ;;
+			--sudo-password) SVNCODE_SUDO_PASSWORD=${2:-}; export SVNCODE_SUDO_PASSWORD; shift 2 ;;
+			--refresh)     refresh=1; shift ;;
+			--limit)       LIMIT=${2:-}; shift 2 ;;
+			--maxdepth)    MAXDEPTH=${2:-}; shift 2 ;;
+			-h|--help)     usage; exit 0 ;;
+			-*)            die "clean: 未知参数 $1" ;;
+			*)             target=$1; shift ;;
+		esac
+	done
+
+	[ -n "$mode" ] || die "clean: 需要 -c / -t / -a 之一"
+	[ -n "$target" ] || die "clean: 路径为空"
+	[ -d "$target" ] || die "clean: 路径不存在: $target"
+	case "$LIMIT" in ''|*[!0-9]*) die "clean: --limit 需要正整数" ;; esac
+	case "$MAXDEPTH" in ''|*[!0-9]*) die "clean: --maxdepth 需要正整数" ;; esac
+	[ "$jobs_set" = 1 ] || jobs=$(nproc_safe)
+
+	local root cache tmp scanq=0 noignore=0 modekey
+	local rel
+	root=$(wc_root_of "$target") || die "'$target' 不是 SVN 工作副本"
+	rel=$(rel_path_of "$target" "$root")
+
+	# 只回滚（-c）时用 -q 快路径：不需要找未版本化项
+	[ "$mode" = changed ] && scanq=1
+	# --purge: 连 svn:ignore 的内容一起清（只对 -t/-a 有意义）
+	if [ "$purge" = 1 ] && [ "$mode" != changed ]; then
+		noignore=1
+	fi
+	PURGE=$purge
+
+	# 统一在目标目录内用相对路径
+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/svncode.XXXXXX") || die "无法创建临时目录"
+	CLEAN_TMP=$tmp
+
+	scan_status "$target" "$jobs" "$refresh" 1 0 "$scanq" "$noignore"
+
+	modekey=$([ "$scanq" = 1 ] && echo changed || echo full)
+	[ "$noignore" = 1 ] && modekey="$modekey-ni"
+	cache=$(cache_file_for "$root" "$rel" "$modekey")
+	[ -f "$cache" ] || die "状态缓存不存在"
+
+	# 收集待删项与改动项（路径相对 target）
+	local -a dels=() chgs=()
+	while IFS= read -r line; do
+		[ -z "$line" ] && continue
+		local p
+		p=$(status_path "$line")
+		[ -z "$p" ] && continue
+		if is_unversioned_line "$line"; then
+			is_kept "$p" "$keep" && continue
+			dels+=("$p")
+		elif is_changed_line "$line"; then
+			chgs+=("$p")
+		fi
+	done < "$cache"
+
+	log "svncode: 发现改动项 ${#chgs[@]} 个，未版本化项 ${#dels[@]} 个（路径: $target）"
+
+	local do_revert=0 do_del=0
+	case "$mode" in
+		changed) do_revert=1 ;;
+		temp)    do_del=1 ;;
+		all)     do_revert=1; do_del=1 ;;
+	esac
+
+	if [ "$dry" = 1 ]; then
+		if [ "$do_revert" = 1 ] && [ "${#chgs[@]}" -gt 0 ]; then
+			echo "== 将回滚 ${#chgs[@]} 个改动项（示例前 20）:"
+			printf '  %s\n' "${chgs[@]:0:20}"
+		fi
+		if [ "$do_del" = 1 ] && [ "${#dels[@]}" -gt 0 ]; then
+			echo "== 将删除 ${#dels[@]} 个未版本化项（示例前 20）:"
+			printf '  %s\n' "${dels[@]:0:20}"
+		fi
+		[ "${#chgs[@]}" -eq 0 ] && [ "${#dels[@]}" -eq 0 ] && echo "== 工作副本已经是干净的"
+		[ "$fixperm" = 1 ] && echo "== 将恢复属主: chown -R $(id -un):$(id -gn) -- $target"
+		return 0
+	fi
+
+	if [ "$do_revert" = 1 ] && [ "${#chgs[@]}" -eq 0 ] && [ "$do_del" = 1 ] && [ "${#dels[@]}" -eq 0 ]; then
+		echo "== 没有需要处理的内容"
+		[ "$fixperm" = 1 ] && cmd_perm -p "$target" -j "$jobs"
+		return 0
+	fi
+
+	if [ "$yes" != 1 ]; then
+		local what=""
+		[ "$do_revert" = 1 ] && what="回滚 ${#chgs[@]} 项"
+		[ "$do_del" = 1 ] && what="${what:+$what，}删除 ${#dels[@]} 项"
+		prompt_confirm "即将${what}，确认执行？"
+	fi
+
+	# 1) 回滚改动: 只回滚"扫描到的那批路径"，保证预览与实际执行完全一致。
+	#    不能用 `svn revert -R .`：它会把扫描没列出的改动也一并回滚（几十万文件时
+	#    既慢又和 dry-run 数量对不上）。svn revert --targets 一次进程处理整批路径。
+	if [ "$do_revert" = 1 ] && [ "${#chgs[@]}" -gt 0 ]; then
+		local tfile="$tmp/revert.targets"
+		printf '%s\n' "${chgs[@]}" > "$tfile"
+		log "svncode: reverting ${#chgs[@]} item(s) under $target ..."
+		if ! (cd "$root" && svn revert --depth empty --targets "$tfile" --non-interactive); then
+			log "svncode: WARNING: svn revert 有错误，尝试 svn cleanup 后重试"
+			(cd "$root" && svn cleanup -- "$rel" 2>/dev/null) || true
+		fi
+	fi
+
+	# 2) 删除未版本化项
+	if [ "$do_del" = 1 ] && [ "${#dels[@]}" -gt 0 ]; then
+		log "svncode: deleting ${#dels[@]} unversioned item(s) ..."
+		local failed=0
+		(
+			cd "$root" || exit 1
+			printf '%s\0' "${dels[@]}" |
+				xargs -0 -r -n 20 -P "$jobs" bash -c '
+					rc=0
+					for p in "$@"; do
+						[ -z "$p" ] && continue
+						case "$p" in
+							""|"."|".."|/*) continue ;;
+						esac
+						rm -rf -- "$p" || { rc=1; printf "FAILED %s\n" "$p" >&2; }
+					done
+					exit $rc
+				' _ || failed=1
+		) || failed=1
+
+		if [ "$failed" = 1 ] && [ "$force" = 1 ] && sudo_available; then
+			log "svncode: 普通删除失败，尝试 sudo -n 重试"
+			(
+				cd "$root" || exit 1
+				printf '%s\0' "${dels[@]}" |
+					xargs -0 -r -n 20 -P "$jobs" bash -c '
+						for p in "$@"; do
+							[ -z "$p" ] && continue
+							case "$p" in
+								""|"."|".."|/*) continue ;;
+							esac
+							[ -e "$p" ] || [ -L "$p" ] || continue
+							sudo -n rm -rf -- "$p" || printf "FAILED %s\n" "$p" >&2
+						done
+					' _
+			) || true
+		elif [ "$failed" = 1 ]; then
+			log "svncode: 有项目删除失败；可加 -f 用 sudo 重试（需要 NOPASSWD 或 --sudo-password-stdin）"
+		fi
+	fi
+
+	# 3) 失效 full/changed 两种缓存；默认再扫一次以显示最终状态，
+	#    --no-rescan 时只失效缓存、不重扫（大仓库可省一整次扫描）
+	rm -f "$(cache_file_for "$root" "$rel" full)"       "$(cache_file_for "$root" "$rel" full).ts" \
+	      "$(cache_file_for "$root" "$rel" changed)"    "$(cache_file_for "$root" "$rel" changed).ts" \
+	      "$(cache_file_for "$root" "$rel" full-ni)"    "$(cache_file_for "$root" "$rel" full-ni).ts" \
+	      "$(cache_file_for "$root" "$rel" changed-ni)" "$(cache_file_for "$root" "$rel" changed-ni).ts"
+	if [ "$norescan" = 1 ]; then
+		log "svncode: 已失效状态缓存（--no-rescan，跳过清理后的重扫）"
+	else
+		scan_status "$target" "$jobs" 1 1 0 "$scanq" "$noignore"
+	fi
+
+	# 4) 可选：恢复属主（等同原 permission_file.sh）
+	if [ "$fixperm" = 1 ]; then
+		cmd_perm -p "$target" -j "$jobs"
+	fi
+	return 0
+}
+
+# ---------------------------------------------------------------- 子命令: perm
+
+# 判断 sudo 是否可用（root / NOPASSWD / 已提供 SVNCODE_SUDO_PASSWORD）
+# 有密码时先用 sudo -S -v 缓存凭证，之后统一用 sudo -n
+sudo_available() {
+	[ "$(id -u)" = 0 ] && return 0
+	if sudo -n true 2>/dev/null; then return 0; fi
+	if [ -n "${SVNCODE_SUDO_PASSWORD:-}" ]; then
+		printf '%s\n' "$SVNCODE_SUDO_PASSWORD" | sudo -S -v 2>/dev/null && return 0
+	fi
+	return 1
+}
+
+ensure_sudo() {
+	sudo_available || die "需要 sudo 权限：请配置 NOPASSWD，或用 --sudo-password-stdin / SVNCODE_SUDO_PASSWORD 提供密码"
+}
+
+cmd_perm() {
+	local target="." user group dry=0 jobs=1 recursive=1
+	user=$(id -un); group=$(id -gn)
+
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			-f|--file)  target=${2:-}; recursive=0; shift 2 ;;
+			-p|--path)  target=${2:-}; recursive=1; shift 2 ;;
+			-u|--user)  user=${2:-}; shift 2 ;;
+			-g|--group) group=${2:-}; shift 2 ;;
+			-j|--jobs)  jobs=${2:-}; shift 2 ;;
+			--dry-run)  dry=1; shift ;;
+			--sudo-password-stdin)
+				if [ -t 0 ]; then
+					read -r -s -p "sudo 密码: " SVNCODE_SUDO_PASSWORD; echo >&2
+				else
+					IFS= read -r SVNCODE_SUDO_PASSWORD
+				fi
+				export SVNCODE_SUDO_PASSWORD; shift ;;
+			--sudo-password) SVNCODE_SUDO_PASSWORD=${2:-}; export SVNCODE_SUDO_PASSWORD; shift 2 ;;
+			-h|--help)  usage; exit 0 ;;
+			-*)         die "perm: 未知参数 $1" ;;
+			*)          target=$1; shift ;;
+		esac
+	done
+
+	[ -e "$target" ] || die "perm: 路径不存在: $target"
+	case "$jobs" in ''|*[!0-9]*) die "perm: --jobs 需要正整数" ;; esac
+
+	local owner="$user:$group"
+	if [ "$dry" = 1 ]; then
+		if [ "$recursive" = 1 ]; then
+			echo "would run: chown -R $owner -- $target"
+		else
+			echo "would run: chown $owner -- $target"
+		fi
+		return 0
+	fi
+
+	# 先直接 chown（文件本来就属于当前用户时不需要 sudo）；失败再走 sudo
+	if perm_apply direct "$owner" "$target" "$recursive" "$jobs" 2>/dev/null; then
+		log "svncode: 已恢复属主为 $owner: $target"
+		return 0
+	fi
+
+	ensure_sudo
+	perm_apply sudo "$owner" "$target" "$recursive" "$jobs" || die "perm: chown 失败: $target"
+	log "svncode: 已恢复属主为 $owner: $target"
+}
+
+# 执行 chown；$1=direct|sudo  $2=owner  $3=target  $4=recursive(0/1)  $5=jobs
+perm_apply() {
+	local how=$1 owner=$2 target=$3 recursive=$4 jobs=$5 rc=0
+	local -a opt=()
+	[ "$recursive" = 1 ] && opt=(-R)
+
+	if [ "$how" = sudo ] && [ "$(id -u)" != 0 ]; then
+		# 先把密码缓存到 sudo，之后子进程用 sudo -n
+		:  # ensure_sudo 已处理
+	fi
+
+	if [ "$recursive" = 1 ] && [ "$jobs" -gt 1 ]; then
+		local -a items=()
+		mapfile -d '' items < <(find "$target" -mindepth 1 -maxdepth 1 -print0 2>/dev/null)
+		if [ "${#items[@]}" -gt 1 ]; then
+			printf '%s\0' "${items[@]}" |
+				xargs -0 -r -n 1 -P "$jobs" bash -c '
+					how=$1; owner=$2; p=$3
+					if [ "$how" = sudo ] && [ "$(id -u)" != 0 ]; then
+						sudo -n chown -R "$owner" -- "$p"
+					else
+						chown -R "$owner" -- "$p"
+					fi
+				' _ "$how" "$owner" || rc=1
+			[ "$rc" -ne 0 ] && return 1
+		fi
+	fi
+
+	if [ "$how" = sudo ] && [ "$(id -u)" != 0 ]; then
+		sudo -n chown "${opt[@]}" "$owner" -- "$target"
+	else
+		chown "${opt[@]}" "$owner" -- "$target"
+	fi
+}
+
+# ---------------------------------------------------------------- 子命令: co
+
+cmd_co() {
+	local url="" localdir="" user="" pass="" use_stdin=0 retries=3 depth="" quiet=0
+
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			-r|--repourl)        url=${2:-}; shift 2 ;;
+			-l|--localname)      localdir=${2:-}; shift 2 ;;
+			-u|--username)       user=${2:-}; shift 2 ;;
+			-p|--password)       pass=${2:-}; shift 2 ;;
+			--password-stdin)    use_stdin=1; shift ;;
+			--retries)           retries=${2:-3}; shift 2 ;;
+			--depth)             depth=${2:-}; shift 2 ;;
+			-q|--quiet)          quiet=1; shift ;;
+			-h|--help)           usage; exit 0 ;;
+			-*)                  die "co: 未知参数 $1" ;;
+			*)                   [ -z "$url" ] && url=$1 || { [ -z "$localdir" ] && localdir=$1 || die "co: 参数过多: $1"; }; shift ;;
+		esac
+	done
+
+	[ -n "$url" ] || { usage; die "co: 缺少 -r/--repourl"; }
+	[ -n "$localdir" ] || { usage; die "co: 缺少 -l/--localname"; }
+
+	case "$retries" in
+		''|*[!0-9]*) die "co: --retries 需要整数" ;;
+	esac
+
+	local -a args=(checkout)
+	[ -n "$depth" ] && args+=(--depth "$depth")
+	[ -n "$user" ] && args+=(--username "$user")
+	if [ "$use_stdin" = 1 ]; then
+		args+=(--password-from-stdin --non-interactive)
+	elif [ -n "$pass" ]; then
+		args+=(--password "$pass" --non-interactive)
+	fi
+	[ "$quiet" = 1 ] && args+=(--quiet)
+
+	local attempt=1 backoff=5 rc
+	while [ "$attempt" -le "$retries" ]; do
+		log "========== svn checkout (第 $attempt/$retries 次) =========="
+		if [ "$use_stdin" = 1 ]; then
+			printf '%s\n' "${SVNCODE_PASSWORD:-$pass}" | svn "${args[@]}" "$url" "$localdir"
+			rc=$?
+		else
+			svn "${args[@]}" "$url" "$localdir"
+			rc=$?
+		fi
+		[ "$rc" -eq 0 ] && { log "========== svn checkout 成功 =========="; return 0; }
+
+		log "========== svn checkout 失败(rc=$rc)，清理后重试 =========="
+		if [ -d "$localdir/.svn" ]; then
+			svn cleanup "$localdir" >/dev/null 2>&1 || true
+		fi
+		[ "$attempt" -lt "$retries" ] || break
+		log "等待 ${backoff}s 后重试 ..."
+		sleep "$backoff"
+		backoff=$((backoff * 2))
+		attempt=$((attempt + 1))
+	done
+
+	die "co: 下载失败，已重试 $retries 次（已下载的内容保留在 $localdir）"
+}
+
+# ---------------------------------------------------------------- 入口
+
+main() {
+	[ $# -ge 1 ] || { usage; exit 1; }
+	local cmd=$1; shift
+	case "$cmd" in
+		co|checkout|download)   cmd_co "$@" ;;
+		st|status)              cmd_st "$@" ;;		clean)                  cmd_clean "$@" ;;
+		perm|chown)             cmd_perm "$@" ;;
+		help|-h|--help)         usage ;;
+		--version|-V)           echo "svncode $VERSION" ;;
+		*)                      usage; die "未知子命令: $cmd" ;;
+	esac
+}
+
+main "$@"
