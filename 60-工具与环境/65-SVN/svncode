@@ -8,6 +8,7 @@
 #   svncode clean {-c|-t|-a} [-p PATH] [--jobs N] [--dry-run] [--yes] [-f]
 #                 [--keep LIST] [--purge] [--fix-perm]
 #   svncode perm  [-p PATH | -f FILE] [-u USER] [-g GROUP] [-j N] [--dry-run]
+#   svncode upload {-d DIR|-f FILE|-u DIR} [-m MSG] [--batch N] [--dry-run] [-q]
 #   svncode help
 #
 # 设计要点:
@@ -56,6 +57,14 @@
 #   SVNCODE_SUDO_PASSWORD="$PASS" svncode perm -p . -j 16
 #   printf '%s\n' "$PASS" | svncode clean -a --purge --fix-perm --yes -f --sudo-password-stdin
 #
+#   # 上传：add 未版本化内容并提交（原 svn_upload_code.sh）
+#   svncode upload -d .                                  # 递归 add 当前目录后提交
+#   svncode upload -f some/new_file.c -m "feat: xxx"
+#   svncode upload -d . --dry-run                        # 只统计，不提交
+#   svncode upload -u .                                  # 连 svn:ignore 的内容一起 add
+#   svncode upload -d . --batch 2000 --no-update -q
+#   svncode upload -d . --skip "*.swp .DS_Store *.log"
+#
 #   # 下载（密码走 stdin，避免出现在 ps 里）
 #   echo "$PASS" | svncode co -r http://svn.example/repo -l repo_dir -u user --password-stdin
 #   svncode co -r http://svn.example/repo -l repo_dir -u user --retries 5
@@ -63,7 +72,7 @@
 set -u
 set -o pipefail
 
-VERSION="1.0"
+VERSION="1.1"
 
 # 切分阈值: 单任务最多约 15000 个文件；最大下拆 16 层（目录嵌套很深时也能继续拆）
 LIMIT=${SVNCODE_LIMIT:-15000}
@@ -158,6 +167,19 @@ svncode - SVN 工作副本工具（下载 / 并行状态 / 清理 / 恢复属主
       --sudo-password PASS   直接在命令行给密码（会出现在 ps 里，不推荐）
       权限: root 直接执行；普通用户需要 sudo NOPASSWD / --sudo-password-stdin / SVNCODE_SUDO_PASSWORD
 
+  svncode upload {-d DIR | -f FILE | -u DIR} [-m MSG] [--batch N]
+                 [--no-update] [--dry-run] [--skip "*.swp .DS_Store"] [-q]
+      把未版本化内容 svn add 后提交（原 svn_upload_code.sh 的功能，已优化）。
+      -d/--dir DIR     递归 add DIR 下未版本化内容后提交
+      -f/--file FILE   同 -d，目标可以是单个文件
+      -u/--unupload DIR 连 svn:ignore 的内容也 add（--no-ignore --force）
+      -m/--message MSG 提交信息（默认 "[svncode] upload 时间"）
+      --batch N        新增项超过 N 时分批提交（默认 5000）
+      --no-update      提交后不执行 svn update
+      --dry-run        只统计未版本化项，不 add/commit
+      --skip PATTERNS  空格分隔的跳过模式（默认 "*.swp .DS_Store"）
+      -q/--quiet       减少 svn 输出
+
   svncode help      显示本帮助
 
 环境变量:
@@ -191,6 +213,12 @@ svncode - SVN 工作副本工具（下载 / 并行状态 / 清理 / 恢复属主
   SVNCODE_SUDO_PASSWORD="$PASS" svncode perm -p . -j 16
   # 清理时同样适用
   printf '%s\n' "$PASS" | svncode clean -a --purge --fix-perm --yes -f --sudo-password-stdin
+  # 上传（add 未版本化内容并提交）
+  svncode upload -d .                                  # 递归 add 当前目录后提交
+  svncode upload -f some/new_file.c -m "feat: xxx"
+  svncode upload -d . --dry-run                        # 只统计，不提交
+  svncode upload -u .                                  # 连 svn:ignore 的内容一起 add
+  svncode upload -d . --batch 2000 --no-update -q
   # 下载（密码走 stdin）
   echo "$PASS" | svncode co -r http://svn.example/repo -l repo_dir -u user --password-stdin
 EOF
@@ -235,6 +263,17 @@ cache_file_for() {
 	local root=$1 rel=$2 mode=${3:-full} key
 	key=$(printf '%s|%s|%s' "$root" "$rel" "$mode" | sha1sum | awk '{print $1}' | cut -c1-12)
 	printf '%s/%s.status' "$CACHE_DIR" "$key"
+}
+
+# 从未版本化路径向上找到所在工作副本根（svn info 对未版本化路径会失败）
+wc_root_for_any() {
+	local d=$1 r
+	while [ -n "$d" ]; do
+		r=$(svn info --show-item wc-root -- "$d" 2>/dev/null) && { printf '%s' "$r"; return 0; }
+		[ "$d" = "/" ] && break
+		d=$(dirname -- "$d")
+	done
+	return 1
 }
 
 # 计算 target 相对工作副本根的路径（根本身为 "."）
@@ -942,6 +981,185 @@ perm_apply() {
 	fi
 }
 
+
+# ---------------------------------------------------------------- 子命令: upload
+
+# 路径里含 @ 时 svn 会当作 peg revision，追加一个空 peg 后缀
+svn_escape_at() {
+	case "$1" in
+		*@*) printf '%s@' "$1" ;;
+		*)   printf '%s' "$1" ;;
+	esac
+}
+
+# 匹配要跳过的文件（默认 *.swp、.DS_Store）
+upload_is_skip() {
+	local p=$1 pat
+	for pat in "${UPLOAD_SKIP[@]}"; do
+		[ -z "$pat" ] && continue
+		case "$p" in
+			$pat|*/$pat) return 0 ;;
+		esac
+	done
+	return 1
+}
+
+# 带重试的提交：失败先 svn cleanup，再退避重试
+svn_commit_retry() {
+	local n=1
+	while :; do
+		# --force-log: 提交信息若恰好等于某个已存在的文件名，svn 会误判为 -F 而报
+		# E205005 "The log message is a pathname"
+		svn commit --force-log "$@" && return 0
+		[ "$n" -ge 3 ] && return 1
+		log "svncode: commit 失败，svn cleanup 后重试 ($n/3)"
+		svn cleanup >/dev/null 2>&1 || true
+		sleep $((n * 2))
+		n=$((n + 1))
+	done
+}
+
+# upload [-d DIR|-f FILE|-u DIR] [-m MSG] [--batch N] [--no-update]
+#        [--dry-run] [--skip "*.swp .DS_Store"] [-q]
+cmd_upload() {
+	local -a targets=()
+	local mode="" msg="" batch=5000 update=1 dry=0 quiet=0
+	UPLOAD_SKIP=("*.swp" ".DS_Store")
+
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			-d|--dir)       targets+=("${2:-}"); shift 2 ;;
+			-f|--file)      targets+=("${2:-}"); shift 2 ;;
+			-u|--unupload)  mode=unupload; targets+=("${2:-}"); shift 2 ;;
+			-m|--message)   msg=${2:-}; shift 2 ;;
+			--batch)        batch=${2:-}; shift 2 ;;
+			--no-update)    update=0; shift ;;
+			--dry-run)      dry=1; shift ;;
+			--skip)         read -r -a UPLOAD_SKIP <<< "${2:-}"; shift 2 ;;
+			-q|--quiet)     quiet=1; shift ;;
+			-h|--help)      usage; exit 0 ;;
+			*)              die "upload: 未知参数 $1" ;;
+		esac
+	done
+
+	[ "${#targets[@]}" -gt 0 ] || die "upload: 需要 -d/-f/-u 指定目标"
+	case "$batch" in ''|*[!0-9]*) die "upload: --batch 需要正整数" ;; esac
+	[ "$batch" -gt 0 ] || die "upload: --batch 必须大于 0"
+	msg=${msg:-"[svncode] upload $(date '+%F %H:%M:%S')"}
+
+	# 目标统一转绝对路径：未版本化路径也能定位 WC 根，且 cd 到根后不会错位
+	local i0=0
+	for i0 in "${!targets[@]}"; do
+		targets[$i0]=$(realpath -m -- "${targets[$i0]}")
+	done
+
+	local root
+	root=$(wc_root_for_any "${targets[0]}") || die "'${targets[0]}' 不在任何 SVN 工作副本内"
+	[ -n "$root" ] || die "无法确定工作副本根目录"
+	cd "$root" || die "无法进入 $root"
+
+	local t n added_total=0
+	for t in "${targets[@]}"; do
+		if [ ! -e "$t" ]; then
+			log "svncode: 跳过不存在的目标: $t"
+			continue
+		fi
+		local esc; esc=$(svn_escape_at "$t")
+
+		if [ "$dry" = 1 ]; then
+			n=$(svn status --depth infinity -- "$esc" 2>/dev/null | grep -c '^?')
+			log "svncode: [dry-run] $t 下约 $n 个未版本化项（未版本化目录按 1 项计），不执行 add/commit"
+			continue
+		fi
+
+		local addlog stlog
+		addlog=$(mktemp "${TMPDIR:-/tmp}/svncode-add.XXXXXX")
+		stlog=$(mktemp "${TMPDIR:-/tmp}/svncode-st.XXXXXX")
+		local -a addopt=(add --depth infinity)
+		[ "$mode" = unupload ] && addopt+=(--no-ignore --force)
+
+		# 先列目标下的未版本化条目（-u 时连同 svn:ignore），再逐项 add。
+		# 不能直接 `svn add <已版本化目录>`：svn 会报 "Illegal target" 且不加子项。
+		if [ "$mode" = unupload ]; then
+			svn status --no-ignore --depth infinity -- "$esc" >"$stlog" 2>/dev/null || true
+		else
+			svn status --depth infinity -- "$esc" >"$stlog" 2>/dev/null || true
+		fi
+
+		local -a items=() added=() skipped=()
+		local line p code it
+		while IFS= read -r line; do
+			[ -z "$line" ] && continue
+			code=${line:0:1}
+			p=${line:8}
+			[ -z "$p" ] && continue
+			case "$code" in
+				\?) ;;
+				I)  [ "$mode" = unupload ] || continue ;;
+				*)  continue ;;
+			esac
+			if upload_is_skip "$p"; then
+				skipped+=("$p")
+			else
+				items+=("$p")
+			fi
+		done < "$stlog"
+
+		for it in "${items[@]}"; do
+			svn "${addopt[@]}" -- "$(svn_escape_at "$it")" >>"$addlog" 2>&1 || true
+		done
+
+		while IFS= read -r line; do
+			case "$line" in
+				A*)
+					p=$(printf '%s' "$line" | sed -E 's/^A[[:space:]]+(\(bin\)[[:space:]]+)?//')
+					[ -z "$p" ] && continue
+					if upload_is_skip "$p"; then
+						skipped+=("$p")
+					else
+						added+=("$p")
+					fi
+					;;
+			esac
+		done < "$addlog"
+
+		if [ "${#skipped[@]}" -gt 0 ]; then
+			printf '%s\n' "${skipped[@]}" | sort -u > "$addlog.unadd"
+			svn revert --depth empty --targets "$addlog.unadd" --non-interactive >/dev/null 2>&1 || true
+			log "svncode: 跳过 $(wc -l < "$addlog.unadd") 个临时文件（*.swp/.DS_Store，可用 --skip 调整）"
+		fi
+		rm -f "$addlog" "$addlog.unadd" "$stlog"
+
+		added_total=$((added_total + ${#added[@]}))
+		log "svncode: $t 新增 ${#added[@]} 项（模式: ${mode:-normal}）"
+
+		# 新增很多时分批提交，避免单次提交过大
+		local i
+		local -a copt=()
+		[ "$quiet" = 1 ] && copt+=(-q)
+		if [ "${#added[@]}" -gt "$batch" ]; then
+			for ((i = 0; i < ${#added[@]}; i += batch)); do
+				local tf; tf=$(mktemp "${TMPDIR:-/tmp}/svncode-ci.XXXXXX")
+				printf '%s\n' "${added[@]:i:batch}" > "$tf"
+				log "svncode: 分批提交第 $((i / batch + 1)) 批（${#added[@]} 项中 $i-$((i + batch - 1))）"
+				# --depth empty: 只提交本批列出的条目，避免提交父目录时把后续批次一并带上
+				svn_commit_retry "${copt[@]}" --depth empty -m "$msg" --targets "$tf" \
+					|| die "upload: 提交失败: $t"
+				rm -f "$tf"
+			done
+		fi
+
+		# 提交该目标下剩余改动（修改/删除/剩余的 A）
+		svn_commit_retry "${copt[@]}" -m "$msg" -- "$esc" || die "upload: 提交失败: $t"
+
+		if [ "$update" = 1 ]; then
+			svn update -- "$esc" >/dev/null 2>&1 || log "svncode: WARNING: svn update 失败: $t"
+		fi
+	done
+
+	log "svncode: upload 完成，共新增 ${added_total} 项，提交信息: $msg"
+}
+
 # ---------------------------------------------------------------- 子命令: co
 
 cmd_co() {
@@ -1013,8 +1231,10 @@ main() {
 	local cmd=$1; shift
 	case "$cmd" in
 		co|checkout|download)   cmd_co "$@" ;;
-		st|status)              cmd_st "$@" ;;		clean)                  cmd_clean "$@" ;;
+		st|status)              cmd_st "$@" ;;
+		clean)                  cmd_clean "$@" ;;
 		perm|chown)             cmd_perm "$@" ;;
+		upload|ci|add)          cmd_upload "$@" ;;
 		help|-h|--help)         usage ;;
 		--version|-V)           echo "svncode $VERSION" ;;
 		*)                      usage; die "未知子命令: $cmd" ;;
